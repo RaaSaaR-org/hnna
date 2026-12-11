@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA</title>
+    <meta name="description" content="250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project." />
+    <meta name="hnna:title-de" content="Gezeigt, nicht programmiert: thyssenkrupp-Blech auf einem kognitiven Roboter · HNNA" />
+    <meta name="hnna:description-de" content="250 echte Demos mit thyssenkrupp-Karosserieteil am Unitree G1 im ZeMA, in 43 min auf Discoverer+ trainiert, in 3D nachgespielt. Seit November: Handgelenkkameras und ein neuer Datensatz. Ein East-Side-Fab-Projekt." />
+    <meta name="hnna:og-image" content="og/thyssenkrupp-sheet-metal.jpg" />
+    <meta name="hnna:og-alt" content="Unitree G1 replaying a real sheet-metal pick and place demonstration" />
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#090C0F" />
+<meta name="color-scheme" content="dark" />
+<meta name="site-root" content="../../" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
+<script>
+  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
+     A ?lang= link is remembered, so the language survives clicks to other pages. */
+  ;(function () {
+    var d = document.documentElement, l = null, q = null
+    try {
+      q = new URLSearchParams(location.search).get('lang')
+      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
+      l = q || localStorage.getItem('hnna-lang')
+    } catch (e) {}
+    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
+    d.lang = l
+    d.dataset.lang = l
+    d.dataset.titleEn = document.title
+    var td = "Gezeigt, nicht programmiert: thyssenkrupp-Blech auf einem kognitiven Roboter · HNNA"
+    if (l === 'de' && td) document.title = td
+    d.classList.add('js')
+    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
+    try {
+      var p = new URLSearchParams(location.search).get('present')
+      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
+      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
+    } catch (e) {}
+  })()
+</script>
+<link rel="canonical" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
+<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
+<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/?lang=de" />
+<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
+<link rel="icon" type="image/svg+xml" href="../../brand/emai-icon-v2.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/emai-icon-32-v2.png" />
+<link rel="apple-touch-icon" href="../../brand/emai-apple-touch-v2.png" />
+<link rel="preload" href="../../fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+<script>;(function(){try{var r='../../',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
+<meta property="og:title" content="Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA" />
+<meta property="og:description" content="250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project." />
+<meta property="og:url" content="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
+<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Unitree G1 replaying a real sheet-metal pick and place demonstration" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA" />
+<meta name="twitter:description" content="250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project." />
+<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/#page","url":"https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/","name":"Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA","description":"250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
+
+    <script type="module" crossorigin src="../../assets/thyssenkrupp-sheet-metal-CPLClne0.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="../../assets/motion-tC3qjMt3.js">
+    <link rel="modulepreload" crossorigin href="../../assets/shared-vHn_v8aM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/preload-helper-uBIymjUX.js">
+    <link rel="stylesheet" crossorigin href="../../assets/shared-Bwb5Wds8.css">
+    <link rel="stylesheet" crossorigin href="../../assets/thyssenkrupp-sheet-metal-CjnumRke.css">
+  </head>
+  <body data-page="thyssenkrupp-sheet-metal">
+    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../../" aria-label="HNNA home" data-aria-de="HNNA Startseite">
+      <span class="brand__mark" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
+      <span class="brand__text">
+        <span class="brand__name">HNNA</span>
+        <span class="brand__sub">Humans Need Not Apply</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
+        <li class="site-nav__group">
+          <button class="site-nav__link site-nav__toggle is-current" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
+            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="site-nav__menu" id="site-nav-use-cases">
+            <li><a class="site-nav__item" href="../../use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal" aria-current="page"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="../../use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="../../virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
+        <li><a class="site-nav__link" href="../../#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
+        <li><a class="site-nav__link" href="../../#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
+        <li><a class="site-nav__link" href="../../#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
+        <li><a class="site-nav__link" href="../../#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
+        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
+        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
+      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+</header>
+
+    <main id="main" class="tk">
+      <section class="tk-lab" id="lab" data-present-stops="0,0.5" aria-label="Interactive 3D replay of a real demonstration" data-aria-de="Interaktive 3D-Wiedergabe einer echten Demonstration">
+        <div class="tk-lab__sticky">
+          <div class="tk-lab__stage" id="tk-stage"></div>
+          <div class="tk-lab__shade" aria-hidden="true"></div>
+
+          <div class="tk-hud" aria-hidden="true">
+            <div class="tk-hud__beat hud-panel">
+              <div class="tk-hud__chips"><span class="chip chip--measured"><span lang="en">measured joints</span><span lang="de">gemessene Gelenke</span></span><span class="chip chip--concept"><span lang="en">objects reconstructed</span><span lang="de">Objekte rekonstruiert</span></span></div>
+              <p class="tk-hud__beatno"><span lang="en">BEAT</span><span lang="de">SCHRITT</span> <b data-beat-no>01</b> / <span data-beat-count>13</span></p>
+              <p class="tk-hud__title" data-beat-title><span lang="en">Home pose</span><span lang="de">Ausgangspose</span></p>
+              <p class="tk-hud__text" data-beat-text></p>
+              <p class="tk-hud__prompt"><span class="text-orange"><span lang="en">task</span><span lang="de">Aufgabe</span> ›</span> <span data-prompt></span><i class="tk-caret"></i></p>
+              <div class="tk-hud__wf">
+                <canvas class="tk-waterfall" data-waterfall width="560" height="172"></canvas>
+                <p class="tk-legend"><span>43 <span lang="en">joints · real values · 15 Hz</span><span lang="de">Gelenke · echte Werte · 15 Hz</span></span><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span></p>
+              </div>
+            </div>
+            <div class="tk-hud__tele hud-panel">
+              <p class="tk-hud__head"><span class="tk-live" aria-hidden="true"></span>REPLAY · EP 236 · ZeMA</p>
+              <dl class="tk-tele">
+                <div><dt>t</dt><dd data-tele="t">0.0 s</dd></div>
+                <div><dt><span lang="en">frame</span><span lang="de">Frame</span></dt><dd data-tele="frame">000 / 655</dd></div>
+                <div><dt><span lang="en">closure R</span><span lang="de">Schluss R</span></dt><dd data-tele="closure">0 %</dd></div>
+                <div><dt><span lang="en">palm speed</span><span lang="de">Handtempo</span></dt><dd data-tele="speed">0.00 m/s</dd></div>
+                <div class="tk-tele__dist"><dt><span lang="en">palm → edge</span><span lang="de">Hand → Kante</span></dt><dd data-tele="dist">—</dd></div>
+                <div><dt><span lang="en">plates</span><span lang="de">Bleche</span></dt><dd data-tele="placed">0 / 2</dd></div>
+              </dl>
+              <div class="tk-zone" data-zone><span class="tk-zone__bar"><i data-zone-fill></i><b class="tk-zone__mark"></b></span><span class="tk-zone__label"><span lang="en">6 cm zone</span><span lang="de">6-cm-Zone</span></span></div>
+              <canvas class="tk-trace" data-trace width="560" height="120"></canvas>
+              <div class="tk-legend"><span class="tk-legend__o"><span lang="en">hand closure</span><span lang="de">Handschluss</span></span><span class="tk-legend__b"><span lang="en">palm speed</span><span lang="de">Handtempo</span></span><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span></div>
+            </div>
+          </div>
+
+          <figure class="tk-pip" data-pip>
+            <div class="tk-pip__media">
+              <video id="tk-ego" muted playsinline loop preload="auto" poster="../../data/uc01-episode-000236.jpg" src="../../data/uc01-episode-000236.mp4" aria-label="Real head-camera video of episode 236" data-aria-de="Echtes Kopfkamera-Video von Episode 236"></video>
+              <div class="tk-pip__handle" data-split-handle role="slider" tabindex="0" aria-label="Real vs twin split" data-aria-de="Trenner echt ⟷ Zwilling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><span lang="en">REAL ⟷ TWIN</span><span lang="de">ECHT ⟷ ZWILLING</span></span></div>
+            </div>
+            <figcaption><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span><span lang="en">head camera · 640×480 · 15 fps</span><span lang="de">Kopfkamera · 640×480 · 15 fps</span></figcaption>
+          </figure>
+
+          <div class="tk-th" aria-hidden="true">
+            <p class="tk-th__label tk-th__label--real"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span><b><span lang="en">Head camera · ZeMA</span><span lang="de">Kopfkamera · ZeMA</span></b><span class="mono" data-th-real></span></p>
+            <p class="tk-th__label tk-th__label--twin"><span class="chip chip--measured"><span lang="en">43 joints measured</span><span lang="de">43 Gelenke gemessen</span></span><span class="chip chip--concept"><span lang="en">objects reconstructed</span><span lang="de">Objekte rekonstruiert</span></span><b><span lang="en">3D twin · same clock</span><span lang="de">3D-Zwilling · gleicher Takt</span></b><span class="mono" data-th-twin></span></p>
+            <p class="tk-th__cap"><b class="mono" data-th-no>01</b><span class="mono tk-th__of">/ <span data-beat-count>13</span></span><strong data-th-title></strong><span data-th-text></span></p>
+          </div>
+          <div class="tk-cine" aria-hidden="true">
+            <p class="tk-cine__no mono"><span lang="en">BEAT</span><span lang="de">SCHRITT</span> <b data-cine-no>01</b> / <span data-beat-count>13</span></p>
+            <p class="tk-cine__title" data-cine-title></p>
+            <p class="tk-cine__text" data-cine-text></p>
+            <p class="tk-cine__chips"><span class="chip chip--measured"><span lang="en">43 joints measured</span><span lang="de">43 Gelenke gemessen</span></span><span class="chip chip--concept"><span lang="en">objects reconstructed</span><span lang="de">Objekte rekonstruiert</span></span><span class="chip chip--orange"><span lang="en">teleoperated, not autonomous</span><span lang="de">teleoperiert, nicht autonom</span></span></p>
+          </div>
+          <button class="tk-view-exit" type="button" data-view-exit><span lang="en">Exit</span><span lang="de">Beenden</span> <kbd>Esc</kbd><kbd class="tk-view-exit__pd"><span lang="en">PgDn</span><span lang="de">Bild ↓</span></kbd></button>
+
+          <div class="tk-console glass" role="group" aria-label="Replay controls" data-aria-de="Wiedergabesteuerung" inert>
+            <div class="tk-console__row">
+              <button class="tk-play" data-play aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+              <div class="tk-time"><span data-time>00.0</span><small> / <span lang="en">43.6</span><span lang="de">43,6</span> s</small></div>
+              <div class="tk-scrub">
+                <canvas class="tk-scrub__map" data-minimap width="1200" height="64"></canvas>
+                <div class="tk-scrub__marks" data-marks></div>
+                <div class="tk-scrub__head" data-head></div>
+                <input type="range" min="0" max="43.6" step="0.01" value="0" data-scrub aria-label="Scrub through the recording" data-aria-de="Durch die Aufnahme spulen" />
+              </div>
+              <div class="tk-seg tk-seg--speed" role="group" aria-label="Playback speed" data-aria-de="Wiedergabegeschwindigkeit">
+                <button data-speed="0.5"><span lang="en">0.5×</span><span lang="de">0,5×</span></button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button>
+              </div>
+            </div>
+            <div class="tk-console__row tk-console__row--modes">
+              <div class="tk-seg tk-seg--cams" role="group" aria-label="Camera" data-aria-de="Kamera">
+                <button data-cam="director" aria-pressed="true"><span lang="en">Director</span><span lang="de">Regie</span></button>
+                <button data-cam="eye"><span lang="en">Robot eye</span><span lang="de">Roboterauge</span></button>
+                <button data-cam="side"><span lang="en">Side</span><span lang="de">Seite</span></button>
+                <button data-cam="top"><span lang="en">Top</span><span lang="de">Oben</span></button>
+                <button data-cam="orbit">Orbit</button>
+              </div>
+              <div class="tk-seg tk-seg--views" role="group" aria-label="Presentation view" data-aria-de="Präsentationsansicht">
+                <button data-view="theatre" aria-pressed="false" title="T"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="8.5" height="12" rx="1.5"/><rect x="13" y="6" width="8.5" height="12" rx="1.5"/></svg><span lang="en">Side by side</span><span lang="de">Nebeneinander</span></button>
+                <button data-view="cinema" aria-pressed="false" title="C"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M2.5 8.5h19M2.5 15.5h19"/></svg><span lang="en">Cinema</span><span lang="de">Kino</span></button>
+              </div>
+              <div class="tk-seg tk-seg--toggles" role="group" aria-label="Overlays" data-aria-de="Einblendungen">
+                <button data-toggle="ai" aria-pressed="true"><span lang="en">AI view</span><span lang="de">KI-Sicht</span></button>
+                <button data-toggle="trail" aria-pressed="true"><span lang="en">Trail</span><span lang="de">Spur</span></button>
+                <button data-toggle="xray"><span lang="en">X-ray</span><span lang="de">Röntgen</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="tk-orbit-hint" data-orbit-hint><span lang="en">Drag to orbit</span><span lang="de">Ziehen zum Drehen</span></p>
+        </div>
+
+        <div class="tk-lab__intro">
+          <div class="container tk-intro">
+            <nav class="uc-breadcrumb" aria-label="Breadcrumb" data-aria-de="Pfadnavigation"><a href="../../">HNNA</a><span>/</span><a href="../../#use-cases"><span lang="en">Use cases</span><span lang="de">Use Cases</span></a><span>/</span><span class="text-orange">UC-01</span></nav>
+            <p class="eyebrow">// UC-01 · thyssenkrupp Automotive Body Solutions · ZeMA</p>
+            <h1 class="display tk-intro__title" data-split><span lang="en">Shown, <span class="text-orange">not</span> programmed.</span><span lang="de">Gezeigt, <span class="text-orange">nicht</span> programmiert.</span></h1>
+            <p class="lead" data-reveal="blur" data-reveal-delay="0.35"><span lang="en">A demonstration teleoperated on the real Unitree G1 with Dex3 hands at ZeMA Saarbrücken, recorded joint by joint and replayed here on an exact 3D model. Two body-in-white stampings, one crate, 43.6 seconds. Scrub it, fly the camera, switch on the AI view.</span><span lang="de">Eine Demonstration, am echten Unitree G1 mit Dex3-Händen im ZeMA Saarbrücken teleoperiert, Gelenk für Gelenk aufgezeichnet und hier auf einem exakten 3D-Modell nachgespielt. Zwei Karosserie-Pressteile, eine Kiste, 43,6 Sekunden. Durchspulen, mit der Kamera fliegen, KI-Sicht einschalten.</span></p>
+            <div class="hero__meta" data-reveal-stagger="0.07">
+              <span class="chip chip--measured"><span lang="en">43 joints · measured</span><span lang="de">43 Gelenke · gemessen</span></span>
+              <span class="chip chip--concept"><span lang="en">objects reconstructed</span><span lang="de">Objekte rekonstruiert</span></span>
+              <span class="chip chip--orange"><span lang="en">real-G1 test · next</span><span lang="de">Test am echten G1 · als Nächstes</span></span>
+            </div>
+            <div class="btn-row tk-intro__cta" data-reveal="up" data-reveal-delay="0.5">
+              <a class="btn btn--primary tk-magnetic" href="#lab" data-take-control><span lang="en">Take control</span><span lang="de">Steuerung übernehmen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+              <a class="btn btn--secondary tk-magnetic" href="#lab" data-enter-view="theatre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="6" width="8.5" height="12" rx="1.5"/><rect x="13" y="6" width="8.5" height="12" rx="1.5"/></svg><span lang="en">Real vs. twin</span><span lang="de">Echt vs. Zwilling</span></a>
+              <a class="btn btn--ghost tk-magnetic" href="#how"><span lang="en">How it works</span><span lang="de">So funktioniert es</span></a>
+            </div>
+            <p class="tk-intro__partners mono small"><span lang="en">Use-case partner</span><span lang="de">Use-Case-Partner</span> thyssenkrupp Automotive Body Solutions · <span lang="en">testbed</span><span lang="de">Testfeld</span> ZeMA · <span lang="en" class="tk-nowrap">an East Side Fab innovation project</span><span lang="de" class="tk-nowrap">ein Innovationsprojekt der East Side Fab</span></p>
+          </div>
+          <div class="scroll-cue"><span lang="en">Scroll to take control</span><span lang="de">Scrollen zum Steuern</span></div>
+        </div>
+      </section>
+
+      <section class="tk-facts" aria-label="Key facts" data-aria-de="Eckdaten">
+        <div class="container">
+          <a class="tk-update" href="#blind" data-reveal="up">
+            <span class="tk-update__tag mono"><i class="tk-live" aria-hidden="true"></i><span lang="en">Update · 09.12.2026</span><span lang="de">Update · 09.12.2026</span></span>
+            <span class="tk-update__text"><span lang="en">In November the G1 got wrist cameras and a Jetson Thor backpack; ZeMA recorded a new sheet-metal dataset and trained a new model on it. Next: the test on the real G1, with the number of trials fixed in advance.</span><span lang="de">Im November bekam der G1 Handgelenkkameras und einen Jetson-Thor-Rucksack; ZeMA hat einen neuen Blech-Datensatz aufgenommen und darauf ein neues Modell trainiert. Als Nächstes: der Test am echten G1, mit vorab festgelegter Versuchszahl.</span></span>
+            <span class="tk-update__go mono"><span lang="en">Why: the blind spot</span><span lang="de">Warum: der tote Winkel</span> ↓</span>
+          </a>
+          <div class="tk-facts__grid" data-reveal-stagger="0.08">
+            <div class="stat"><span class="stat__value" data-count-to="250">250</span><span class="stat__label"><span lang="en">teleoperated demonstrations on the real G1 at ZeMA</span><span lang="de">teleoperierte Demonstrationen am echten G1 im ZeMA</span></span></div>
+            <div class="stat"><span class="stat__value" data-count-to="86214">86,214</span><span class="stat__label"><span lang="en">clean frames after the audit (200 episodes)</span><span lang="de">saubere Frames nach dem Audit (200 Episoden)</span></span></div>
+            <div class="stat"><span class="stat__value"><span data-count-to="43">43</span><small>min</small></span><span class="stat__label"><span lang="en">GR00T N1.7 training on the EU supercomputer Discoverer+</span><span lang="de">GR00T-N1.7-Training auf dem EU-Supercomputer Discoverer+</span></span></div>
+            <div class="stat"><span class="stat__value text-orange"><span data-count-to="30">30</span><small>/44</small></span><span class="stat__label"><span lang="en">audited episodes with the crate out of view: the reason for the new wrist cameras</span><span lang="de">geprüfte Episoden ohne Blick in die Kiste: der Grund für die neuen Handgelenkkameras</span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tk-problem" id="problem" data-present-offset="0.07">
+        <div class="container">
+          <div class="split split--wide-left">
+            <div>
+              <p class="eyebrow">// <span lang="en">The industrial problem</span><span lang="de">Das industrielle Problem</span></p>
+              <h2 data-split><span lang="en">Hand movements nobody ever built a machine for.</span><span lang="de">Handgriffe, für die nie jemand eine Maschine gebaut hat.</span></h2>
+              <blockquote class="tk-quote" data-reveal="blur">
+                <p><span lang="en">“Taking a sheet from the stack and placing it on the belt, exactly. Hundreds of times a day, always similar, never exactly the same.”</span><span lang="de">„Ein Blech vom Stapel nehmen und exakt aufs Band legen. Hunderte Male am Tag, immer ähnlich, nie genau gleich.“</span></p>
+                <cite class="mono small"><span lang="en">HNNA progress report M1, July 2026</span><span lang="de">HNNA-Fortschrittsbericht M1, Juli 2026</span></cite>
+              </blockquote>
+            </div>
+            <div class="tk-problem__cards" data-reveal-stagger="0.1">
+              <article class="card glow-card brackets"><span class="brackets__tl"></span>
+                <p class="tk-card__no mono">01</p>
+                <h3><span lang="en">Manual today</span><span lang="de">Heute Handarbeit</span></h3>
+                <p class="text-secondary"><span lang="en">Sheet-metal parts arrive on a conveyor or a stack. Picking and transferring them is repetitive and strains back, shoulders and concentration. It is hard to staff across shifts.</span><span lang="de">Blechteile kommen über Band oder Stapel. Greifen und Umsetzen ist repetitiv und kostet Rücken, Schultern und Konzentration. Über Schichten schwer zu besetzen.</span></p>
+              </article>
+              <article class="card glow-card brackets"><span class="brackets__tl"></span>
+                <p class="tk-card__no mono">02</p>
+                <h3><span lang="en">Changeovers kill the business case</span><span lang="de">Umrüsten killt den Business Case</span></h3>
+                <p class="text-secondary"><span lang="en">Classic automation pays off for one fixed part. Every new variant means reprogramming, so for medium lot sizes the numbers never close. These tasks stay with people.</span><span lang="de">Klassische Automation rechnet sich für ein festes Teil. Jede neue Variante heißt neu programmieren. Bei mittleren Losgrößen geht die Rechnung nie auf. Die Aufgabe bleibt beim Menschen.</span></p>
+              </article>
+              <article class="card glow-card brackets"><span class="brackets__tl"></span>
+                <p class="tk-card__no mono">03</p>
+                <h3><span lang="en">Show it instead</span><span lang="de">Stattdessen zeigen</span></h3>
+                <p class="text-secondary"><span lang="en">A Vision-Language-Action model turns a camera image plus one sentence into motion. The question changes from “can I afford a special machine?” to “how often do I have to show the task?”.</span><span lang="de">Ein Vision-Language-Action-Modell macht aus Kamerabild plus einem Satz eine Bewegung. Die Frage wird von „Kann ich mir eine Sondermaschine leisten?“ zu „Wie oft muss ich die Aufgabe zeigen?“.</span></p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tk-target" data-reveal="up" data-present-stop data-present-offset="-0.09">
+            <div class="tk-target__head">
+              <p class="eyebrow">// <span lang="en">Target vs. what we actually recorded</span><span lang="de">Ziel vs. was wir wirklich aufgenommen haben</span></p>
+              <div class="tk-seg" role="tablist" aria-label="Scenario" data-aria-de="Szenario">
+                <button role="tab" data-target-tab="target"><span lang="en">Target (spec)</span><span lang="de">Ziel (Spezifikation)</span></button>
+                <button role="tab" data-target-tab="real" aria-pressed="true"><span lang="en">Recorded at ZeMA</span><span lang="de">Aufgenommen im ZeMA</span></button>
+              </div>
+            </div>
+            <div class="tk-target__grid" data-target-grid data-view="real">
+              <div class="tk-target__row"><span class="tk-target__k"><span lang="en">Task</span><span lang="de">Aufgabe</span></span><span class="tk-target__v" data-v="target"><span lang="en">Detect the sheet on the conveyor, grasp, place it in a defined pose on the belt</span><span lang="de">Blech auf dem Band erkennen, greifen, in definierter Lage ablegen</span></span><span class="tk-target__v" data-v="real">“put the metal plates into the gray box”: <span lang="en">table → KLT crate</span><span lang="de">Tisch → KLT-Kiste</span></span></div>
+              <div class="tk-target__row"><span class="tk-target__k"><span lang="en">Belt</span><span lang="de">Band</span></span><span class="tk-target__v" data-v="target"><span lang="en">Fixed path; in the lab indexed stop-and-pick only</span><span lang="de">Fester Pfad; im Labor nur getaktet (Stop-and-Pick)</span></span><span class="tk-target__v" data-v="real"><span lang="en">No conveyor: table and crate</span><span lang="de">Kein Band: Tisch und Kiste</span></span></div>
+              <div class="tk-target__row"><span class="tk-target__k"><span lang="en">Parts</span><span lang="de">Teile</span></span><span class="tk-target__v" data-v="target"><span lang="en">Known geometries, limited variants</span><span lang="de">Bekannte Geometrien, wenige Varianten</span></span><span class="tk-target__v" data-v="real"><span lang="en">Two real thyssenkrupp stampings, identical in all 250 episodes</span><span lang="de">Zwei echte thyssenkrupp-Pressteile, identisch in allen 250 Episoden</span></span></div>
+              <div class="tk-target__row"><span class="tk-target__k">Hardware</span><span class="tk-target__v" data-v="target"><span lang="en">Cobot + 2D/3D camera + vacuum or magnet gripper (June spec)</span><span lang="de">Cobot + 2D/3D-Kamera + Vakuum- oder Magnetgreifer (Spezifikation Juni)</span></span><span class="tk-target__v" data-v="real"><span lang="en">Unitree G1 EDU 4 + Dex3-1 three-finger hands, fixed stance, head camera only (wrist cameras added in November)</span><span lang="de">Unitree G1 EDU 4 + Dex3-1-Dreifingerhände, feste Haltung, nur Kopfkamera (Handgelenkkameras seit November)</span></span></div>
+              <div class="tk-target__row"><span class="tk-target__k"><span lang="en">Light</span><span lang="de">Licht</span></span><span class="tk-target__v" data-v="target"><span lang="en">Changing hall light; reflective sheets are critical</span><span lang="de">Wechselndes Hallenlicht; spiegelnde Bleche sind kritisch</span></span><span class="tk-target__v" data-v="real"><span lang="en">Constant lab light</span><span lang="de">Konstantes Laborlicht</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface tk-how" id="how">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">How it works · step by step</span><span lang="de">So funktioniert es · Schritt für Schritt</span></p>
+            <h2 data-split><span lang="en">One pick-place, frame by frame.</span><span lang="de">Ein Pick-Place, Frame für Frame.</span></h2>
+            <p class="lead"><span lang="en">Scroll and the real recording moves with you. Every joint angle is measured at 15 Hz; the plates follow the measured hand.</span><span lang="de">Scrollen, und die echte Aufnahme bewegt sich mit. Jeder Gelenkwinkel ist mit 15 Hz gemessen; die Bleche folgen der gemessenen Hand.</span></p>
+          </div>
+          <div class="scrolly tk-scrolly">
+            <div class="scrolly__visual tk-how__visual">
+              <div class="tk-how__stage" id="tk-how-stage"></div>
+              <div class="tk-how__hud" aria-hidden="true">
+                <div class="tk-how__top"><span class="mono" data-how-step>01 / 08</span><span class="mono" data-how-time>t = 0.0 s</span></div>
+                <div class="tk-how__dots" data-how-dots></div>
+                <div class="tk-how__callout hud-panel" data-how-callout hidden></div>
+                <div class="tk-how__closure"><span class="mono"><span lang="en">closure</span><span lang="de">Handschluss</span></span><span class="tk-how__bar"><i data-how-closure></i></span></div>
+              </div>
+            </div>
+            <div class="scrolly__steps tk-steps" data-steps>
+              <article class="tk-step" data-present-stop data-present-offset="-0.07" data-t0="0" data-t1="3" data-cam="start">
+                <p class="tk-step__no">01</p>
+                <h3><span lang="en">Start pose</span><span lang="de">Startpose</span></h3>
+                <p><span lang="en">The G1 stands at the table on a fixture stand. Its head camera looks down: crate in the top third of the image, the plates in front, both Dex3 hands at the edges.</span><span lang="de">Der G1 steht auf einem Fixiergestell am Tisch. Die Kopfkamera blickt nach unten: Kiste im oberen Bilddrittel, Bleche davor, beide Dex3-Hände am Rand.</span></p>
+                <span class="chip chip--measured"><span lang="en">ep 236 · t 0–3 s</span><span lang="de">Ep. 236 · t 0–3 s</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="3" data-t1="8.5" data-cam="cone" data-fx="frustum">
+                <p class="tk-step__no">02</p>
+                <h3><span lang="en">Perceive</span><span lang="de">Wahrnehmen</span></h3>
+                <p><span lang="en">The orange cone is everything a VLA model gets to see: one RGB camera, 640×480, 15 fps. Plus the sentence <em>“put the metal plates into the gray box”</em>.</span><span lang="de">Der orange Kegel ist alles, was ein VLA-Modell sieht: eine RGB-Kamera, 640×480, 15 fps. Dazu der Satz <em>„put the metal plates into the gray box“</em>.</span></p>
+                <span class="chip chip--measured"><span lang="en">camera spec</span><span lang="de">Kameradaten</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="8.5" data-t1="11" data-cam="side" data-fx="zone">
+                <p class="tk-step__no">03</p>
+                <h3><span lang="en">Approach: the last 6 cm</span><span lang="de">Annähern: die letzten 6 cm</span></h3>
+                <p><span lang="en">The right arm reaches for the panel edge nearest the robot. In 500 simulated apple trials, lifting happened almost only when the hand got closer than 6&nbsp;cm (43&nbsp;% vs&nbsp;2&nbsp;%). The final approach, not “grasping” in general, is the lever.</span><span lang="de">Der rechte Arm greift zur nächstgelegenen Blechkante. In 500 simulierten Apfel-Versuchen gelang das Anheben fast nur, wenn die Hand näher als 6&nbsp;cm kam (43&nbsp;% vs.&nbsp;2&nbsp;%). Der letzte Anflug ist der Hebel, nicht das „Greifen“ an sich.</span></p>
+                <span class="chip chip--measured"><span lang="en">6 cm: apple benchmark, simulation</span><span lang="de">6 cm: Apfel-Benchmark, Simulation</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="11" data-t1="12.4" data-cam="macro" data-fx="pinch">
+                <p class="tk-step__no">04</p>
+                <h3><span lang="en">Edge pinch</span><span lang="de">Kantengriff</span></h3>
+                <p><span lang="en">Thumb against index and middle finger, flat on the sheet edge, exactly the grip in the spec. Watch the closure bar jump. The fingertip pads have tactile sensors; feeding their values into the model is a next step.</span><span lang="de">Daumen gegen Zeige- und Mittelfinger, flach an der Blechkante, genau der spezifizierte Griff. Der Schließbalken springt. Die Fingerkuppen haben Tastsensoren; ihre Werte ins Modell zu bringen, ist ein nächster Schritt.</span></p>
+                <span class="chip chip--measured"><span lang="en">closure 0.1 → 0.8</span><span lang="de">Schluss 0,1 → 0,8</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="12.4" data-t1="14.6" data-cam="crane" data-fx="trail">
+                <p class="tk-step__no">05</p>
+                <h3><span lang="en">Lift and tilt</span><span lang="de">Anheben und kippen</span></h3>
+                <p><span lang="en">The panel comes up and tilts toward the camera as the wrist rotates. The orange trail is the measured palm path.</span><span lang="de">Das Blech kommt hoch und kippt zur Kamera, das Handgelenk dreht. Die orange Spur ist der gemessene Handweg.</span></p>
+                <span class="chip chip--measured"><span lang="en">palm path · measured</span><span lang="de">Handweg · gemessen</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="14.6" data-t1="16.3" data-cam="crane" data-fx="trail">
+                <p class="tk-step__no">06</p>
+                <h3><span lang="en">Transport over the rim</span><span lang="de">Transport über den Rand</span></h3>
+                <p><span lang="en">The arm swings the panel over the crate rim. Legs and waist stay on Unitree’s own balance controller; the learned policy drives 28 dimensions: 2×7 arm and 2×7 Dex3 joints.</span><span lang="de">Der Arm schwenkt das Blech über den Kistenrand. Beine und Hüfte bleiben beim Balance-Regler von Unitree; die gelernte Policy steuert 28 Dimensionen: 2×7 Arm- und 2×7 Dex3-Gelenke.</span></p>
+                <span class="chip chip--concept"><span lang="en">plate pose reconstructed</span><span lang="de">Blechlage rekonstruiert</span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="16.3" data-t1="17.8" data-cam="top" data-fx="blind">
+                <p class="tk-step__no">07</p>
+                <h3><span lang="en">Release, blind</span><span lang="de">Ablegen, blind</span></h3>
+                <p><span lang="en">The hand opens and the panel drops in. From up here you see what the robot could not: in 30 of 44 audited episodes the head camera could not see into the crate. So in November the G1 got wrist cameras (teal) and a Jetson Thor backpack.</span><span lang="de">Die Hand öffnet, das Blech fällt hinein. Von hier oben sieht man, was der Roboter nicht sah: In 30 von 44 geprüften Episoden konnte die Kopfkamera nicht in die Kiste sehen. Deshalb bekam der G1 im November Handgelenkkameras (türkis) und einen Jetson-Thor-Rucksack.</span></p>
+                <span class="tk-step__chips"><span class="chip chip--measured"><span lang="en">30 / 44 · measured</span><span lang="de">30 / 44 · gemessen</span></span><span class="chip chip--concept"><span lang="en">wrist-camera mount illustrative</span><span lang="de">Kamera-Position illustrativ</span></span></span>
+              </article>
+              <article class="tk-step" data-present-stop data-present-offset="-0.38" data-t0="17.8" data-t1="43.6" data-cam="wide" data-fx="repeat">
+                <p class="tk-step__no">08</p>
+                <h3><span lang="en">Repeat, then go home</span><span lang="de">Wiederholen, dann heim</span></h3>
+                <p><span lang="en">The left hand slides the second plate over, the same edge grip follows. A protocol-A pick-place takes about <strong>28 s</strong> (median), protocol C with both plates about <strong>43 s</strong>. The requirements target is a median of ≤ 45 s.</span><span lang="de">Die linke Hand schiebt das zweite Blech heran, derselbe Kantengriff folgt. Ein Pick-Place nach Protokoll A dauert etwa <strong>28 s</strong> (Median), Protokoll C mit beiden Blechen etwa <strong>43 s</strong>. Ziel laut Anforderungen: Median ≤ 45 s.</span></p>
+                <span class="chip chip--measured"><span lang="en">≈ 414–432 frames @ 15 fps</span><span lang="de">≈ 414–432 Frames bei 15 fps</span></span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tk-blind" id="blind">
+        <div class="container">
+          <div class="tk-blind__head">
+            <div>
+              <p class="eyebrow">// <span lang="en">New since October · the blind spot</span><span lang="de">Neu seit Oktober · der tote Winkel</span></p>
+              <h2 data-split><span lang="en">What the robot couldn’t see.</span><span lang="de">Was der Roboter nicht sehen konnte.</span></h2>
+              <p class="lead"><span lang="en">We checked 44 of the 250 recordings frame by frame and found a blind spot: in 30, the head camera could not see into the crate, so the drop itself was out of view. A model needs that view to learn whether the plate landed, so the G1 got wrist cameras.</span><span lang="de">Wir haben 44 der 250 Aufnahmen Bild für Bild geprüft und einen toten Winkel gefunden: In 30 konnte die Kopfkamera nicht in die Kiste sehen, das Ablegen selbst war nicht im Bild. Ein Modell braucht diesen Blick, um zu lernen, ob das Blech gelandet ist; deshalb bekam der G1 Handgelenkkameras.</span></p>
+            </div>
+            <p class="tk-blind__big" aria-label="30 of 44" data-aria-de="30 von 44"><b data-blind-count>30</b><small>/ 44</small><span class="chip chip--measured"><span lang="en">measured · visual audit, Sept 2026</span><span lang="de">gemessen · Sichtprüfung, Sept. 2026</span></span></p>
+          </div>
+          <div class="tk-blind__wall" data-blind role="img" aria-label="44 real head-camera frames from the audited episodes. 30 are marked: crate interior not visible." data-aria-de="44 echte Kopfkamera-Bilder der geprüften Episoden. 30 sind markiert: Kisteninneres nicht sichtbar."></div>
+          <div class="tk-blind__legend mono small">
+            <span><i class="tk-sw tk-sw--occ"></i><span lang="en">crate interior out of view</span><span lang="de">Kisteninneres nicht im Bild</span></span>
+            <span><i class="tk-sw tk-sw--ok"></i><span lang="en">no occlusion tagged</span><span lang="de">keine Verdeckung markiert</span></span>
+            <span><i class="tk-sw tk-sw--dead"></i><span lang="en">dead block · robot still</span><span lang="de">toter Block · Roboter steht</span></span>
+            <span class="tk-blind__tip" data-blind-tip aria-live="polite"><span lang="en">Hover a frame</span><span lang="de">Bild anfahren</span></span>
+          </div>
+
+          <div class="tk-blind__fix" data-present-stop data-present-offset="-0.08">
+            <figure class="tk-los media-frame">
+              <svg viewBox="0 0 560 330" data-los role="img" aria-label="Side view: the crate's near wall hides the inside from the head camera, a wrist camera above the crate sees inside" data-aria-de="Seitenansicht: Die vordere Kistenwand verdeckt die Sicht der Kopfkamera, eine Handgelenkkamera über der Kiste sieht hinein"></svg>
+              <figcaption><span class="chip chip--concept"><span lang="en">schematic</span><span lang="de">Schema</span></span><span lang="en">Line of sight, side view. Camera model and mount of the new wrist cameras are not documented.</span><span lang="de">Sichtlinie, Seitenansicht. Kameramodell und Montage der neuen Handgelenkkameras sind nicht dokumentiert.</span></figcaption>
+            </figure>
+            <div class="tk-fix">
+              <p class="eyebrow">// <span lang="en">The response · November 2026</span><span lang="de">Die Antwort · November 2026</span></p>
+              <ol class="tk-fix__list" data-reveal-stagger="0.09">
+                <li class="tk-fix__step tk-fix__step--problem"><span class="tk-fix__no mono">01</span><div><b><span lang="en">The crate is out of view</span><span lang="de">Die Kiste ist nicht im Bild</span></b><span><span lang="en">In these episodes the camera image does not show whether the plate landed.</span><span lang="de">In diesen Episoden zeigt das Kamerabild nicht, ob das Blech gelandet ist.</span></span></div><em class="chip chip--measured">30 / 44</em></li>
+                <li class="tk-fix__step"><span class="tk-fix__no mono">02</span><div><b><span lang="en">Wrist cameras + Jetson Thor</span><span lang="de">Handgelenkkameras + Jetson Thor</span></b><span><span lang="en">Cameras at the hands, a Jetson Thor computer in a backpack on the G1.</span><span lang="de">Kameras an den Händen, ein Jetson-Thor-Rechner im Rucksack des G1.</span></span></div><em class="chip chip--measured"><span lang="en">fitted</span><span lang="de">verbaut</span></em></li>
+                <li class="tk-fix__step"><span class="tk-fix__no mono">03</span><div><b><span lang="en">New dataset</span><span lang="de">Neuer Datensatz</span></b><span><span lang="en">Teleoperated demonstrations with the wrist cameras, recorded at ZeMA.</span><span lang="de">Teleoperierte Demonstrationen mit den Handgelenkkameras, aufgenommen im ZeMA.</span></span></div><em class="chip chip--measured"><span lang="en">recorded</span><span lang="de">aufgenommen</span></em></li>
+                <li class="tk-fix__step"><span class="tk-fix__no mono">04</span><div><b><span lang="en">New model</span><span lang="de">Neues Modell</span></b><span><span lang="en">Trained by ZeMA on the new data.</span><span lang="de">Von ZeMA auf den neuen Daten trainiert.</span></span></div><em class="chip chip--measured"><span lang="en">trained</span><span lang="de">trainiert</span></em></li>
+                <li class="tk-fix__step tk-fix__step--open"><span class="tk-fix__no mono">05</span><div><b><span lang="en">Test on the real G1</span><span lang="de">Test am echten G1</span></b><span><span lang="en">With a number of trials fixed in advance, and the result goes on this page.</span><span lang="de">Mit vorab festgelegter Versuchszahl; das Ergebnis kommt auf diese Seite.</span></span></div><em class="chip chip--orange"><span lang="en">next</span><span lang="de">als Nächstes</span></em></li>
+              </ol>
+              <p class="tk-fix__note mono small"><span lang="en">This page adds episode count, model type and results of the new dataset and model once they are published. Sources: project final report (draft, 07.12.2026), jour fixe 26.11.2026.</span><span lang="de">Episodenzahl, Modelltyp und Ergebnisse von neuem Datensatz und Modell ergänzt diese Seite, sobald sie veröffentlicht sind. Quellen: Projektabschlussbericht (Entwurf, 07.12.2026), Jour fixe 26.11.2026.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tk-data" id="data">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Data &amp; models</span><span lang="de">Daten &amp; Modelle</span></p>
+            <h2 data-split><span lang="en">From a human hand to model weights.</span><span lang="de">Von der Menschenhand zu Modellgewichten.</span></h2>
+            <p class="lead"><span lang="en">Five stations, two places: ZeMA in Saarbrücken records and runs, the EU supercomputer Discoverer+ in Sofia trains.</span><span lang="de">Fünf Stationen, zwei Orte: Das ZeMA in Saarbrücken nimmt auf und betreibt, der EU-Supercomputer Discoverer+ in Sofia trainiert.</span></p>
+          </div>
+
+          <ol class="tk-pipe" data-pipe>
+            <li class="tk-pipe__node"><span class="tk-pipe__icon">01</span><strong><span lang="en">Show</span><span lang="de">Zeigen</span></strong><small><span lang="en">Human teleoperation of the real G1 at ZeMA</span><span lang="de">Mensch teleoperiert den echten G1 im ZeMA</span></small><b class="mono"><span lang="en">250 demos</span><span lang="de">250 Demos</span></b></li>
+            <li class="tk-pipe__node"><span class="tk-pipe__icon">02</span><strong><span lang="en">Record</span><span lang="de">Aufnehmen</span></strong><small><span lang="en">LeRobot v2.1, 43-dim state + action, head camera</span><span lang="de">LeRobot v2.1, 43-dim Zustand + Aktion, Kopfkamera</span></small><b class="mono"><span lang="en">105,443 frames</span><span lang="de">105.443 Frames</span></b></li>
+            <li class="tk-pipe__node"><span class="tk-pipe__icon">03</span><strong>Audit</strong><small><span lang="en">Claude skill with 100+ checks, before any GPU time</span><span lang="de">Claude-Skill mit 100+ Prüfungen, vor jeder GPU-Stunde</span></small><b class="mono"><span lang="en">200 clean</span><span lang="de">200 sauber</span></b></li>
+            <li class="tk-pipe__node"><span class="tk-pipe__icon">04</span><strong><span lang="en">Train</span><span lang="de">Trainieren</span></strong><small>GR00T N1.7 · Discoverer+ · EuroHPC AI Factory</small><b class="mono">42:43 min</b></li>
+            <li class="tk-pipe__node"><span class="tk-pipe__icon">05</span><strong><span lang="en">Run</span><span lang="de">Ausführen</span></strong><small><span lang="en">On the real G1 at ZeMA, inference on an RTX 5090 workstation next to the robot</span><span lang="de">Am echten G1 im ZeMA, Inferenz auf einer RTX-5090-Workstation neben dem Roboter</span></small><b class="mono text-orange"><span lang="en">next · fixed number of trials</span><span lang="de">als Nächstes · feste Versuchszahl</span></b></li>
+          </ol>
+
+          <div class="tk-clean" id="dataset" data-clean data-present-stop data-present-offset="-0.08">
+            <div class="tk-clean__head">
+              <div>
+                <p class="eyebrow">// <span lang="en">The dataset wall · cleaned live</span><span lang="de">Die Datensatz-Wand · live bereinigt</span></p>
+                <h3 class="tk-clean__title"><span lang="en">250 episodes. 200 make the cut.</span><span lang="de">250 Episoden. 200 schaffen es ins Training.</span></h3>
+              </div>
+              <div class="tk-clean__steps" role="group" aria-label="Clean-up steps" data-aria-de="Schritte der Bereinigung">
+                <button type="button" data-clean-step="0" aria-pressed="true"><b>01</b><span lang="en">Recorded</span><span lang="de">Aufgenommen</span></button>
+                <button type="button" data-clean-step="1" aria-pressed="false"><b>02</b><span lang="en">Audit</span><span lang="de">Audit</span></button>
+                <button type="button" data-clean-step="2" aria-pressed="false"><b>03</b><span lang="en">Hold out</span><span lang="de">Zurückhalten</span></button>
+                <button type="button" data-clean-step="3" aria-pressed="false"><b>04</b><span lang="en">Train</span><span lang="de">Trainieren</span></button>
+                <button type="button" class="tk-clean__replay" data-clean-replay aria-label="Replay the clean-up" data-aria-de="Bereinigung erneut abspielen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+              </div>
+            </div>
+            <div class="tk-clean__stage">
+              <div class="tk-clean__wall" data-wall role="img" aria-label="Grid of 250 episodes coloured by audit result" data-aria-de="Raster aus 250 Episoden, eingefärbt nach Prüfergebnis"></div>
+              <span class="tk-clean__tag tk-clean__tag--dead mono" data-tag-dead><span lang="en">dead block · 35 · robot standing still</span><span lang="de">toter Block · 35 · Roboter steht still</span></span>
+              <span class="tk-clean__tag tk-clean__tag--c mono" data-tag-c><span lang="en">protocol C · 15 · held out (ep 236 = the replay above)</span><span lang="de">Protokoll C · 15 · zurückgehalten (Ep. 236 = das Replay oben)</span></span>
+              <div class="tk-clean__bar" data-train>
+                <div class="tk-clean__barhead mono"><span><b>GR00T N1.7</b> · Discoverer+ · 4 × H200 · <span lang="en">Run A, 14.09.2026</span><span lang="de">Run A, 14.09.2026</span></span><span><b data-train-steps>0</b> / <span lang="en">4,000 steps</span><span lang="de">4.000 Schritte</span> · <b data-train-time>00:00</b> / 42:43</span></div>
+                <div class="tk-clean__track"><i data-train-fill></i></div>
+              </div>
+            </div>
+            <div class="tk-clean__foot">
+              <dl class="tk-clean__stats">
+                <div><dt><span lang="en">episodes</span><span lang="de">Episoden</span></dt><dd data-wall-eps>250</dd></div>
+                <div><dt>frames</dt><dd data-wall-frames>105,443</dd></div>
+                <div><dt><span lang="en">minutes</span><span lang="de">Minuten</span></dt><dd data-wall-min>—</dd></div>
+              </dl>
+              <p class="tk-clean__cap" data-clean-cap aria-live="polite"></p>
+            </div>
+            <div class="tk-wall__legend mono">
+              <span><i class="sw sw--raw"></i><span lang="en">recorded</span><span lang="de">aufgenommen</span></span><span><i class="sw sw--a1"></i>A1 · 0–119</span><span><i class="sw sw--a2"></i>A2 · 120–199</span><span><i class="sw sw--dead"></i><span lang="en">dead</span><span lang="de">tot</span> · 200–234</span><span><i class="sw sw--c"></i>C · 235–249</span>
+              <span class="tk-wall__tip" data-wall-tip aria-live="polite"><span lang="en">Hover a tile</span><span lang="de">Kachel anfahren</span></span>
+            </div>
+          </div>
+
+          <div class="tk-lessons" data-present-stop data-present-offset="-0.1">
+            <div class="tk-retract card card--elevated" data-reveal="up">
+              <p class="eyebrow">// <span lang="en">Self-correction, live</span><span lang="de">Selbstkorrektur, live</span></p>
+              <p class="tk-retract__line" data-tk-gate><span class="tk-retract__num" data-count-to="4">4</span> <span lang="en">blockers in the first audit (12.09.)</span><span lang="de">Blocker im ersten Audit (12.09.)</span> <span class="tk-retract__arrow">→</span> <span class="tk-retract__num text-orange" data-count-to="3">3</span> <span lang="en">retracted on 14.09.</span><span lang="de">am 14.09. zurückgezogen</span></p>
+              <p class="text-secondary"><span lang="en">They came from metadata copied through a browser, not from the dataset. Rule since then: audits only on original data.</span><span lang="de">Sie stammten aus per Browser kopierten Metadaten, nicht aus dem Datensatz. Regel seitdem: Audits nur auf Originaldaten.</span></p>
+            </div>
+            <figure class="tk-endings media-frame" data-reveal="up">
+              <video muted playsinline loop preload="none" data-autoplay poster="../../media/uc01/two-endings.jpg" data-src="/media/uc01/two-endings.mp4" width="960" height="360"></video>
+              <figcaption><span class="chip chip--measured"><span lang="en">real · teleoperated</span><span lang="de">echt · teleoperiert</span></span><span lang="en"><b>One sentence, two endings.</b> Same task string, “put the metal plates into the gray box”: left, a plate stays on the table; right, the table ends empty. That is why the audit splits protocols.</span><span lang="de"><b>Ein Satz, zwei Enden.</b> Gleicher Aufgabensatz, „put the metal plates into the gray box“: links bleibt ein Blech liegen, rechts endet der Tisch leer. Deshalb trennt das Audit die Protokolle.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="tk-vla split" data-present-stop data-present-offset="-0.14">
+            <div>
+              <p class="eyebrow">// <span lang="en">The model</span><span lang="de">Das Modell</span></p>
+              <h3><span lang="en">Image + sentence in. Motion out.</span><span lang="de">Bild + Satz rein. Bewegung raus.</span></h3>
+              <p class="text-secondary"><span lang="en">NVIDIA GR00T N1.7 (3.5 B parameters, open weights under the NVIDIA Open Model License) was the only one of five open model families that grasped more than once in HNNA’s apple benchmark (UnifoLM: 1 of 40). For the sheet metal it was fine-tuned from the stock base model with the vision tower frozen; projector and diffusion head trained.</span><span lang="de">NVIDIA GR00T N1.7 (3,5 Mrd. Parameter, offene Gewichte unter der NVIDIA Open Model License) war die einzige von fünf offenen Modellfamilien, die im Apfel-Benchmark von HNNA mehr als einmal griff (UnifoLM: 1 von 40). Für das Blech wurde es vom Basismodell aus nachtrainiert, Vision-Tower eingefroren, Projektor und Diffusion-Head trainiert.</span></p>
+              <ul class="tk-ticks mono small">
+                <li><span lang="en">input</span><span lang="de">Eingabe</span>: ego_view 640×480 + “put the metal plates into the gray box”</li>
+                <li><span lang="en">output</span><span lang="de">Ausgabe</span>: <span lang="en">28-dim action (2×7 arm + 2×7 Dex3)</span><span lang="de">28-dim Aktion (2×7 Arm + 2×7 Dex3)</span></li>
+                <li><span lang="en">inference</span><span lang="de">Inferenz</span>: RTX 5090 · <span lang="en">on-board Jetson Orin NX only 2.9–4.6 decisions/s</span><span lang="de">Jetson Orin NX an Bord nur 2,9–4,6 Entscheidungen/s</span></li>
+              </ul>
+              <span class="chip chip--concept"><span lang="en">network diagram is a concept</span><span lang="de">Netzwerkgrafik ist ein Konzept</span></span>
+            </div>
+            <div class="tk-vla__viz media-frame">
+              <canvas data-vla width="720" height="480" aria-label="Concept animation: camera patches and words flow through a network into an action chunk" data-aria-de="Konzeptanimation: Kamera-Patches und Wörter fließen durch ein Netz in einen Aktions-Chunk"></canvas>
+            </div>
+          </div>
+
+          <div class="tk-train" data-present-stop data-present-offset="-0.12">
+            <div class="tk-train__map media-frame">
+              <svg viewBox="0 0 640 400" data-map aria-label="Data link from ZeMA Saarbrücken to Discoverer+ in Sofia" data-aria-de="Datenverbindung von ZeMA Saarbrücken zu Discoverer+ in Sofia"></svg>
+            </div>
+            <div class="tk-train__info">
+              <p class="eyebrow">// <span lang="en">Training pulse · Run A, 14.09.2026</span><span lang="de">Trainingspuls · Run A, 14.09.2026</span></p>
+              <h3><span lang="en">Saarbrücken → Sofia → Saarbrücken.</span><span lang="de">Saarbrücken → Sofia → Saarbrücken.</span></h3>
+              <div class="tk-train__stats" data-tk-gate>
+                <div class="stat"><span class="stat__value" data-count-to="4000">4,000</span><span class="stat__label"><span lang="en">steps on 4 × H200</span><span lang="de">Schritte auf 4 × H200</span></span></div>
+                <div class="stat"><span class="stat__value">42:43</span><span class="stat__label"><span lang="en">wall time (min:s)</span><span lang="de">Laufzeit (min:s)</span></span></div>
+                <div class="stat"><span class="stat__value"><span data-count-to="34">34</span><small>GB</small></span><span class="stat__label"><span lang="en">checkpoint back to ZeMA</span><span lang="de">Checkpoint zurück ins ZeMA</span></span></div>
+              </div>
+              <div class="tk-loss">
+                <svg viewBox="0 0 400 150" data-loss aria-label="Training loss from 1.188 to about 0.040" data-aria-de="Trainingsverlust von 1,188 auf etwa 0,040"></svg>
+                <p class="tk-loss__cap mono small"><span>loss <span lang="en"><b>1.188</b> → <b>≈ 0.040</b></span><span lang="de"><b>1,188</b> → <b>≈ 0,040</b></span></span><span class="chip chip--concept"><span lang="en">curve shape illustrative · endpoints measured</span><span lang="de">Kurvenform illustrativ · Endpunkte gemessen</span></span></p>
+              </div>
+              <p class="tk-callout"><span lang="en"><b>Fits the demos ≠ can do the task.</b> A low loss only means the model imitates the demonstrations. Batch 128, lr 1e-4, peak memory 347 GiB of 900 G requested.</span><span lang="de"><b>Bildet die Demos nach ≠ kann die Aufgabe.</b> Ein niedriger Loss heißt nur, dass das Modell die Demonstrationen nachahmt. Batch 128, lr 1e-4, Spitzenspeicher 347 GiB von 900 G angefragt.</span></p>
+            </div>
+          </div>
+
+          <div class="tk-models" data-present-stop data-present-offset="-0.16">
+            <div class="tk-models__head">
+              <p class="eyebrow">// <span lang="en">Why GR00T? The apple benchmark</span><span lang="de">Warum GR00T? Der Apfel-Benchmark</span></p>
+              <span class="chip chip--measured"><span lang="en">apple benchmark · simulation · data as of 09.09.2026 · same G1 + Dex3</span><span lang="de">Apfel-Benchmark · Simulation · Stand 09.09.2026 · gleicher G1 + Dex3</span></span>
+            </div>
+            <div class="tk-models__list" data-models>
+              <div class="tk-model" data-val="87"><span class="tk-model__name">GR00T N1.7 <small>NVIDIA · <span lang="en">3.5B</span><span lang="de">3,5 Mrd.</span> · Open Model License</small></span><span class="tk-model__bar"><i></i><i class="tk-model__own" data-own="62"></i></span><span class="tk-model__res"><span class="tk-key tk-key--ref"><b>34/39</b> <span lang="en">ref</span><span lang="de">Ref.</span></span> · <span class="tk-key tk-key--own"><b>24/39</b> <span lang="en">own</span><span lang="de">eigen</span></span></span></div>
+              <div class="tk-model" data-val="0"><span class="tk-model__name">π0.5 <small>Physical Intelligence · <span lang="en">3.6B</span><span lang="de">3,6 Mrd.</span> · Apache 2.0</small></span><span class="tk-model__bar"><i></i></span><span class="tk-model__res"><span lang="en">does not grasp</span><span lang="de">greift nicht</span></span></div>
+              <div class="tk-model" data-val="0"><span class="tk-model__name">LingBot-VLA 2.0 <small>Ant Group · <span lang="en">6.4B</span><span lang="de">6,4 Mrd.</span> · Apache 2.0</small></span><span class="tk-model__bar"><i></i></span><span class="tk-model__res"><span lang="en">does not grasp</span><span lang="de">greift nicht</span></span></div>
+              <div class="tk-model" data-val="2.5"><span class="tk-model__name">UnifoLM-VLA-0 <small>Unitree · <span lang="en">8.9B</span><span lang="de">8,9 Mrd.</span> · CC BY-NC-SA</small></span><span class="tk-model__bar"><i></i></span><span class="tk-model__res"><b>1/40</b></span></div>
+              <div class="tk-model tk-model--na" data-val="0"><span class="tk-model__name">SmolVLA <small>Hugging Face · <span lang="en">0.45B</span><span lang="de">0,45 Mrd.</span> · Apache 2.0</small></span><span class="tk-model__bar"><i></i></span><span class="tk-model__res"><span lang="en">not tested (data format)</span><span lang="de">nicht getestet (Datenformat)</span></span></div>
+            </div>
+            <p class="text-muted small"><span lang="en">Model size does not predict skill: the 8.9 B model grasped once in 40 trials.</span><span lang="de">Modellgröße sagt nichts über Können: Das 8,9-Mrd.-Modell griff einmal in 40 Versuchen.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface tk-results" id="results">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Results</span><span lang="de">Ergebnisse</span></p>
+            <h2 data-split><span lang="en">What is measured, and what comes next.</span><span lang="de">Was gemessen ist, und was als Nächstes kommt.</span></h2>
+            <p class="lead"><span lang="en">The project’s first industrial part on the real robot. Data and training are done, and the blind spot has an answer. Next comes the number that matters most: a success rate on the real G1.</span><span lang="de">Das erste Industrieteil des Projekts am echten Roboter. Daten und Training stehen, der tote Winkel hat eine Antwort. Als Nächstes kommt die wichtigste Zahl: eine Erfolgsquote am echten G1.</span></p>
+          </div>
+
+          <div class="tk-res" data-present-stop data-present-offset="-0.07">
+            <div class="tk-res__grid" data-reveal-stagger="0.06">
+              <div class="tk-res__cell"><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span><span class="tk-res__v" data-count-to="250">250</span><span class="tk-res__l"><span lang="en">demonstrations recorded</span><span lang="de">Demonstrationen aufgenommen</span></span></div>
+              <div class="tk-res__cell"><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span><span class="tk-res__v"><span data-count-to="14" data-count-decimals="1">14.0</span>&#8239;%</span><span class="tk-res__l"><span lang="en">dead episodes found by the audit (35)</span><span lang="de">tote Episoden im Audit gefunden (35)</span></span></div>
+              <div class="tk-res__cell"><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span><span class="tk-res__v"><span data-count-to="95.8" data-count-decimals="1">95.8</span><small>min</small></span><span class="tk-res__l"><span lang="en">clean training data (200 episodes)</span><span lang="de">saubere Trainingsdaten (200 Episoden)</span></span></div>
+              <div class="tk-res__cell"><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span><span class="tk-res__v">≈<span data-count-to="28">28</span><small>s</small></span><span class="tk-res__l"><span lang="en">per pick-place, protocol A median (target ≤ 45 s)</span><span lang="de">pro Pick-Place, Protokoll A Median (Ziel ≤ 45 s)</span></span></div>
+              <div class="tk-res__cell"><span class="chip chip--measured"><span lang="en">documented</span><span lang="de">dokumentiert</span></span><span class="tk-res__v"><span data-count-to="3">3</span></span><span class="tk-res__l"><span lang="en">sheet-metal models trained: Run A (14.09.), Run B, warm start from the apple model (16.09.), and ZeMA’s wrist-camera model (Nov)</span><span lang="de">Blech-Modelle trainiert: Run A (14.09.), Run B mit Warmstart vom Apfel-Modell (16.09.) und das Handgelenkkamera-Modell von ZeMA (Nov.)</span></span></div>
+              <div class="tk-res__cell tk-res__cell--open"><span class="chip chip--blocked"><span lang="en">not measured yet</span><span lang="de">noch nicht gemessen</span></span><span class="tk-res__v">—</span><span class="tk-res__l"><span lang="en">success rate on sheet metal: it will come from the real G1, as there is no simulation environment for it. It goes here with task, model, trials and date.</span><span lang="de">Erfolgsquote am Blech: Sie kommt vom echten G1, denn eine Simulationsumgebung dafür gibt es nicht. Sie steht hier mit Aufgabe, Modell, Versuchen und Datum.</span></span></div>
+            </div>
+          </div>
+
+          <div class="tk-footage split" data-present-stop data-present-offset="-0.14">
+            <div>
+              <p class="eyebrow">// <span lang="en">Real footage · G1 head camera</span><span lang="de">Echte Aufnahmen · G1-Kopfkamera</span></p>
+              <h3><span lang="en">Every start looks the same. That is the lesson.</span><span lang="de">Jeder Start sieht gleich aus. Genau das ist die Lektion.</span></h3>
+              <p class="text-secondary"><span lang="en">Drag across 20 start and end frames from episodes 0–110. The crate never moves; the plates start in one small patch; no edge-up or flipped starts. A policy learns to handle a moved box only if the demos show one: variance has to be recorded.</span><span lang="de">Über 20 Start- und Endbilder aus Episode 0–110 ziehen. Die Kiste bewegt sich nie, die Bleche starten auf einem kleinen Fleck, keine hochkant oder gewendeten Starts. Mit einer verschobenen Kiste umgehen lernt eine Policy nur, wenn die Demos eine zeigen: Varianz muss aufgenommen werden.</span></p>
+              <div class="hero__meta"><span class="chip chip--measured"><span lang="en">real · ZeMA head camera</span><span lang="de">echt · ZeMA-Kopfkamera</span></span></div>
+            </div>
+            <div class="tk-ba media-frame" data-ba style="--ba: 50%">
+              <img src="../../media/uc01/end-grid-c.jpg" alt="End frames of episodes 0 to 110: plates placed into the crate" aria-label="End frames of episodes 0 to 110: plates placed into the crate" data-aria-de="Endbilder der Episoden 0 bis 110: Bleche in der Kiste" loading="lazy" />
+              <div class="tk-ba__top"><img src="../../media/uc01/start-grid-c.jpg" alt="Start frames of episodes 0 to 110: plates on the table in front of the crate" aria-label="Start frames of episodes 0 to 110: plates on the table in front of the crate" data-aria-de="Startbilder der Episoden 0 bis 110: Bleche auf dem Tisch vor der Kiste" loading="lazy" /></div>
+              <span class="tk-ba__tag tk-ba__tag--l mono">START</span><span class="tk-ba__tag tk-ba__tag--r mono">END</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Compare start and end frames" data-aria-de="Start- und Endbild vergleichen" data-ba-range />
+              <span class="tk-ba__handle" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="tk-strip" data-reveal="up">
+            <div class="tk-strip__track" data-strip tabindex="0" aria-label="Filmstrip of episode 156, scroll horizontally" data-aria-de="Filmstreifen von Episode 156, horizontal scrollen">
+              <img src="../../media/uc01/strip-ep156-c.jpg" alt="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" aria-label="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" data-aria-de="Acht Bilder eines ganzen Pick-Place in Episode 156 mit Handschluss- und Tempokurve" width="1560" height="674" loading="lazy" />
+            </div>
+            <p class="caption"><span class="chip chip--measured"><span lang="en">ep 156 · 53 s</span><span lang="de">Ep. 156 · 53 s</span></span><span lang="en">One full pick-place with the measured hand closure (orange) and speed (grey).<span class="tk-strip__hint"> Drag to scrub.</span></span><span lang="de">Ein ganzes Pick-Place mit gemessenem Handschluss (orange) und Tempo (grau).<span class="tk-strip__hint"> Ziehen zum Spulen.</span></span></p>
+          </div>
+
+          <div class="tk-biz" data-present-stop data-present-offset="-0.08">
+            <div class="tk-biz__gauge">
+              <svg viewBox="0 0 200 200" data-gauge aria-label="AUCA automation-readiness score 76 of 100" data-aria-de="AUCA-Score für Automatisierungsreife: 76 von 100">
+                <circle cx="100" cy="100" r="84" class="tk-gauge__track" />
+                <circle cx="100" cy="100" r="84" class="tk-gauge__bar" data-gauge-bar />
+              </svg>
+              <div class="tk-biz__gauge-v"><span data-count-to="76">76</span><small>/100</small><em>AUCA</em></div>
+            </div>
+            <div class="tk-biz__body">
+              <p class="eyebrow">// <span lang="en">Business check · EmAI quick checks, 27.06.2026</span><span lang="de">Business-Check · EmAI-Quick-Checks, 27.06.2026</span></p>
+              <h3><span lang="en">Technically pilot-ready. Economically: the next step.</span><span lang="de">Technisch pilotreif. Wirtschaftlich: der nächste Schritt.</span></h3>
+              <div class="tk-biz__row">
+                <div><span class="mono small text-muted">RICE</span><b><span lang="en">2.1</span><span lang="de">2,1</span></b></div>
+                <div><span class="mono small text-muted"><span lang="en">Autonomy</span><span lang="de">Autonomie</span></span><b>L2</b></div>
+                <div class="tk-biz__pay">
+                  <span class="mono small text-muted">Payback</span>
+                  <b><span data-payback>24.8</span> <small><span lang="en">months</span><span lang="de">Monate</span></small></b>
+                  <div class="tk-seg tk-seg--sm" role="group" aria-label="FTE equivalent" data-aria-de="FTE-Äquivalent"><button data-fte="1" aria-pressed="true"><span lang="en">1.0</span><span lang="de">1,0</span> FTE</button><button data-fte="1.5"><span lang="en">1.5</span><span lang="de">1,5</span> FTE</button></div>
+                </div>
+              </div>
+              <p class="tk-biz__legend mono small text-muted"><span lang="en">AUCA: EmAI automation-readiness score, 0–100 · RICE: priority score, reach × impact × confidence ÷ effort · Autonomy L2: fixed path, known parts</span><span lang="de">AUCA: EmAI-Score für Automatisierungsreife, 0–100 · RICE: Prioritäts-Score, Reichweite × Wirkung × Zuversicht ÷ Aufwand · Autonomie L2: fester Ablauf, bekannte Teile</span></p>
+              <p class="text-muted small"><span lang="en">Assumed economics: capex €120k, €70k savings per FTE minus €12k opex per year. ODD yes · hardware yes · safety partial · ROI partial. Next with thyssenkrupp: real cycle times and variants for the business case.</span><span lang="de">Angenommene Wirtschaftlichkeit: Capex 120 T€, 70 T€ Einsparung pro FTE minus 12 T€ Opex pro Jahr. ODD ja · Hardware ja · Sicherheit teilweise · ROI teilweise. Als Nächstes mit thyssenkrupp: reale Taktzeiten und Varianten für den Business Case.</span></p>
+            </div>
+          </div>
+
+          <blockquote class="tk-reco glass brackets" data-reveal="scale" data-present-stop data-present-offset="-0.12"><span class="brackets__tl"></span>
+            <p class="eyebrow">// <span lang="en">Recommendation · HNNA interim report (as of 25.09.2026), §6.3</span><span lang="de">Empfehlung · HNNA-Zwischenbericht (Stand 25.09.2026), §6.3</span></p>
+            <p class="tk-reco__q"><span lang="en">“Check a cobot with a suction gripper first. Use a VLA only for strongly changing parts, as a pilot. Suitability of the Dex3 hand for sheet metal is not proven.”</span><span lang="de">„Zuerst einen Cobot mit Sauggreifer prüfen. VLA nur bei stark wechselnden Teilen, als Pilot. Die Eignung der Dex3-Hand für Blech ist nicht nachgewiesen.“</span></p>
+            <p class="text-secondary small"><span lang="en">We say this on our own showcase page, because it helps you choose. The cognitive robot in humanoid form earns its place where parts and tasks keep changing.</span><span lang="de">Das sagen wir auf unserer eigenen Showcase-Seite, weil es bei der Wahl hilft. Der kognitive Roboter in Menschengestalt verdient seinen Platz dort, wo sich Teile und Aufgaben ständig ändern.</span></p>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section tk-learn" id="learnings" data-present-offset="0.075">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></p>
+            <h2 data-split><span lang="en">Measure first, then believe.</span><span lang="de">Erst messen, dann glauben.</span></h2>
+          </div>
+          <div class="grid grid--3 tk-learn__cards" data-reveal-stagger="0.07">
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k"><span lang="en">1.188 → 0.040</span><span lang="de">1,188 → 0,040</span></p><h3><span lang="en">Low loss ≠ capability</span><span lang="de">Niedriger Loss ≠ Können</span></h3><p class="text-secondary"><span lang="en">It only means the model imitates the demonstrations, not that it can do the task.</span><span lang="de">Das heißt nur, dass das Modell die Demonstrationen nachbildet, nicht, dass es die Aufgabe kann.</span></p></article>
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k">30 / 44</p><h3><span lang="en">Look through the robot’s eyes first</span><span lang="de">Erst durch die Augen des Roboters schauen</span></h3><p class="text-secondary"><span lang="en">The head camera could not see the plate land in 30 of 44 audited episodes. Check the camera view before recording hundreds of demos.</span><span lang="de">Die Kopfkamera sah das Blech in 30 von 44 geprüften Episoden nicht landen. Den Kamerablick prüfen, bevor Hunderte Demos aufgenommen werden.</span></p></article>
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k">14 %</p><h3><span lang="en">One protocol per task string</span><span lang="de">Ein Protokoll pro Aufgabensatz</span></h3><p class="text-secondary"><span lang="en">Three protocols hid under one sentence, and 14 % of the episodes showed a robot standing still. Audit every session right away.</span><span lang="de">Drei Protokolle versteckten sich unter einem Satz, und 14 % der Episoden zeigten einen stillstehenden Roboter. Jede Session sofort auditieren.</span></p></article>
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k">≥ 50 · ~10</p><h3><span lang="en">Plan variance actively</span><span lang="de">Varianz aktiv planen</span></h3><p class="text-secondary"><span lang="en">At least 50 successful demos per task and about 10 per variation, e.g. 5 crate positions × 10.</span><span lang="de">Mindestens 50 erfolgreiche Demos pro Aufgabe und etwa 10 pro Variation, z. B. 5 Kistenpositionen × 10.</span></p></article>
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k">17 → 1 / 39</p><h3><span lang="en">Never re-encode</span><span lang="de">Nie neu kodieren</span></h3><p class="text-secondary"><span lang="en">Re-encoding NVIDIA’s dataset alone dropped success from 17 to 1 of 39 (simulation). Fixed in October and verified on 804 files; the grasp re-test is still to come.</span><span lang="de">Allein das Umkodieren von NVIDIAs Datensatz ließ den Erfolg von 17 auf 1 von 39 fallen (Simulation). Im Oktober behoben und an 804 Dateien geprüft; der Greiftest dazu kommt noch.</span></p></article>
+            <article class="card glow-card tk-lcard"><p class="tk-lcard__k">43 / 22</p><h3><span lang="en">Show your errors</span><span lang="de">Fehler zeigen</span></h3><p class="text-secondary"><span lang="en">Pre-registered expectations: 43 confirmed and 22 retracted findings (as of 25.09.). Ask partners for cycle times, variants and forces early.</span><span lang="de">Vorab festgelegte Erwartungen: 43 bestätigte und 22 zurückgezogene Befunde (Stand 25.09.). Taktzeiten, Varianten und Kräfte früh bei Partnern erfragen.</span></p></article>
+          </div>
+
+          <div class="tk-var" id="variance" data-present-stop data-present-offset="-0.14">
+            <div class="tk-var__copy">
+              <p class="eyebrow">// <span lang="en">Will it work here?</span><span lang="de">Klappt es auch hier?</span></p>
+              <h3><span lang="en">Raise the table 4 cm. Add one lamp.</span><span lang="de">Tisch 4 cm höher. Eine Lampe dazu.</span></h3>
+              <p class="text-secondary"><span lang="en">The September sheet-metal data has no variance yet, so this test for UC-01 is still ahead. HNNA’s apple benchmark shows why it matters: one small change of scene, and success drops by a third (reference) to two thirds (own model).</span><span lang="de">Die Blechdaten vom September haben noch keine Varianz, deshalb steht dieser Test für UC-01 noch aus. Der Apfel-Benchmark von HNNA zeigt, warum er zählt: eine kleine Szenenänderung, und der Erfolg fällt um ein Drittel (Referenz) bis zwei Drittel (eigenes Modell).</span></p>
+              <div class="tk-seg" role="group" aria-label="Scene" data-aria-de="Szene">
+                <button data-scene="v16" aria-pressed="true"><span lang="en">Calibrated scene</span><span lang="de">Kalibrierte Szene</span></button>
+                <button data-scene="s01">+4 cm · +1 <span lang="en">lamp</span><span lang="de">Lampe</span></button>
+              </div>
+              <div class="tk-var__bars">
+                <div class="tk-var__bar"><span class="mono small"><span lang="en">NVIDIA reference</span><span lang="de">NVIDIA-Referenz</span></span><span class="tk-var__track"><i data-var-ref style="--v: 87%"></i></span><b data-var-ref-v>87 %</b></div>
+                <div class="tk-var__bar"><span class="mono small"><span lang="en">own fine-tune</span><span lang="de">eigenes Modell</span></span><span class="tk-var__track"><i data-var-own style="--v: 62%"></i></span><b data-var-own-v>62 %</b></div>
+              </div>
+              <p class="tk-var__msg mono small"><span class="chip chip--measured"><span lang="en">numbers: apple benchmark · simulation · n = 39 · data as of 09.09.2026</span><span lang="de">Zahlen: Apfel-Benchmark · Simulation · n = 39 · Stand 09.09.2026</span></span> <span class="chip chip--concept"><span lang="en">drawing illustrative</span><span lang="de">Zeichnung illustrativ</span></span></p>
+            </div>
+            <div class="tk-var__viz media-frame">
+              <svg viewBox="0 0 520 340" data-var-svg aria-label="Side view: a learned grasp path misses when the table is 4 cm higher" data-aria-de="Seitenansicht: Ein gelernter Greifpfad verfehlt, wenn der Tisch 4 cm höher steht"></svg>
+              <p class="tk-var__verdict" data-var-verdict><span lang="en">Variance must be recorded, not hoped for.</span><span lang="de">Varianz muss aufgenommen werden, nicht erhofft.</span></p>
+            </div>
+          </div>
+
+          <div class="tk-rel" id="reliability" data-present-stop data-present-offset="-0.12">
+            <div class="tk-rel__clock">
+              <svg viewBox="0 0 300 300" data-clock aria-label="8-hour shift clock with intervention flags" data-aria-de="8-Stunden-Schichtuhr mit Eingriffsmarken"></svg>
+              <div class="tk-rel__center"><b data-rel-count>40</b><span><span lang="en">interventions per shift</span><span lang="de">Eingriffe pro Schicht</span></span></div>
+            </div>
+            <div class="tk-rel__copy">
+              <p class="eyebrow">// <span lang="en">The road to 99 %</span><span lang="de">Der Weg zu 99 %</span></p>
+              <h3><span lang="en">Industry expects more than 99 %.</span><span lang="de">Die Industrie erwartet mehr als 99 %.</span></h3>
+              <p class="text-secondary"><span lang="en">Drag the success rate. At 90 % an 8-hour shift means an intervention every 12 minutes. The model in the HNNA interim report (as of 25.09.2026) assumes 400 picks per shift.</span><span lang="de">Erfolgsquote ziehen. Bei 90 % heißt eine 8-Stunden-Schicht: alle 12 Minuten ein Eingriff. Das Modell im HNNA-Zwischenbericht (Stand 25.09.2026) nimmt 400 Picks pro Schicht an.</span></p>
+              <label class="tk-rel__slider">
+                <span class="mono small"><span lang="en">success rate</span><span lang="de">Erfolgsquote</span> <b data-rel-rate>90 %</b></span>
+                <input type="range" min="0" max="3" step="1" value="1" data-rel-range aria-label="Success rate: 60, 90, 99 or 99.9 percent" data-aria-de="Erfolgsquote: 60, 90, 99 oder 99,9 Prozent" list="tk-rel-ticks" />
+                <span class="tk-rel__ticks mono"><span>60 %</span><span>90 %</span><span>99 %</span><span><span lang="en">99.9 %</span><span lang="de">99,9 %</span></span></span>
+              </label>
+              <p class="tk-rel__every mono" data-rel-every><span lang="en">one every 12 min</span><span lang="de">einer alle 12 min</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface tk-next" id="next">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Status 09.12.2026 · for the final jour fixe</span><span lang="de">Stand 09.12.2026 · zum finalen Jour fixe</span></p>
+            <h2 data-split><span lang="en">What’s done. What’s next.</span><span lang="de">Was erledigt ist. Was als Nächstes kommt.</span></h2>
+            <p class="lead"><span lang="en">Across the project, first autonomous trials on the real G1 are running and being evaluated. For sheet metal, the real-robot success rate is the next milestone; it goes on this page with task, model, number of trials and date.</span><span lang="de">Projektweit laufen erste autonome Versuche am echten G1 und werden ausgewertet. Für das Blech ist die Erfolgsquote am echten Roboter der nächste Meilenstein; sie kommt mit Aufgabe, Modell, Versuchszahl und Datum auf diese Seite.</span></p>
+          </div>
+          <div class="tk-next__grid" data-present-stop data-present-offset="-0.06">
+            <ol class="tk-status" data-reveal-stagger="0.07">
+              <li class="tk-status__item is-done"><p class="tk-status__when mono">Sept 2026</p><h3><span lang="en">250 demos, audited, two runs trained</span><span lang="de">250 Demos, auditiert, zwei Läufe trainiert</span></h3><p class="text-secondary"><span lang="en">Run A on 14.09., Run B (warm start from the apple model) finished on 16.09. on Discoverer+.</span><span lang="de">Run A am 14.09., Run B (Warmstart vom Apfel-Modell) am 16.09. auf Discoverer+ fertig trainiert.</span></p><span class="chip chip--measured"><span lang="en">done</span><span lang="de">erledigt</span></span></li>
+              <li class="tk-status__item is-done"><p class="tk-status__when mono">Nov 2026</p><h3><span lang="en">Wrist cameras, new data, new model</span><span lang="de">Handgelenkkameras, neue Daten, neues Modell</span></h3><p class="text-secondary"><span lang="en">Wrist cameras and a Jetson Thor backpack on the G1. ZeMA recorded a new dataset and trained a new model on it.</span><span lang="de">Handgelenkkameras und ein Jetson-Thor-Rucksack am G1. ZeMA hat einen neuen Datensatz aufgenommen und darauf ein neues Modell trainiert.</span></p><span class="chip chip--measured"><span lang="en">done</span><span lang="de">erledigt</span></span></li>
+              <li class="tk-status__item is-done"><p class="tk-status__when mono">25.11.2026</p><h3><span lang="en">Closing presentation, FabConnection #3</span><span lang="de">Abschlusspräsentation, FabConnection #3</span></h3><p class="text-secondary"><span lang="en">At East Side Fab in Saarbrücken, with the G1 live on stage, teleoperated that evening.</span><span lang="de">In der East Side Fab in Saarbrücken, mit dem G1 live auf der Bühne, an diesem Abend ferngesteuert.</span></p><span class="chip chip--measured"><span lang="en">done</span><span lang="de">erledigt</span></span></li>
+              <li class="tk-status__item is-next"><p class="tk-status__when mono"><span lang="en">next</span><span lang="de">als Nächstes</span></p><h3><span lang="en">Test the new model on the real G1</span><span lang="de">Neues Modell am echten G1 testen</span></h3><p class="text-secondary"><span lang="en">With a number of trials fixed in advance. Published with sample size and date, never as a bare percentage.</span><span lang="de">Mit vorab festgelegter Versuchszahl. Veröffentlicht mit Fallzahl und Datum, nie als nackte Prozentzahl.</span></p><span class="chip chip--orange"><span lang="en">next</span><span lang="de">als Nächstes</span></span></li>
+              <li class="tk-status__item is-open"><p class="tk-status__when mono"><span lang="en">open</span><span lang="de">offen</span></p><h3><span lang="en">Grip-force measurement</span><span lang="de">Griffkraftmessung</span></h3><p class="text-secondary"><span lang="en">The manufacturer gives no Dex3 grip force in newtons, so it is on our measurement list; 500 g payload per hand is the binding limit. The measurement shows whether UC-01 works with the Dex3.</span><span lang="de">Der Hersteller nennt keine Dex3-Griffkraft in Newton, deshalb steht sie auf unserer Messliste; 500 g Traglast pro Hand ist die harte Grenze. Die Messung zeigt, ob UC-01 mit der Dex3 geht.</span></p><span class="chip tk-chip--open"><span lang="en">open</span><span lang="de">offen</span></span></li>
+              <li class="tk-status__item is-open"><p class="tk-status__when mono"><span lang="en">end Dec 2026</span><span lang="de">Ende Dez. 2026</span></p><h3><span lang="en">MS2: demonstrator at ZeMA, final report</span><span lang="de">MS2: Demonstrator im ZeMA, Abschlussbericht</span></h3><p class="text-secondary"><span lang="en">Target: one robot, three stations at ZeMA (apple, sheet metal, washbasin). Build status at project end: to be confirmed.</span><span lang="de">Ziel: ein Roboter, drei Stationen im ZeMA (Apfel, Blech, Waschbecken). Aufbaustand zum Projektende: wird bestätigt.</span></p><span class="chip tk-chip--open"><span lang="en">open</span><span lang="de">offen</span></span></li>
+              <li class="tk-status__item is-later" data-present-stop data-present-offset="-0.735"><p class="tk-status__when mono">2027</p><h3><span lang="en">VLA + reinforcement learning</span><span lang="de">VLA + Reinforcement Learning</span></h3><p class="text-secondary"><span lang="en">Learning from its own mistakes (π*0.6, HIL-SERL) takes success from about 60 % to more than 90 % in the literature.</span><span lang="de">Lernen aus eigenen Fehlern (π*0.6, HIL-SERL) hebt den Erfolg in der Literatur von etwa 60 % auf über 90 %.</span></p><span class="chip chip--concept"><span lang="en">literature</span><span lang="de">Literatur</span></span></li>
+            </ol>
+            <div class="tk-next__side">
+              <a class="tk-tour card glow-card brackets" href="../../virtual-tour/"><span class="brackets__tl"></span>
+                <p class="eyebrow">// <span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></p>
+                <h3><span lang="en">See where the G1 stands at ZeMA.</span><span lang="de">Sehen, wo der G1 im ZeMA steht.</span></h3>
+                <p class="text-secondary small"><span lang="en">Its station in a 3D reconstruction of ZeMA Halle 10, Saarbrücken.</span><span lang="de">Seine Station in einer 3D-Rekonstruktion der ZeMA-Halle 10 in Saarbrücken.</span></p>
+                <span class="tk-tour__go mono"><span lang="en">Visit the robot online</span><span lang="de">Den Roboter online besuchen</span> →</span>
+              </a>
+              <aside class="tk-v2d card card--elevated">
+                <p class="eyebrow">// <span lang="en">Research · learning from watching people</span><span lang="de">Forschung · Lernen durch Zuschauen</span></p>
+                <h3><span lang="en">Human video → robot data</span><span lang="de">Menschenvideo → Roboterdaten</span></h3>
+                <figure class="tk-v2d__hands"><img src="../../media/uc01/handpose.jpg" alt="Three views of a 3D hand estimated from a phone video of the sheet-metal move" aria-label="Three views of a 3D hand estimated from a phone video of the sheet-metal move" data-aria-de="Drei Ansichten einer 3D-Hand, geschätzt aus einem Handyvideo der Blech-Bewegung" width="1060" height="340" loading="lazy" /></figure>
+                <p class="text-secondary small"><span lang="en">From a 6.5-second phone video of the sheet-metal move we estimated the worker’s hand in 3D, frame by frame: 193 of 193 frames. Next steps toward the robot: the sheet’s motion, the contacts and the transfer to a three-finger hand.</span><span lang="de">Aus einem 6,5-Sekunden-Handyvideo der Blech-Bewegung haben wir die Hand des Werkers Bild für Bild in 3D geschätzt: 193 von 193 Bildern. Die nächsten Schritte zum Roboter: Bewegung des Blechs, Kontakte und die Übertragung auf eine Dreifingerhand.</span></p>
+                <span class="chip chip--concept"><span lang="en">estimate, not measured</span><span lang="de">Schätzung, nicht gemessen</span></span>
+                <div class="tk-v2d__bars">
+                  <p class="mono small text-muted"><span lang="en">NVIDIA Video-to-Data Challenge, first run (G1 + Dex3, 1,024 simulated worlds):</span><span lang="de">NVIDIA Video-to-Data Challenge, erster Lauf (G1 + Dex3, 1.024 simulierte Welten):</span></p>
+                  <div><span class="mono small"><span lang="en">walk, grasp, lift</span><span lang="de">gehen, greifen, heben</span></span><span class="tk-v2d__track"><i style="--v: 96%"></i></span><b>96 %</b></div>
+                  <div><span class="mono small"><span lang="en">falls during carry</span><span lang="de">fällt beim Tragen</span></span><span class="tk-v2d__track tk-v2d__track--bad"><i style="--v: 99.6%"></i></span><b><span lang="en">99.6–100 %</span><span lang="de">99,6–100 %</span></b></div>
+                </div>
+                <span class="chip chip--measured"><span lang="en">simulation</span><span lang="de">Simulation</span></span>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section tk-partners" id="partners">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <p class="eyebrow">// <span lang="en">Who made this possible</span><span lang="de">Wer das möglich gemacht hat</span></p>
+            <h2 data-split><span lang="en">One cell, four partners.</span><span lang="de">Eine Zelle, vier Partner.</span></h2>
+          </div>
+          <div class="grid grid--4 tk-partners__grid" data-reveal-stagger="0.08">
+            <a class="card glow-card tk-pcard" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
+              <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="56" height="56" />
+              <h3>East Side Fab e.V.</h3>
+              <p class="text-secondary small"><span lang="en">Innovation program and funding frame in Saarland. ESF is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Innovationsprogramm und Förderrahmen im Saarland. Die ESF wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+            </a>
+            <a class="card glow-card tk-pcard" href="https://www.zema.de/" target="_blank" rel="noopener">
+              <span class="tk-pcard__word">ZeMA</span>
+              <h3>ZeMA gGmbH</h3>
+              <p class="text-secondary small"><span lang="en">Centre for Mechatronics and Automation Technology, Saarbrücken. Robot, lab and RTX 5090 workstation; co-recorded the teleoperation datasets.</span><span lang="de">Zentrum für Mechatronik und Automatisierungstechnik, Saarbrücken. Roboter, Labor und RTX-5090-Workstation; hat die Teleoperations-Datensätze mit aufgenommen.</span></p>
+            </a>
+            <div class="card glow-card tk-pcard">
+              <span class="tk-pcard__word tk-pcard__word--sm">thyssenkrupp</span>
+              <h3>thyssenkrupp Automotive Body Solutions</h3>
+              <p class="text-secondary small"><span lang="en">Use-case partner from body-in-white. Supplied the real sample sheet-metal parts now at ZeMA.</span><span lang="de">Use-Case-Partner aus dem Karosseriebau. Hat die echten Blech-Musterteile geliefert, die jetzt im ZeMA liegen.</span></p>
+            </div>
+            <a class="card glow-card tk-pcard" href="https://www.emai.dev/en" target="_blank" rel="noopener">
+              <span class="tk-pcard__word">Em<b>AI</b></span>
+              <h3>EmAI</h3>
+              <p class="text-secondary small"><span lang="en">Project lead. Data pipeline, audits, training on Discoverer+, the measurement bench and this site.</span><span lang="de">Projektleitung. Datenpipeline, Audits, Training auf Discoverer+, der Messstand und diese Seite.</span></p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight tk-cta">
+        <div class="container">
+          <div class="tk-cta__share glass brackets"><span class="brackets__tl"></span>
+            <div>
+              <p class="eyebrow">// <span lang="en">Share the demonstrator</span><span lang="de">Demonstrator teilen</span></p>
+              <h2 class="tk-cta__title"><span lang="en">250 demos. 43 minutes of training. <span class="text-orange">Zero</span> marketing numbers.</span><span lang="de">250 Demos. 43 Minuten Training. <span class="text-orange">Null</span> Marketing-Zahlen.</span></h2>
+              <p class="text-secondary"><span lang="en">Know someone who moves sheet metal by hand? Send them the replay.</span><span lang="de">Sie kennen jemanden, der Bleche von Hand bewegt? Schicken Sie ihm das Replay.</span></p>
+            </div>
+            <div data-share data-share-text="A real sheet-metal demonstration on the Unitree G1 + Dex3, replayed in 3D. 250 demos, 43 min training, every number with its source. #HNNA" data-share-text-de="Eine echte Blech-Demonstration am Unitree G1 + Dex3, in 3D nachgespielt. 250 Demos, 43 min Training, jede Zahl mit Quelle. #HNNA" data-share-post="Shown, not programmed: a cognitive robot in humanoid form, taught a thyssenkrupp sheet-metal task by human demonstration.&#10;&#10;• 250 teleoperated demonstrations on the real Unitree G1 + Dex3 at ZeMA Saarbrücken&#10;• Audited down to 200 clean episodes, trained on the EU supercomputer Discoverer+ in 43 minutes&#10;• Since November: wrist cameras on the G1, a new dataset and a new model (ZeMA), because the head camera could not see into the crate in 30 of 44 audited episodes&#10;• Next: the test on the real G1. Its success rate comes with sample size and date.&#10;&#10;An East Side Fab innovation project with ZeMA and thyssenkrupp Automotive Body Solutions. Scrub the real recording in 3D:&#10;&#10;#HNNA #EmbodiedAI #Robotics" data-share-post-de="Gezeigt, nicht programmiert: ein kognitiver Roboter in Menschengestalt lernt eine thyssenkrupp-Blechaufgabe aus menschlichen Demonstrationen.&#10;&#10;• 250 teleoperierte Demonstrationen am echten Unitree G1 + Dex3 im ZeMA Saarbrücken&#10;• Per Audit auf 200 saubere Episoden reduziert, in 43 Minuten auf dem EU-Supercomputer Discoverer+ trainiert&#10;• Seit November: Handgelenkkameras am G1, ein neuer Datensatz und ein neues Modell (ZeMA), weil die Kopfkamera in 30 von 44 geprüften Episoden nicht in die Kiste sah&#10;• Als Nächstes: der Test am echten G1. Seine Erfolgsquote kommt mit Fallzahl und Datum.&#10;&#10;Ein Innovationsprojekt der East Side Fab mit ZeMA und thyssenkrupp Automotive Body Solutions. Die echte Aufnahme in 3D durchspulen:&#10;&#10;#HNNA #EmbodiedAI #Robotik"></div>
+          </div>
+          <div class="next-wrap"><nav class="next-cards" aria-label="More from HNNA" data-aria-de="Mehr von HNNA" data-reveal-stagger="0.08"><a class="next-card glow-card" href="../../"><span class="next-card__media"><img src="../../media/img/hero-g1-apple-zema.jpg" width="2000" height="1334" alt="" loading="lazy" decoding="async" /></span><span class="next-card__body"><span class="next-card__code"><span aria-hidden="true">←</span> HNNA</span><strong class="next-card__title"><span lang="en">The whole project</span><span lang="de">Das ganze Projekt</span></strong><span class="next-card__sub"><span lang="en">Humans Need Not Apply · June – December 2026</span><span lang="de">Humans Need Not Apply · Juni – Dezember 2026</span></span></span></a><a class="next-card glow-card" href="../../use-cases/villeroy-boch-ceramics/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/uc02-loop.jpg" data-src="/media/home/uc02-loop.mp4"></video><span class="chip chip--concept next-card__chip"><span lang="en">concept · 3D illustration</span><span lang="de">Konzept · 3D-Illustration</span></span></span><span class="next-card__body"><span class="next-card__code">UC-02 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></strong><span class="next-card__sub"><span lang="en">Villeroy & Boch · decision on 10 Dec</span><span lang="de">Villeroy & Boch · Entscheidung am 10.12.</span></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></span></a><a class="next-card glow-card" href="../../virtual-tour/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/twin-station.jpg" data-src="/media/home/twin-station.mp4"></video><span class="chip chip--illustrative next-card__chip"><span lang="en">reconstruction</span><span lang="de">Rekonstruktion</span></span></span><span class="next-card__body"><span class="next-card__code">TOUR <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></strong><span class="next-card__sub">ZeMA Halle 10 · Saarbrücken</span></span></a></nav></div>
+          <p class="tk-cta__note mono small text-muted"><span lang="en">Recording: ZeMA teleoperation, holdout episode 236 (15 Hz, 43.6 s). Joint angles measured; table, crate and plates are procedurally modelled, plate poses reconstructed from the hand trajectory. Status as of December 2026. Sources: HNNA interim report (as of 25.09.2026, data as of 09/2026), dataset audit (14.09.2026), project final report (draft, 07.12.2026), jour fixe decks 12.11. and 26.11.2026. Real ZeMA/thyssenkrupp footage, shown subject to partner approval.</span><span lang="de">Aufnahme: ZeMA-Teleoperation, Holdout-Episode 236 (15 Hz, 43,6 s). Gelenkwinkel gemessen; Tisch, Kiste und Bleche prozedural modelliert, Blechlagen aus der Handbahn rekonstruiert. Stand Dezember 2026. Quellen: HNNA-Zwischenbericht (Stand 25.09.2026, Daten 09/2026), Datensatz-Audit (14.09.2026), Projektabschlussbericht (Entwurf, 07.12.2026), Jour-fixe-Decks 12.11. und 26.11.2026. Echte ZeMA-/thyssenkrupp-Aufnahmen, gezeigt vorbehaltlich der Freigabe der Partner.</span></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
+      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
+      <div class="partner-row">
+        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
+          <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
+          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
+        </a>
+        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
+          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
+          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
+        </a>
+        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
+          <span class="partner__emai" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
+          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
+        </a>
+      </div>
+      <p class="site-footer__apps">
+        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
+        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
+      </p>
+    </div>
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
+        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+      </div>
+      <nav aria-label="Explore" data-aria-de="Entdecken">
+        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
+        <ul><li><a href="../../use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="../../use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="../../virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
+      </nav>
+      <nav aria-label="Links">
+        <p class="footer-title">Links</p>
+        <ul>
+          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
+          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
+          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
+          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__share">
+        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
+        <div class="share" data-share data-share-compact></div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p class="small text-muted">
+        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="../../licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
+        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="../../licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
+        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
+        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="../../licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
+      </p>
+      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

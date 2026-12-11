@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Where touch makes the difference: Villeroy &amp; Boch ceramics · HNNA</title>
+    <meta name="description" content="A Villeroy &amp; Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda." />
+    <meta name="hnna:title-de" content="Wo der Tastsinn den Unterschied macht: Villeroy &amp; Boch Keramik · HNNA" />
+    <meta name="hnna:description-de" content="Dekoraufgabe von Villeroy &amp; Boch, getestet im ZeMA: Ein 3D-Touch-Test mit einem exakten Modell des Unitree G1 zeigt, warum Tastsinn der Schlüssel zum präzisen Platzieren ist. Stand Dezember 2026: mit der heutigen Hand noch nicht möglich; Werkzeug oder angepasste Aufgabe steht auf der Tagesordnung." />
+    <meta name="hnna:og-image" content="og/villeroy-boch-ceramics.jpg" />
+    <meta name="hnna:og-alt" content="Digital twin of the G1 Dex3 hand attempting a precise sticker placement" />
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#090C0F" />
+<meta name="color-scheme" content="dark" />
+<meta name="site-root" content="../../" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
+<script>
+  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
+     A ?lang= link is remembered, so the language survives clicks to other pages. */
+  ;(function () {
+    var d = document.documentElement, l = null, q = null
+    try {
+      q = new URLSearchParams(location.search).get('lang')
+      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
+      l = q || localStorage.getItem('hnna-lang')
+    } catch (e) {}
+    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
+    d.lang = l
+    d.dataset.lang = l
+    d.dataset.titleEn = document.title
+    var td = "Wo der Tastsinn den Unterschied macht: Villeroy & Boch Keramik · HNNA"
+    if (l === 'de' && td) document.title = td
+    d.classList.add('js')
+    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
+    try {
+      var p = new URLSearchParams(location.search).get('present')
+      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
+      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
+    } catch (e) {}
+  })()
+</script>
+<link rel="canonical" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
+<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
+<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/?lang=de" />
+<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
+<link rel="icon" type="image/svg+xml" href="../../brand/emai-icon-v2.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../brand/emai-icon-32-v2.png" />
+<link rel="apple-touch-icon" href="../../brand/emai-apple-touch-v2.png" />
+<link rel="preload" href="../../fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+<script>;(function(){try{var r='../../',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
+<meta property="og:title" content="Where touch makes the difference: Villeroy &amp; Boch ceramics · HNNA" />
+<meta property="og:description" content="A Villeroy &amp; Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda." />
+<meta property="og:url" content="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
+<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Digital twin of the G1 Dex3 hand attempting a precise sticker placement" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Where touch makes the difference: Villeroy &amp; Boch ceramics · HNNA" />
+<meta name="twitter:description" content="A Villeroy &amp; Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda." />
+<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/#page","url":"https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/","name":"Where touch makes the difference: Villeroy & Boch ceramics · HNNA","description":"A Villeroy & Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
+
+    <script type="module" crossorigin src="../../assets/villeroy-boch-ceramics-DsidfVqQ.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="../../assets/motion-tC3qjMt3.js">
+    <link rel="modulepreload" crossorigin href="../../assets/shared-vHn_v8aM.js">
+    <link rel="modulepreload" crossorigin href="../../assets/preload-helper-uBIymjUX.js">
+    <link rel="stylesheet" crossorigin href="../../assets/shared-Bwb5Wds8.css">
+    <link rel="stylesheet" crossorigin href="../../assets/villeroy-boch-ceramics-DzA-yu13.css">
+  </head>
+  <body data-page="villeroy-boch-ceramics">
+    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="../../" aria-label="HNNA home" data-aria-de="HNNA Startseite">
+      <span class="brand__mark" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
+      <span class="brand__text">
+        <span class="brand__name">HNNA</span>
+        <span class="brand__sub">Humans Need Not Apply</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="../../#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
+        <li class="site-nav__group">
+          <button class="site-nav__link site-nav__toggle is-current" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
+            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="site-nav__menu" id="site-nav-use-cases">
+            <li><a class="site-nav__item" href="../../use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="../../use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics" aria-current="page"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="../../virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
+        <li><a class="site-nav__link" href="../../#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
+        <li><a class="site-nav__link" href="../../#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
+        <li><a class="site-nav__link" href="../../#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
+        <li><a class="site-nav__link" href="../../#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
+        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
+        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
+      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+</header>
+
+    <main id="main">
+      <section class="hero uc2-hero" id="demo" aria-label="The touch test: interactive 3D demonstration" data-aria-de="Der Touch-Test: interaktive 3D-Demonstration">
+        <div class="hero__bg uc2-hero__bg" id="uc2-hero3d"></div>
+
+        <div class="uc2-hud" aria-hidden="true">
+          <div class="uc2-tags" data-hud-tags></div>
+          <div class="uc2-hud__right">
+            <div class="hud-panel uc2-beats" data-hud-beats>
+              <div class="uc2-beats__head"><span lang="en">// THE TOUCH TEST</span><span lang="de">// DER TOUCH-TEST</span><span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span></div>
+              <ol class="uc2-beats__list"></ol>
+            </div>
+            <div class="hud-panel uc2-gauge" data-hud-force>
+              <div class="uc2-panel__title"><span lang="en">Contact force · brush on blank</span><span lang="de">Kontaktkraft · Pinsel auf Rohling</span></div>
+              <div class="uc2-gauge__track"><span class="uc2-gauge__band"></span><span class="uc2-gauge__bar"></span></div>
+              <div class="uc2-gauge__legend"><span lang="en">target band: force limit on the unfired blank, to be defined with V&amp;B</span><span lang="de">Zielband: Kraftgrenze auf dem Rohling, wird mit V&amp;B festgelegt</span></div>
+            </div>
+            <div class="hud-panel uc2-tact" data-hud-tactile>
+              <div class="uc2-panel__title"><span lang="en">Dex3 tactile · 9 groups / 33 sensors</span><span lang="de">Dex3-Taktil · 9 Gruppen / 33 Sensoren</span></div>
+              <canvas width="240" height="170"></canvas>
+              <div class="uc2-tact__badge"><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span> <span lang="en">sensor live, <b>not</b> in the model yet</span><span lang="de">Sensor live, <b>noch nicht</b> im Modell</span></div>
+            </div>
+          </div>
+          <div class="uc2-headcam" data-hud-headcam>
+            <div class="uc2-headcam__frame"></div>
+            <div class="uc2-headcam__label"><span lang="en">HEAD CAM · D435i</span><span lang="de">KOPFKAMERA · D435i</span><span lang="en">simulated view</span><span lang="de">simulierte Sicht</span></div>
+            <div class="uc2-headcam__warn"><span lang="en">hand occludes target → no close-range view</span><span lang="de">Hand verdeckt das Ziel → keine Nahsicht</span></div>
+          </div>
+          <div class="uc2-error hud-panel" data-hud-error>
+            <div class="uc2-panel__title"><span lang="en">Placement error</span><span lang="de">Platzierungsfehler</span></div>
+            <div class="uc2-error__row"><b>Δ</b><span lang="en">several mm</span><span lang="de">mehrere mm</span><span class="chip chip--concept"><span lang="en">illustrative</span><span lang="de">illustrativ</span></span></div>
+            <div class="uc2-error__row"><b lang="en">required</b><b lang="de">gefordert</b><span>≤ ? mm</span><span class="chip chip--blocked"><span lang="en">not yet defined</span><span lang="de">noch nicht festgelegt</span></span></div>
+          </div>
+          <div class="uc2-verdict" data-hud-verdict>
+            <div class="uc2-verdict__stamp"><span lang="en">Not yet</span><span lang="de">Noch nicht</span><small lang="en">needs touch</small><small lang="de">braucht Tastsinn</small></div>
+            <ul class="uc2-verdict__list">
+              <li><span>01</span><span lang="en">tactile in the model</span><span lang="de">Taktil ins Modell</span></li>
+              <li><span>02</span><span lang="en">close-range view</span><span lang="de">Nahsicht</span></li>
+              <li><span>03</span><span lang="en">tool / fixture</span><span lang="de">Werkzeug / Vorrichtung</span></li>
+            </ul>
+            <p class="uc2-verdict__yet"><span lang="en">→ next step: on the agenda, 10.12.</span><span lang="de">→ nächster Schritt: auf der Agenda am 10.12.</span></p>
+          </div>
+          <div class="uc2-future" data-hud-future>
+            <span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span>
+            <b lang="en">Next: touch + close-range vision + the right tool</b><b lang="de">Als Nächstes: Tastsinn + Nahsicht + das richtige Werkzeug</b>
+            <span class="uc2-future__ok" data-hud-clean><span lang="en">✓ on target · concept, not a result</span><span lang="de">✓ im Ziel · Konzept, kein Ergebnis</span></span>
+          </div>
+          <div class="uc2-caption" data-hud-caption></div>
+        </div>
+
+        <div class="container hero__content uc2-hero__content">
+          <nav class="uc-breadcrumb" aria-label="Breadcrumb" data-aria-de="Pfadnavigation"><a href="../../">HNNA</a><span>/</span><a href="../../#use-cases"><span lang="en">Use cases</span><span lang="de">Use Cases</span></a><span>/</span><span class="text-orange">UC-02</span></nav>
+          <p class="eyebrow">// UC-02 · Villeroy &amp; Boch · <span lang="en">testbed</span><span lang="de">Testfeld</span> ZeMA</p>
+          <h1 class="display uc2-title" data-split><span lang="en">Where <span class="text-orange">touch</span> makes the difference.</span><span lang="de">Wo der <span class="text-orange">Tastsinn</span> den Unterschied macht.</span></h1>
+          <p class="lead uc2-lead">
+            <span lang="en">Glue and a 50&nbsp;mm sticker on an unfired washbasin. We put an exact 3D model of the <span class="hl">Unitree G1 with Dex3 hands</span> into a touch test, and it shows exactly <span class="hl">what this task still needs</span>.</span>
+            <span lang="de">Leim und ein 50-mm-Aufkleber auf einem ungebrannten Waschbecken. Wir haben ein exaktes 3D-Modell des <span class="hl">Unitree G1 mit Dex3-Händen</span> in einen Touch-Test gesetzt, und er zeigt genau, <span class="hl">was diese Aufgabe noch braucht</span>.</span>
+          </p>
+          <a class="uc2-status" href="#verdict">
+            <span class="uc2-status__dot" aria-hidden="true"></span>
+            <span lang="en"><b>Status 07.12.2026</b> · still active · next step, tool or adapted task: on the agenda of the final jour fixe, 10&nbsp;Dec&nbsp;2026</span>
+            <span lang="de"><b>Stand 07.12.2026</b> · weiter aktiv · nächster Schritt, Werkzeug oder angepasste Aufgabe: auf der Tagesordnung des finalen Jour fixe am 10.12.2026</span>
+          </a>
+          <div class="hero__meta">
+            <span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span>
+            <span class="chip chip--concept"><span lang="en">motion illustrative</span><span lang="de">Bewegung illustrativ</span></span>
+            <span class="chip chip--measured"><span lang="en">hardware specs real</span><span lang="de">Hardware-Daten real</span></span>
+          </div>
+          <div class="btn-row uc2-hero__cta">
+            <button class="btn btn--primary" type="button" data-theatre data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <span lang="en">Enter the touch test</span><span lang="de">Touch-Test starten</span>
+            </button>
+            <a class="btn btn--secondary" href="#verdict" data-magnetic><span lang="en">See the finding</span><span lang="de">Zum Befund</span></a>
+          </div>
+        </div>
+
+        <div class="uc2-player" role="group" aria-label="Touch test controls" data-aria-de="Steuerung Touch-Test">
+          <button class="uc2-player__btn uc2-player__play" type="button" data-play aria-label="Pause">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <div class="uc2-scrub">
+            <div class="uc2-scrub__meta"><span class="uc2-scrub__beat" data-beat-label>—</span><span class="mono" data-time>0.0 s</span></div>
+            <div class="uc2-scrub__track">
+              <div class="uc2-scrub__ticks" data-ticks></div>
+              <input type="range" min="0" max="41" step="0.01" value="0" data-scrub aria-label="Scrub the robot motion" data-aria-de="Durch die Roboterbewegung spulen" />
+            </div>
+          </div>
+          <div class="uc2-player__group" role="group" aria-label="Camera" data-aria-de="Kamera">
+            <label class="uc2-select">
+              <span class="sr-only"><span lang="en">Camera preset</span><span lang="de">Kameravorgabe</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 10z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <select data-camera>
+                <option value="director">Director</option>
+                <option value="overview">Overview</option>
+                <option value="hands">Macro: hand</option>
+                <option value="top">Top-down</option>
+                <option value="head">Robot POV</option>
+                <option value="free">Free orbit</option>
+              </select>
+            </label>
+          </div>
+          <div class="uc2-player__group uc2-toggles" role="group" aria-label="Views" data-aria-de="Ansichten">
+            <button class="uc2-toggle" type="button" data-toggle="ai" aria-pressed="false"><span class="uc2-toggle__dot"></span><span lang="en">AI view</span><span lang="de">KI-Sicht</span></button>
+            <button class="uc2-toggle" type="button" data-toggle="glaze" aria-pressed="false"><span class="uc2-toggle__dot"></span><span lang="en">Fire glaze</span><span lang="de">Glasur brennen</span></button>
+            <button class="uc2-toggle uc2-toggle--teal" type="button" data-toggle="future" aria-pressed="false"><span class="uc2-toggle__dot"></span><span lang="en">Future kit</span><span lang="de">Zukunfts-Kit</span></button>
+          </div>
+          <button class="uc2-player__btn uc2-player__exit" type="button" data-exit aria-label="Back to the intro" data-aria-de="Zurück zur Einleitung">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          </button>
+        </div>
+        <p class="uc2-hero__hint mono" data-hint><span lang="en">drag to orbit · space pauses · esc exits</span><span lang="de">ziehen zum Drehen · Leertaste pausiert · Esc beendet</span></p>
+      </section>
+
+      <section class="section uc2-statement" id="intro">
+        <div class="container">
+          <div class="uc2-statement__grid">
+            <div>
+              <p class="eyebrow">// <span lang="en">Status · 07.12.2026</span><span lang="de">Stand · 07.12.2026</span></p>
+              <h2 class="uc2-big" data-split><span lang="en">No demo video yet. <span class="text-orange">For a good reason.</span></span><span lang="de">Noch kein <span class="uc2-nowrap">Demo-Video.</span> <span class="text-orange">Aus gutem Grund.</span></span></h2>
+            </div>
+            <div class="uc2-statement__text">
+              <p class="lead" data-reveal>
+                <span lang="en">Villeroy &amp; Boch brought a real decoration task and a sample part, a washbasin with a sticker, to <b>ZeMA</b> in Saarbrücken, where our G1 lives. Before recording a single demonstration, the team tried the task with the hardware and learned exactly what it takes: <span class="hl">picking up and placing the sticker precisely needs more than the G1’s three-finger hands offer in their current setup.</span></span>
+                <span lang="de">Villeroy &amp; Boch hat eine echte Dekorationsaufgabe und ein Musterteil, ein Waschbecken mit Aufkleber, ins <b>ZeMA</b> nach Saarbrücken gebracht, wo unser G1 steht. Bevor auch nur eine Demonstration aufgenommen wurde, hat das Team die Aufgabe mit der Hardware geprüft und genau gelernt, was es braucht: <span class="hl">Den Aufkleber präzise aufzunehmen und zu platzieren, verlangt mehr, als die Dreifingerhände des G1 in der aktuellen Ausstattung bieten.</span></span>
+              </p>
+              <div class="uc2-statusbox" data-reveal>
+                <span class="uc2-statusbox__dot" aria-hidden="true"></span>
+                <p>
+                  <span lang="en"><b>Still active, with a clear next step.</b> The station needs a tool or an adapted task before any data is recorded. Which of the two is decided together with Villeroy &amp; Boch: it is on the agenda of the final jour fixe, 10&nbsp;Dec&nbsp;2026.</span>
+                  <span lang="de"><b>Weiter aktiv, mit klarem nächsten Schritt.</b> Die Station braucht ein Werkzeug oder eine angepasste Aufgabe, bevor Daten aufgenommen werden. Welcher Weg, entscheiden wir mit Villeroy &amp; Boch: Das steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid--4 uc2-kpis" data-reveal-stagger="0.08">
+            <div class="card brackets uc2-kpi" data-spot><span class="brackets__tl"></span>
+              <div class="stat__value"><span data-count-to="0">0</span></div>
+              <div class="stat__label"><span lang="en">demonstrations recorded, by design: decide before collecting data</span><span lang="de">Demonstrationen aufgenommen, mit Absicht: erst entscheiden, dann Daten sammeln</span></div>
+              <span class="chip chip--measured"><span lang="en">status 07.12.</span><span lang="de">Stand 07.12.</span></span>
+            </div>
+            <div class="card brackets uc2-kpi" data-spot><span class="brackets__tl"></span>
+              <div class="stat__value"><span data-count-to="3">3</span><small lang="en">fingers</small><small lang="de">Finger</small></div>
+              <div class="stat__label"><span lang="en">per Dex3-1 hand: thumb, index, middle. 7 DoF</span><span lang="de">pro Dex3-1-Hand: Daumen, Zeige-, Mittelfinger. 7 Freiheitsgrade</span></div>
+              <span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span>
+            </div>
+            <div class="card brackets uc2-kpi" data-spot><span class="brackets__tl"></span>
+              <div class="stat__value">±<span data-count-to="2">2</span><small>mm</small></div>
+              <div class="stat__label"><span lang="en">repeatability, at the fingertip only. Arm + hand + balance: unspecified</span><span lang="de">Wiederholgenauigkeit, nur an der Fingerspitze. Arm + Hand + Balance: unbekannt</span></div>
+              <span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span>
+            </div>
+            <div class="card brackets uc2-kpi" data-spot><span class="brackets__tl"></span>
+              <div class="stat__value"><span data-count-to="50">50</span><small>× 50 mm</small></div>
+              <div class="stat__label"><span lang="en">pre-peeled sticker, under 5 g, gripped as a tweezer pinch at its edge</span><span lang="de">vorab abgezogener Aufkleber, unter 5 g, im Pinzettengriff an der Kante</span></div>
+              <span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span>
+            </div>
+          </div>
+          <div class="uc2-static" aria-label="The touch test in three panels" data-aria-de="Der Touch-Test in drei Bildern">
+            <div class="uc2-static__panel"><span class="mono">01</span><b lang="en">Perceive</b><b lang="de">Wahrnehmen</b><p lang="en">The head depth camera finds the basin and the decor spot.</p><p lang="de">Die Kopf-Tiefenkamera findet Becken und Dekorstelle.</p></div>
+            <div class="uc2-static__panel"><span class="mono">02</span><b lang="en">Touch</b><b lang="de">Tasten</b><p lang="en">33 tactile sensors per hand already deliver values; the model does not use them yet.</p><p lang="de">33 Tastsensoren pro Hand liefern schon Werte; das Modell nutzt sie noch nicht.</p></div>
+            <div class="uc2-static__panel uc2-static__panel--red"><span class="mono">03</span><b lang="en">Not yet: needs touch</b><b lang="de">Noch nicht: braucht Tastsinn</b><p lang="en">Touch in the model, a close-range view on this task and the right tool come first.</p><p lang="de">Zuerst: Tastsinn im Modell, Nahsicht bei dieser Aufgabe und das richtige Werkzeug.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface uc2-problem" id="problem">
+        <div class="orb orb--orange" style="width: 520px; height: 520px; right: -180px; top: -120px"></div>
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">The industrial problem</span><span lang="de">Das industrielle Problem</span></p>
+            <h2 data-split><span lang="en">Hundreds of times a day. Always similar, never exactly the same.</span><span lang="de">Hunderte Male am Tag. Immer ähnlich, nie genau gleich.</span></h2>
+            <p class="lead" data-reveal><span lang="en">Dip a brush in glue, coat the decor spot on an unfired ceramic blank, then place a sticker precisely. Today this is manual work: filigree and monotonous, on a material that forgives nothing.</span><span lang="de">Pinsel in Leim tauchen, die Dekorstelle auf dem ungebrannten Rohling bestreichen, dann den Aufkleber präzise setzen. Heute ist das Handarbeit: filigran und monoton, auf einem Material, das nichts verzeiht.</span></p>
+          </div>
+          <div class="grid grid--3" data-reveal-stagger="0.1">
+            <article class="card glow-card uc2-card" data-spot>
+              <div class="uc2-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 30c0-9 7-16 16-16s16 7 16 16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 30h36v4a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 22l3 3m6-5l2 4" stroke="currentColor" stroke-width="2"/></svg></div>
+              <h3><span lang="en">Pressure-sensitive blank</span><span lang="de">Druckempfindlicher Rohling</span></h3>
+              <p class="text-secondary"><span lang="en">Before firing, the “greenware” is fragile. The wrong force means a scrap part before it ever reaches the kiln.</span><span lang="de">Vor dem Brand ist der Rohling empfindlich. Falsche Kraft heißt Ausschuss, bevor das Teil den Ofen sieht.</span></p>
+            </article>
+            <article class="card glow-card uc2-card" data-spot>
+              <div class="uc2-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="14" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 36h14M27 30l7 10 7-10z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+              <h3><span lang="en">Many shapes, many decors</span><span lang="de">Viele Formen, viele Dekore</span></h3>
+              <p class="text-secondary"><span lang="en">High variant count and delicate parts: exactly where classic, programmed automation stops paying off.</span><span lang="de">Hohe Variantenzahl und empfindliche Teile: genau dort, wo sich klassische, programmierte Automation nicht mehr rechnet.</span></p>
+            </article>
+            <article class="card glow-card uc2-card" data-spot>
+              <div class="uc2-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M30 6l4 4-16 16-6 2 2-6z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="24" y="28" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg></div>
+              <h3><span lang="en">Two skills in one task</span><span lang="de">Zwei Fähigkeiten in einer Aufgabe</span></h3>
+              <p class="text-secondary"><span lang="en">Tool guidance (the brush) plus sensitive placement (the sticker, tight tolerance). The opposite of UC-01’s forceful sheet-metal transfer.</span><span lang="de">Werkzeugführung (Pinsel) plus feinfühliges Platzieren (Aufkleber, enge Toleranz). Das Gegenteil des kräftigen Blech-Transfers in UC-01.</span></p>
+            </article>
+          </div>
+
+          <div class="uc2-evolution">
+            <div class="uc2-evolution__head">
+              <p class="eyebrow">// <span lang="en">How the use case evolved</span><span lang="de">Wie sich der Use Case entwickelt hat</span></p>
+              <h3 class="uc2-h3big"><span lang="en">Two clear “no”s. Both saved money.</span><span lang="de">Zwei klare „Neins“. Beide haben Geld gespart.</span></h3>
+              <p class="text-secondary"><span lang="en">We tested the idea against the economics, then against the hardware. That is what a feasibility study is for.</span><span lang="de">Wir haben die Idee erst gegen die Wirtschaftlichkeit geprüft, dann gegen die Hardware. Genau dafür ist eine Machbarkeitsstudie da.</span></p>
+            </div>
+            <ol class="uc2-steps" data-reveal-stagger="0.12">
+              <li class="uc2-steps__item"><span class="uc2-steps__date mono">27.06.2026</span><b><span lang="en">Acoustic leak detection</span><span lang="de">Akustische Leckage-Ortung</span></b><p><span lang="en">Validated → no-go as a robotics pilot.</span><span lang="de">Validiert → No-Go als Robotik-Pilot.</span></p><span class="chip chip--blocked"><span lang="en">no-go</span><span lang="de">No-Go</span></span></li>
+              <li class="uc2-steps__item"><span class="uc2-steps__date mono">23.07.2026</span><b><span lang="en">Decorating unfired ceramics</span><span lang="de">Rohkeramik dekorieren</span></b><p><span lang="en">Rescoped: brush + glue + sticker. Shares data, training and measurement with UC-01.</span><span lang="de">Neu zugeschnitten: Pinsel + Leim + Aufkleber. Teilt Daten, Training und Messung mit UC-01.</span></p><span class="chip chip--orange"><span lang="en">rescope</span><span lang="de">neu zugeschnitten</span></span></li>
+              <li class="uc2-steps__item"><span class="uc2-steps__date mono">09/2026</span><b><span lang="en">Washbasin with sticker</span><span lang="de">Waschbecken mit Aufkleber</span></b><p><span lang="en">Sample part from Villeroy &amp; Boch arrives at ZeMA.</span><span lang="de">Musterteil von Villeroy &amp; Boch kommt ins ZeMA.</span></p><span class="chip chip--measured"><span lang="en">sample part</span><span lang="de">Musterteil</span></span></li>
+              <li class="uc2-steps__item uc2-steps__item--red"><span class="uc2-steps__date mono">29.09.2026</span><b><span lang="en">Finding: needs touch</span><span lang="de">Befund: braucht Tastsinn</span></b><p><span lang="en">Not yet possible with the three-finger hands in their current setup. Proposal: adapt the tool or the task before collecting data.</span><span lang="de">Mit den Dreifingerhänden in der aktuellen Ausstattung noch nicht möglich. Vorschlag: Werkzeug oder Aufgabe anpassen, bevor Daten gesammelt werden.</span></p><span class="chip chip--blocked"><span lang="en">not yet</span><span lang="de">noch nicht</span></span></li>
+              <li class="uc2-steps__item"><span class="uc2-steps__date mono">13.10.–26.11.</span><b><span lang="en">Still active</span><span lang="de">Weiter aktiv</span></b><p><span lang="en">The washbasin stays the planned third station of the ZeMA demonstrator. Since 12.11. the G1 has wrist cameras (fitted for UC-01, still to be tried on this task).</span><span lang="de">Das Waschbecken bleibt die geplante dritte Station des Demonstrators im ZeMA. Seit 12.11. hat der G1 Handgelenkkameras (für UC-01 montiert, bei dieser Aufgabe noch zu erproben).</span></p><span class="chip chip--measured"><span lang="en">active</span><span lang="de">aktiv</span></span></li>
+              <li class="uc2-steps__item uc2-steps__item--open"><span class="uc2-steps__date mono">10.12.2026</span><b><span lang="en">Tool or adapted task?</span><span lang="de">Werkzeug oder angepasste Aufgabe?</span></b><p><span lang="en">Put on the agenda on 26.11.: the final jour fixe with Villeroy &amp; Boch, ZeMA and EmAI.</span><span lang="de">Am 26.11. auf die Tagesordnung gesetzt: der finale Jour fixe mit Villeroy &amp; Boch, ZeMA und EmAI.</span></p><span class="chip chip--orange"><span lang="en">on the agenda</span><span lang="de">auf der Tagesordnung</span></span></li>
+            </ol>
+          </div>
+
+          <div class="uc2-leak card card--elevated brackets" data-reveal><span class="brackets__tl"></span>
+            <div class="uc2-leak__viz">
+              <canvas data-leak width="640" height="360" aria-label="Animated acoustic beamforming heat map over a compressed-air hose (illustrative)" data-aria-de="Animierte akustische Beamforming-Heatmap über einem Druckluftschlauch (illustrativ)"></canvas>
+              <span class="chip chip--concept uc2-leak__chip"><span lang="en">illustrative</span><span lang="de">illustrativ</span></span>
+            </div>
+            <div class="uc2-leak__text">
+              <p class="eyebrow">// <span lang="en">The path not taken</span><span lang="de">Der Weg, den wir nicht gegangen sind</span></p>
+              <h3><span lang="en">Leak detection: a sensor job, not a robot job.</span><span lang="de">Leckage-Ortung: ein Sensor-Job, kein Roboter-Job.</span></h3>
+              <p class="text-secondary"><span lang="en">Find holes in compressed-air hoses with an ultrasound microphone array. The quick check asked one question first: does this need a robot at all, or is a handheld array enough?</span><span lang="de">Löcher in Druckluftschläuchen mit einem Ultraschall-Mikrofonarray finden. Der Quick-Check stellte zuerst eine Frage: Braucht es dafür überhaupt einen Roboter, oder reicht ein Handgerät?</span></p>
+              <div class="uc2-leak__nums">
+                <div><span class="uc2-num" data-count-to="1" data-count-decimals="1">1.0</span><small><span lang="en">priority · backlog</span><span lang="de">Priorität · Backlog</span></small></div>
+                <div><span class="uc2-num"><span data-count-to="51">51</span><small>/100</small></span><small>AUCA · <span lang="en">pre-pilot</span><span lang="de">Vor-Pilot</span></small></div>
+                <div><span class="uc2-num"><span data-count-to="80">80</span><small lang="en"> mo</small><small lang="de"> Mon.</small></span><small><span lang="en">payback</span><span lang="de">Amortisation</span></small></div>
+              </div>
+              <p class="uc2-leak__legend small text-muted"><span lang="en">AUCA: EmAI automation-readiness score, 0–100. Priority: project ranking score; backlog = not pursued now.</span><span lang="de">AUCA: EmAI-Score für Automatisierungsreife, 0–100. Priorität: Ranking-Wert im Projekt; Backlog = derzeit nicht verfolgt.</span></p>
+              <span class="chip chip--measured"><span lang="en">validation 27.06.2026</span><span lang="de">Validierung 27.06.2026</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section uc2-how" id="how">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">How it can work, step by step</span><span lang="de">Wie es funktionieren kann, Schritt für Schritt</span></p>
+            <h2 data-split><span lang="en">Scroll the robot through the task.</span><span lang="de">Scrollen Sie den Roboter durch die Aufgabe.</span></h2>
+            <p class="lead" data-reveal><span lang="en">The target scenario from the project’s requirements, played on the real G1 + Dex3 model. Your scroll position is the robot’s clock.</span><span lang="de">Das Zielszenario aus den Projektanforderungen, gespielt auf dem echten G1 + Dex3-Modell. Ihre Scrollposition ist die Uhr des Roboters.</span></p>
+          </div>
+          <div class="scrolly uc2-scrolly">
+            <div class="scrolly__steps uc2-scrolly__steps">
+              <article class="uc2-step" data-step="0" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">00</span>
+                  <h3><span lang="en">The workpiece: an unfired blank</span><span lang="de">Das Werkstück: ein ungebrannter Rohling</span></h3>
+                  <p><span lang="en">Matte, powdery, fragile. Only the kiln turns it into the glossy basin you know. <span class="uc2-nopresent"><b>Drag the divider</b> on the 3D view: </span><span data-present-only>On the 3D view: </span>unfired on the left, fired on the right.</span><span lang="de">Matt, pudrig, empfindlich. Erst der Ofen macht daraus das glänzende Becken, das man kennt. <span class="uc2-nopresent"><b>Ziehen Sie den Teiler</b> in der 3D-Ansicht: </span><span data-present-only>In der 3D-Ansicht: </span>links ungebrannt, rechts gebrannt.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--concept"><span lang="en">procedural model · no photo of the part</span><span lang="de">prozedurales Modell · kein Foto des Teils</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="1" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">01</span>
+                  <h3><span lang="en">Perceive</span><span lang="de">Wahrnehmen</span></h3>
+                  <p><span lang="en">The RealSense D435i depth camera in the head detects the basin and the decor spot: position and orientation, a 6-DoF pose.</span><span lang="de">Die RealSense-D435i-Tiefenkamera im Kopf erkennt Becken und Dekorstelle: Position und Ausrichtung, eine 6-DoF-Pose.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--measured"><span lang="en">D435i · head</span><span lang="de">D435i · Kopf</span></span><span class="chip chip--concept"><span lang="en">point cloud illustrative</span><span lang="de">Punktwolke illustrativ</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="2" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">02</span>
+                  <h3><span lang="en">Plan</span><span lang="de">Planen</span></h3>
+                  <p><span lang="en">A Vision-Language-Action model turns image + instruction into the next action chunk.</span><span lang="de">Ein Vision-Language-Action-Modell macht aus Bild + Anweisung den nächsten Aktionsabschnitt.</span></p>
+                  <div class="uc2-prompt mono" data-typewriter="“place the sticker on the marked spot”" data-typewriter-de="„Aufkleber auf die markierte Stelle setzen“"><span class="uc2-prompt__caret"></span></div>
+                  <div class="uc2-step__chips"><span class="chip chip--concept"><span lang="en">no model trained for UC-02 yet</span><span lang="de">noch kein Modell für UC-02 trainiert</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="3" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">03</span>
+                  <h3><span lang="en">Tool: brush and glue</span><span lang="de">Werkzeug: Pinsel und Leim</span></h3>
+                  <p><span lang="en">Pick up the brush, dip it, coat the spot with controlled contact force on the unfired surface. The allowed force limit is still to be defined with V&amp;B.</span><span lang="de">Pinsel greifen, eintauchen, die Stelle mit kontrollierter Kontaktkraft auf der ungebrannten Oberfläche bestreichen. Die erlaubte Kraftgrenze wird noch mit V&amp;B festgelegt.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--measured"><span lang="en">payload 500 g / hand</span><span lang="de">Traglast 500 g / Hand</span></span><span class="chip chip--blocked"><span lang="en">force limit: to be defined</span><span lang="de">Kraftgrenze: offen</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="4" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">04</span>
+                  <h3><span lang="en">Sticker: the tweezer pinch</span><span lang="de">Aufkleber: der Pinzettengriff</span></h3>
+                  <p><span lang="en">Take a pre-peeled sticker from a fixture, thumb against index finger at the edge. The 33 tactile sensors feel it; the model does not get that signal yet.</span><span lang="de">Einen vorab abgezogenen Aufkleber aus einer Vorrichtung nehmen, Daumen gegen Zeigefinger an der Kante. Die 33 Tastsensoren spüren ihn; das Modell bekommt das Signal noch nicht.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--measured"><span lang="en">33 sensors · 1,000 Hz</span><span lang="de">33 Sensoren · 1.000 Hz</span></span><span class="chip chip--blocked"><span lang="en">tactile not yet calibrated</span><span lang="de">Taktil noch nicht kalibriert</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="5" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">05</span>
+                  <h3><span lang="en">Place: the moment of truth</span><span lang="de">Platzieren: der Moment der Wahrheit</span></h3>
+                  <p><span lang="en">At close range the hand hides the target from the head camera. Without a close-range view and without touch, the sticker lands several millimetres off, creased where the corner stuck to the finger.</span><span lang="de">Aus der Nähe verdeckt die Hand das Ziel vor der Kopfkamera. Ohne Nahsicht und ohne Tastsinn landet der Aufkleber mehrere Millimeter daneben, geknickt, wo die Ecke am Finger hing.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--concept"><span lang="en">miss illustrative</span><span lang="de">Fehlversuch illustrativ</span></span><span class="chip chip--blocked"><span lang="en">tolerance not yet defined</span><span lang="de">Toleranz noch nicht festgelegt</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="6" data-present-stop data-present-offset="-0.1">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">06</span>
+                  <h3><span lang="en">Finding: needs touch first</span><span lang="de">Befund: braucht zuerst Tastsinn</span></h3>
+                  <p><span lang="en">We know exactly what is missing: tactile in the model’s observation, a close-range view of the sticker edge, and a tool or fixture made for the job. Found with a sample part in days, not after a recording campaign and a GPU budget.</span><span lang="de">Wir wissen genau, was fehlt: Taktil in der Beobachtung des Modells, eine Nahsicht auf die Aufkleberkante und ein passendes Werkzeug oder eine Vorrichtung. Gefunden mit einem Musterteil in Tagen, nicht nach einer Aufnahmekampagne mit GPU-Budget.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--blocked"><span lang="en">not yet</span><span lang="de">noch nicht</span></span><span class="chip chip--measured"><span lang="en">found 29.09.2026</span><span lang="de">festgestellt 29.09.2026</span></span></div>
+                </div>
+              </article>
+              <article class="uc2-step" data-step="7" data-present-stop data-present-offset="-0.2">
+                <div class="uc2-step__card glass">
+                  <span class="uc2-step__no mono">07</span>
+                  <h3><span lang="en">Future kit</span><span lang="de">Zukunfts-Kit</span></h3>
+                  <p><span lang="en">Wrist cameras for the close-range view, touch wired into the model, an applicator tool in the hand. The digital twin shows the path, as a concept, not a result.</span><span lang="de">Handgelenkkameras für die Nahsicht, Tastsinn im Modell, ein Applikator in der Hand. Der digitale Zwilling zeigt den Weg, als Konzept, nicht als Ergebnis.</span></p>
+                  <div class="uc2-step__chips"><span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span><span class="chip chip--measured"><span lang="en">wrist cams on the G1 since 12.11. · untested here</span><span lang="de">Handkameras am G1 seit 12.11. · hier ungetestet</span></span></div>
+                </div>
+              </article>
+            </div>
+            <div class="scrolly__visual uc2-scrolly__visual">
+              <div class="uc2-stage2" id="uc2-scrolly3d"></div>
+              <div class="uc2-split" data-split-handle aria-hidden="true">
+                <span class="uc2-split__label uc2-split__label--l"><span lang="en">unfired</span><span lang="de">ungebrannt</span></span>
+                <span class="uc2-split__line"></span>
+                <button class="uc2-split__knob" type="button" tabindex="-1">⟷</button>
+                <span class="uc2-split__label uc2-split__label--r"><span lang="en">fired</span><span lang="de">gebrannt</span></span>
+              </div>
+              <div class="uc2-scrolly__hud" aria-hidden="true">
+                <span class="mono" data-s-step>00 / 07</span>
+                <span class="mono" data-s-time>t = 0.0 s</span>
+                <span class="mono uc2-scrolly__shot" data-s-shot><span lang="en">close-up · hands</span><span lang="de">Nahsicht · Hände</span></span>
+                <span class="chip chip--concept"><span lang="en">motion illustrative</span><span lang="de">Bewegung illustrativ</span></span>
+              </div>
+              <div class="uc2-verdict uc2-scrolly__verdict" data-s-verdict aria-hidden="true">
+                <div class="uc2-verdict__stamp"><span lang="en">Not yet</span><span lang="de">Noch nicht</span><small lang="en">needs touch</small><small lang="de">braucht Tastsinn</small></div>
+                <ul class="uc2-verdict__list">
+                  <li><span>01</span><span lang="en">tactile in the model</span><span lang="de">Taktil ins Modell</span></li>
+                  <li><span>02</span><span lang="en">close-range view</span><span lang="de">Nahsicht</span></li>
+                  <li><span>03</span><span lang="en">tool / fixture</span><span lang="de">Werkzeug / Vorrichtung</span></li>
+                </ul>
+                <p class="uc2-verdict__yet"><span lang="en">→ next step: on the agenda, 10.12.</span><span lang="de">→ nächster Schritt: auf der Agenda am 10.12.</span></p>
+              </div>
+              <div class="uc2-scrolly__miss" data-s-miss aria-hidden="true">
+                <div class="uc2-miss__head mono"><b>Δ</b> <span lang="en">several mm</span><span lang="de">mehrere mm</span> <span class="chip chip--concept"><span lang="en">illustrative</span><span lang="de">illustrativ</span></span></div>
+                <div class="uc2-miss__plate">
+                  <svg class="uc2-miss__svg" viewBox="0 0 240 150">
+                    <g class="uc2-miss__sticker"><rect x="-40" y="-40" width="80" height="80" rx="3"/><path class="uc2-miss__crease" d="M6 40 L40 6"/><circle class="uc2-miss__dot" r="2.5"/></g>
+                    <rect class="uc2-miss__target uc2-miss__target--case" x="80" y="35" width="80" height="80" rx="3"/>
+                    <rect class="uc2-miss__target" x="80" y="35" width="80" height="80" rx="3"/>
+                    <path class="uc2-miss__ring" d="M114 75h12M120 69v12"/>
+                    <line class="uc2-miss__err" x1="120" y1="75" x2="131" y2="83"/>
+                  </svg>
+                  <span class="uc2-miss__lbl mono"><span lang="en">target</span><span lang="de">Ziel</span></span>
+                </div>
+              </div>
+              <div class="uc2-scrolly__bar" aria-hidden="true"><span data-s-bar></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="uc2-vd" id="verdict" aria-labelledby="uc2-vd-title" data-verdict>
+        <div class="container uc2-vd__inner">
+          <div class="uc2-vd__grid">
+            <header class="uc2-vd__head">
+              <p class="eyebrow">// <span lang="en">The finding</span><span lang="de">Der Befund</span></p>
+              <h2 class="uc2-vd__title" id="uc2-vd-title"><span lang="en">A sticker needs millimetres. <span class="text-orange">To hit them, the robot needs to feel.</span></span><span lang="de">Ein Aufkleber braucht Millimeter. <span class="text-orange">Dafür muss der Roboter fühlen können.</span></span></h2>
+            </header>
+            <div class="uc2-vd__visual">
+              <div class="uc2-vd__stage" data-vd-stage>
+                <canvas data-vd-canvas aria-hidden="true"></canvas>
+                <div class="uc2-vd__labels" aria-hidden="true">
+                  <span class="uc2-vd__lbl uc2-vd__lbl--sticker" data-vd-lbl="sticker"><span lang="en">sticker 50 × 50 mm</span><span lang="de">Aufkleber 50 × 50 mm</span></span>
+                  <span class="uc2-vd__lbl uc2-vd__lbl--tip" data-vd-lbl="tip"><b>±2 mm</b> <span lang="en">fingertip only · spec</span><span lang="de">nur Fingerspitze · Datenblatt</span></span>
+                  <span class="uc2-vd__lbl uc2-vd__lbl--chain" data-vd-lbl="chain"><b>?</b> <span lang="en">arm + hand + balance: not specified, not measured</span><span lang="de">Arm + Hand + Balance: nicht spezifiziert, nicht gemessen</span></span>
+                  <span class="uc2-vd__lbl uc2-vd__lbl--try" data-vd-lbl="try"><span lang="en">attempts · illustrative</span><span lang="de">Versuche · illustrativ</span></span>
+                  <span class="uc2-vd__lbl uc2-vd__lbl--six" data-vd-lbl="six"><b>6 cm</b> <span lang="en">where learned grasps are decided · HNNA sim</span><span lang="de">hier entscheiden sich gelernte Griffe · HNNA-Sim</span></span>
+                </div>
+                <div class="uc2-vd__scale mono" aria-hidden="true"><i data-vd-scalebar></i><span data-vd-scale>1 mm</span></div>
+                <div class="uc2-vd__stamp" aria-hidden="true">
+                  <div class="uc2-verdict__stamp"><span lang="en">Not yet</span><span lang="de">Noch nicht</span><small lang="en">with the current hand</small><small lang="de">mit der aktuellen Hand</small></div>
+                  <ul class="uc2-verdict__list">
+                    <li><span>01</span><span lang="en">touch in the model</span><span lang="de">Tastsinn im Modell</span></li>
+                    <li><span>02</span><span lang="en">close-range view</span><span lang="de">Nahsicht</span></li>
+                    <li><span>03</span><span lang="en">a tool for a 5 g film</span><span lang="de">Werkzeug für 5-g-Folie</span></li>
+                  </ul>
+                  <a class="uc2-vd__next" href="#vd-decide" tabindex="-1"><span lang="en">two ways forward · decision on the agenda 10.12.</span><span lang="de">zwei Wege nach vorn · Entscheidung auf der Agenda am 10.12.</span> <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="uc2-vd__side">
+              <ol class="uc2-vd__steps" data-vd-steps>
+                <li data-vd-step="0">
+                  <button type="button"><span class="mono">01</span><b><span lang="en">The job</span><span lang="de">Die Aufgabe</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">A 50 × 50 mm sticker, under 5 g, onto a marked spot on an unfired basin. The tolerance is millimetres; the exact value is still to be set with Villeroy &amp; Boch.</span><span lang="de">Ein Aufkleber, 50 × 50 mm, unter 5 g, auf eine markierte Stelle eines ungebrannten Beckens. Die Toleranz liegt im Millimeterbereich; den genauen Wert legen wir noch mit Villeroy &amp; Boch fest.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--measured"><span lang="en">sticker: spec</span><span lang="de">Aufkleber: Datenblatt</span></span><span class="chip chip--blocked"><span lang="en">tolerance: open</span><span lang="de">Toleranz: offen</span></span></div>
+                  </div></div>
+                </li>
+                <li data-vd-step="1">
+                  <button type="button"><span class="mono">02</span><b><span lang="en">Best case on paper: ±2 mm</span><span lang="de">Bestfall auf dem Papier: ±2 mm</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">That is the Dex3’s repeatability according to the manufacturer, and it applies to the fingertip alone.</span><span lang="de">So genau wiederholt die Dex3 laut Hersteller, und das gilt nur für die Fingerspitze.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span></div>
+                  </div></div>
+                </li>
+                <li data-vd-step="2">
+                  <button type="button"><span class="mono">03</span><b><span lang="en">The whole chain: not specified</span><span lang="de">Die ganze Kette: nicht spezifiziert</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">Arm, hand and balance together have no spec and have not been measured yet. At close range the hand hides the target from the head camera, and touch is what could correct the last millimetres.</span><span lang="de">Arm, Hand und Balance zusammen haben keine Angabe und sind noch nicht gemessen. Aus der Nähe verdeckt die Hand das Ziel vor der Kopfkamera, und erst der Tastsinn könnte die letzten Millimeter korrigieren.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--blocked"><span lang="en">not measured yet</span><span lang="de">noch nicht gemessen</span></span><span class="chip chip--concept"><span lang="en">attempts illustrative</span><span lang="de">Versuche illustrativ</span></span></div>
+                  </div></div>
+                </li>
+                <li data-vd-step="3">
+                  <button type="button"><span class="mono">04</span><b><span lang="en">Learned grasps work in centimetres</span><span lang="de">Gelernte Griffe arbeiten in Zentimetern</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">In HNNA’s apple benchmark, 43 % of grasps lifted the apple once the hand got within 6 cm, and 2 % otherwise. A sticker needs millimetres.</span><span lang="de">Im Apfel-Benchmark von HNNA hoben 43 % der Griffe den Apfel an, wenn die Hand näher als 6 cm kam, sonst 2 %. Ein Aufkleber braucht Millimeter.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--measured"><span lang="en">HNNA · simulation · 500 trials</span><span lang="de">HNNA · Simulation · 500 Versuche</span></span></div>
+                  </div></div>
+                </li>
+                <li data-vd-step="4">
+                  <button type="button"><span class="mono">05</span><b><span lang="en">Finding: not yet possible</span><span lang="de">Befund: noch nicht möglich</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">Not yet possible with the three-finger hands in their current setup. What it takes: touch in the model, a close-range view on this task, a tool for a 5 g film.</span><span lang="de">Mit den Dreifingerhänden in der aktuellen Ausstattung noch nicht möglich. Was es braucht: Tastsinn im Modell, Nahsicht bei dieser Aufgabe, ein Werkzeug für eine 5-g-Folie.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--blocked"><span lang="en">M3 report · 29.09.2026</span><span lang="de">M3-Bericht · 29.09.2026</span></span></div>
+                  </div></div>
+                </li>
+                <li data-vd-step="5">
+                  <button type="button"><span class="mono">06</span><b><span lang="en">Two ways forward, one decision</span><span lang="de">Zwei Wege, eine Entscheidung</span></b></button>
+                  <div class="uc2-vd__body"><div>
+                    <p><span lang="en">The task needs a suitable tool or an adapted process: decide first, then record data. The choice is on the agenda of the final jour fixe, 10&nbsp;Dec&nbsp;2026.</span><span lang="de">Die Aufgabe braucht ein passendes Werkzeug oder einen angepassten Prozess: erst entscheiden, dann Daten aufnehmen. Die Wahl steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026.</span></p>
+                    <div class="uc2-vd__chips"><span class="chip chip--measured"><span lang="en">project final report (draft, 07.12.2026)</span><span lang="de">Projektabschlussbericht (Entwurf, 07.12.2026)</span></span></div>
+                  </div></div>
+                </li>
+              </ol>
+              <div class="uc2-vd__ctrl">
+                <button class="uc2-vd__play" type="button" data-vd-play>
+                  <svg class="uc2-vd__ico uc2-vd__ico--replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <svg class="uc2-vd__ico uc2-vd__ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+                  <svg class="uc2-vd__ico uc2-vd__ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
+                  <span lang="en">Replay</span><span lang="de">Nochmal</span>
+                </button>
+                <div class="uc2-vd__progress" aria-hidden="true"><span data-vd-progress></span></div>
+              </div>
+              <p class="uc2-vd__keyhint mono" data-vd-keyhint aria-hidden="true"><span class="uc2-vd__keymore"><span lang="en">PgDn next step</span><span lang="de">Bild ↓ nächster Schritt</span></span><span class="uc2-vd__keydone"><span lang="en">PgDn next: two ways</span><span lang="de">Bild ↓ weiter: zwei Wege</span></span> · <span data-vd-keyn>1/6</span></p>
+            </div>
+          </div>
+
+          <div class="uc2-vd__decide" id="vd-decide" data-vd-decide data-present-stop data-present-offset="-0.14">
+            <svg class="uc2-dn__wires" data-vd-wires aria-hidden="true"></svg>
+            <p class="uc2-dn__eyebrow eyebrow">// <span lang="en">Two ways forward · one choice ahead</span><span lang="de">Zwei Wege · eine Wahl steht an</span></p>
+            <div class="uc2-dn uc2-dn--blocked" data-dn="blocked">
+              <span class="uc2-dn__k mono"><span lang="en">today</span><span lang="de">heute</span></span>
+              <b><span lang="en">Not yet</span><span lang="de">Noch nicht</span></b>
+              <span class="small"><span lang="en">three-finger hand, touch not in the model yet</span><span lang="de">Dreifingerhand, Tastsinn noch nicht im Modell</span></span>
+            </div>
+            <div class="uc2-dn__paths">
+              <article class="uc2-dn uc2-dn--path" data-dn="a">
+                <header><span class="uc2-dn__letter mono">A</span><h3><span lang="en">Adapt the tool</span><span lang="de">Werkzeug anpassen</span></h3><span class="chip chip--orange"><span lang="en">proposed</span><span lang="de">Vorschlag</span></span></header>
+                <p><span lang="en">A sticker applicator the Dex3 can hold: a suction tip or a passive tweezer. The brush goes into a holder with a compliant wrist.</span><span lang="de">Ein Applikator, den die Dex3 halten kann: Saugspitze oder passive Pinzette. Der Pinsel kommt in einen Halter mit nachgiebigem Handgelenk.</span></p>
+                <p class="uc2-dn__needs mono"><span lang="en">needs: tool design (ZeMA) · wrist cam (fitted, untested here) · force limit</span><span lang="de">braucht: Werkzeugdesign (ZeMA) · Handkamera (montiert, hier ungetestet) · Kraftgrenze</span></p>
+                <button class="uc2-dn__watch" type="button" data-watch-future><span class="uc2-dn__watchlbl"><span lang="en">Watch the concept in 3D ↑</span><span lang="de">Konzept in 3D ansehen ↑</span></span> <small class="mono"><span lang="en">Esc: back here</span><span lang="de">Esc: zurück hierher</span></small></button>
+              </article>
+              <article class="uc2-dn uc2-dn--path" data-dn="b">
+                <header><span class="uc2-dn__letter mono">B</span><h3><span lang="en">Adapt the task</span><span lang="de">Aufgabe anpassen</span></h3><span class="chip chip--orange"><span lang="en">proposed</span><span lang="de">Vorschlag</span></span></header>
+                <p><span lang="en">Handle the unfired blank instead of decorating it: pick, turn and transfer it with a force-limited grasp.</span><span lang="de">Den ungebrannten Rohling handhaben statt dekorieren: greifen, drehen und umsetzen mit kraftbegrenztem Griff.</span></p>
+                <p class="uc2-dn__needs mono"><span lang="en">needs: tactile in the model · force limits from V&amp;B</span><span lang="de">braucht: Taktil im Modell · Kraftgrenzen von V&amp;B</span></p>
+              </article>
+            </div>
+            <div class="uc2-dn uc2-dn--decision" data-dn="decision">
+              <span class="uc2-dn__pulse" aria-hidden="true"></span>
+              <span class="uc2-dn__k mono"><span lang="en">decision · on the agenda</span><span lang="de">Entscheidung · auf der Agenda</span></span>
+              <b><span lang="en">Tool or adapted task</span><span lang="de">Werkzeug oder angepasste Aufgabe</span></b>
+              <span class="uc2-dn__date"><span lang="en">final jour fixe, 10.12.</span><span lang="de">finaler Jour fixe, 10.12.</span></span>
+              <span class="small"><span lang="en">on the agenda with Villeroy &amp; Boch, ZeMA and EmAI</span><span lang="de">auf der Tagesordnung mit Villeroy &amp; Boch, ZeMA und EmAI</span></span>
+            </div>
+            <div class="uc2-dn__later">
+              <span class="mono"><span lang="en">later, on any path</span><span lang="de">später, auf jedem Weg</span></span>
+              <span class="uc2-dn__chipline"><b>C</b> <span lang="en">better hands, dense tactile skin</span><span lang="de">bessere Hände, dichte Taktilhaut</span> <span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span></span>
+              <span class="uc2-dn__chipline"><b>D</b> <span lang="en">touch in the model + RL: 48 % → 94 %</span><span lang="de">Tastsinn im Modell + RL: 48 % → 94 %</span> <span class="chip chip--concept"><span lang="en">literature</span><span lang="de">Literatur</span></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface uc2-blocked" id="blocked">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">What it takes</span><span lang="de">Was es braucht</span></p>
+            <h2 data-split><span lang="en">The hardware facts behind the finding.</span><span lang="de">Die Hardware-Fakten hinter dem Befund.</span></h2>
+            <p class="lead" data-reveal><span lang="en">The G1 EDU with Dex3-1 hands, as specified by the manufacturer and observed at ZeMA.</span><span lang="de">Der G1 EDU mit Dex3-1-Händen, laut Hersteller und wie im ZeMA beobachtet.</span></p>
+          </div>
+
+          <div class="uc2-facts">
+            <div class="grid grid--3" data-reveal-stagger="0.07">
+              <div class="card uc2-fact" data-spot><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span><div class="stat__value"><span data-count-to="7">7</span><small>DoF</small></div><p><span lang="en">per Dex3 hand: thumb 3, index 2, middle 2. Force-controlled, three fingers: no true tweezer precision for a 50 mm film.</span><span lang="de">pro Dex3-Hand: Daumen 3, Zeigefinger 2, Mittelfinger 2. Kraftgeregelt, drei Finger: keine echte Pinzettenpräzision für eine 50-mm-Folie.</span></p></div>
+              <div class="card uc2-fact" data-spot><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span><div class="stat__value"><span data-count-to="33">33</span><small lang="en">sensors</small><small lang="de">Sensoren</small></div><p><span lang="en">per hand in 9 groups, 10 g – 2,500 g, 1,000 Hz. Already live at ZeMA as raw values; not yet calibrated, not yet in the model.</span><span lang="de">pro Hand in 9 Gruppen, 10 g – 2.500 g, 1.000 Hz. Im ZeMA schon live als Rohwerte; noch nicht kalibriert, noch nicht im Modell.</span></p></div>
+              <div class="card uc2-fact uc2-fact--new" data-spot><span class="chip chip--orange"><span lang="en">fitted · untested here</span><span lang="de">montiert · hier ungetestet</span></span><div class="stat__value"><small lang="en">since</small><small lang="de">seit</small> 12.11.</div><p><span lang="en">the G1 has wrist cameras and a Jetson Thor backpack, fitted for UC-01. Still to be tried on the sticker task. Planned model: RealSense D405, 7–50 cm.</span><span lang="de">hat der G1 Handgelenkkameras und einen Jetson-Thor-Rucksack, montiert für UC-01. Bei der Aufkleberaufgabe noch zu erproben. Geplantes Modell: RealSense D405, 7–50 cm.</span></p></div>
+              <div class="card uc2-fact" data-spot><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span><div class="stat__value"><span data-count-to="500">500</span><small>g</small></div><p><span lang="en">payload per hand. Not the issue here: a brush or a sticker is light.</span><span lang="de">Traglast pro Hand. Hier nicht das Problem: Pinsel und Aufkleber sind leicht.</span></p></div>
+              <div class="card uc2-fact" data-spot><span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span><div class="stat__value"><span data-count-to="43">43</span><small lang="en">joints</small><small lang="de">Gelenke</small></div><p><span lang="en">in the cognitive robot in humanoid form: 29 body + 2 × 7 hand. The model acts on 28 of them (arms + hands).</span><span lang="de">im kognitiven Roboter in Menschengestalt: 29 Körper + 2 × 7 Hand. Das Modell steuert 28 davon (Arme + Hände).</span></p></div>
+              <div class="card uc2-fact" data-spot><span class="chip chip--concept"><span lang="en">literature</span><span lang="de">Literatur</span></span><div class="stat__value"><small lang="en">peeling</small><small lang="de">Abziehen</small></div><p><span lang="en">from backing paper: the closest published work (AutoPeel, wound dressings) only transfers the principle. That is why the scope is “pre-peeled, in a fixture”.</span><span lang="de">vom Trägerpapier: die nächste veröffentlichte Arbeit (AutoPeel, Wundauflagen) überträgt nur das Prinzip. Darum lautet der Umfang „vorab abgezogen, in einer Vorrichtung“.</span></p></div>
+            </div>
+          </div>
+
+          <div class="uc2-tactile card card--elevated brackets" data-reveal><span class="brackets__tl"></span>
+            <div class="uc2-tactile__viz">
+              <canvas data-tactile-explorer width="520" height="420" aria-label="Interactive schematic of the 33 tactile sensors of one Dex3 hand" data-aria-de="Interaktive Schemazeichnung der 33 Tastsensoren einer Dex3-Hand"></canvas>
+            </div>
+            <div class="uc2-tactile__text">
+              <p class="eyebrow">// <span lang="en">Feel it yourself</span><span lang="de">Selbst fühlen</span></p>
+              <h3><span lang="en">Press the hand.</span><span lang="de">Drücken Sie die Hand.</span></h3>
+              <p class="text-secondary"><span lang="en"><span class="uc2-nopresent">Move or drag across the schematic: </span>9 sensor groups, 33 pressure cells. At ZeMA they already deliver raw numbers (resting around 30,000). Calibrated into forces and fed into the model, they add what camera images alone cannot: peel and press force.</span><span lang="de"><span class="uc2-nopresent">Bewegen oder ziehen Sie über das Schema: </span>9 Sensorgruppen, 33 Druckzellen. Im ZeMA liefern sie schon heute Rohwerte (in Ruhe um 30.000). In Kräfte kalibriert und ins Modell gespeist, liefern sie, was Kamerabilder allein nicht können: Abzieh- und Andruckkraft.</span></p>
+              <div class="uc2-tactile__read mono" data-tactile-read>—</div>
+              <p class="small text-muted"><span lang="en">Schematic layout, not to scale. Heat = relative, uncalibrated.</span><span lang="de">Schematische Anordnung, nicht maßstäblich. Farbe = relativ, unkalibriert.</span></p>
+              <blockquote class="uc2-quote"><span lang="en">Touch for the pressure-sensitive blank is “a prerequisite, not a nice-to-have”.</span><span lang="de">Tastsinn für den druckempfindlichen Rohling ist „eine Voraussetzung, kein Nice-to-have“.</span></blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section uc2-data" id="data">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Data &amp; models</span><span lang="de">Daten &amp; Modelle</span></p>
+            <h2 data-split><span lang="en">The brain is ready. Touch is waiting to be plugged in.</span><span lang="de">Das Gehirn ist bereit. Der Tastsinn wartet auf seinen Anschluss.</span></h2>
+            <p class="lead" data-reveal><span lang="en">UC-02 would use the same stack as the rest of HNNA. What it still needs: a feel for the press, and a first look at the sticker edge through the new wrist cameras.</span><span lang="de">UC-02 würde denselben Stack nutzen wie der Rest von HNNA. Was noch fehlt: ein Gefühl für den Andruck und ein erster Blick durch die neuen Handgelenkkameras auf die Aufkleberkante.</span></p>
+          </div>
+          <div class="uc2-net card card--elevated" data-reveal>
+            <div class="uc2-net__scroll">
+              <svg class="uc2-net__svg" data-net viewBox="0 0 1000 480" role="img" aria-label="Model diagram: head camera, instruction and joint state flow into GR00T N1.7; tactile is not connected; wrist cameras are on the robot but there is no UC-02 data" data-aria-de="Modelldiagramm: Kopfkamera, Anweisung und Gelenkzustand fließen in GR00T N1.7; Tastsinn ist nicht angeschlossen; Handgelenkkameras sind am Roboter, aber es gibt keine UC-02-Daten">
+                <g data-net-edges></g>
+                <g data-net-nodes></g>
+                <g data-net-brain></g>
+              </svg>
+            </div>
+            <p class="uc2-net__swipe mono" aria-hidden="true"><span lang="en">swipe → GR00T → action</span><span lang="de">wischen → GR00T → Aktion</span></p>
+            <div class="uc2-net__ui">
+              <button class="btn btn--outline btn--sm" type="button" data-net-plug aria-pressed="false" data-magnetic><span class="uc2-net__swap"><span data-plug="off"><span lang="en">Plug in touch + wrist cam</span><span lang="de">Tastsinn + Handkamera anschließen</span></span><span data-plug="on"><span lang="en">Connected (concept) · reset</span><span lang="de">Angeschlossen (Konzept) · zurücksetzen</span></span></span><span class="btn__label-mono"><span lang="en">concept</span><span lang="de">Konzept</span></span></button>
+              <p class="small text-muted uc2-net__swap" data-net-note>
+                <span data-plug="off"><span lang="en">Today: tactile is already live on the robot, not yet in the observation space. Wrist cameras are on the G1 since 12.11. (fitted for UC-01), with no UC-02 data yet.</span><span lang="de">Heute: Taktil ist am Roboter schon live, aber noch nicht im Beobachtungsraum. Handgelenkkameras sind seit 12.11. am G1 (für UC-01 montiert), noch ohne UC-02-Daten.</span></span>
+                <span data-plug="on"><span lang="en">Concept: with touch fused into the state, a published G1 study went from 48 % to 94 % on a simple pick task (literature). Prerequisites: tactile calibration, wrist-camera data for this task, 100–200 demos with a force channel.</span><span lang="de">Konzept: Mit Tastsinn im Zustand stieg eine veröffentlichte G1-Studie bei einer einfachen Greifaufgabe von 48 % auf 94 % (Literatur). Voraussetzungen: Taktil-Kalibrierung, Handkamera-Daten für diese Aufgabe, 100–200 Demos mit Kraftkanal.</span></span>
+              </p>
+            </div>
+          </div>
+          <div class="uc2-strip" data-reveal-stagger="0.08">
+            <div class="uc2-strip__item">
+              <span class="uc2-strip__v"><span data-count-to="0">0</span><small lang="en">episodes</small><small lang="de">Episoden</small></span>
+              <p><span lang="en">recorded for UC-02, on purpose: decide before collecting data. UC-01 recorded 250 real teleoperated episodes.</span><span lang="de">für UC-02 aufgenommen, mit Absicht: erst entscheiden, dann Daten sammeln. UC-01 hat 250 echte teleoperierte Episoden aufgenommen.</span></p>
+            </div>
+            <div class="uc2-strip__item">
+              <span class="uc2-strip__v uc2-model">GR00T N1.7</span>
+              <p><span lang="en">open weights. Would be fine-tuned on Discoverer+, inference on the RTX 5090 at ZeMA, 28-dim action. None trained for UC-02 yet.</span><span lang="de">offene Gewichte. Würde auf Discoverer+ nachtrainiert, Inferenz auf der RTX 5090 im ZeMA, 28-dim. Aktion. Für UC-02 noch keins trainiert.</span></p>
+            </div>
+            <div class="uc2-strip__item">
+              <span class="uc2-strip__v"><span data-count-to="5000">5,000</span><small>GPU-h</small></span>
+              <p><span lang="en">granted on Discoverer+ (EuroHPC AI Factory); about 537 used by 23 Oct, none of it on a UC-02 dead end.</span><span lang="de">auf Discoverer+ bewilligt (EuroHPC AI Factory); bis 23.10. rund 537 genutzt, nichts davon für eine UC-02-Sackgasse.</span></p>
+            </div>
+          </div>
+          <div class="uc2-targets">
+            <div class="uc2-targets__head">
+              <h3><span lang="en">Target KPIs, set in the requirements</span><span lang="de">Ziel-KPIs aus den Anforderungen</span></h3>
+              <span class="chip chip--concept"><span lang="en">targets, not forecasts</span><span lang="de">Ziele, keine Prognosen</span></span>
+            </div>
+            <div class="grid grid--4" data-reveal-stagger="0.06">
+              <div class="uc2-target"><span class="uc2-target__v">≥ <span data-count-to="70">70</span>%</span><span><span lang="en">sticker success</span><span lang="de">Erfolg Aufkleber</span></span></div>
+              <div class="uc2-target"><span class="uc2-target__v">≤ <span data-count-to="60">60</span> s</span><span><span lang="en">median cycle (timeout 90 s)</span><span lang="de">Median-Zyklus (Timeout 90 s)</span></span></div>
+              <div class="uc2-target"><span class="uc2-target__v"><span data-count-to="100">100</span>–<span data-count-to="200">200</span></span><span><span lang="en">demos with a force channel</span><span lang="de">Demos mit Kraftkanal</span></span></div>
+              <div class="uc2-target"><span class="uc2-target__v uc2-target__v--low"><span lang="en">very low</span><span lang="de">sehr gering</span></span><span><span lang="en">confidence today, stated up front</span><span lang="de">Zuversicht heute, vorab benannt</span></span><span class="uc2-target__fwd"><span lang="en">the lever: touch in the model (path D)</span><span lang="de">der Hebel: Tastsinn im Modell (Weg D)</span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface uc2-results" id="results">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Results</span><span lang="de">Ergebnisse</span></p>
+            <h2 data-split><span lang="en">The result: a clear finding, and a shopping list.</span><span lang="de">Das Ergebnis: ein klarer Befund und eine Einkaufsliste.</span></h2>
+            <p class="lead" data-reveal><span lang="en">UC-02 has no success rate yet; that comes with the first data. What it has: a feasibility finding with the current hand, a list of prerequisites, and evidence on why touch is the lever.</span><span lang="de">Für UC-02 gibt es noch keine Erfolgsquote; die kommt mit den ersten Daten. Was es gibt: einen Machbarkeitsbefund mit der aktuellen Hand, eine Liste von Voraussetzungen und Belege, warum der Tastsinn der Hebel ist.</span></p>
+          </div>
+          <div class="uc2-compare" data-reveal>
+            <div class="uc2-compare__panel">
+              <div class="uc2-compare__head"><b lang="en">Camera only</b><b lang="de">Nur Kamera</b><span class="chip chip--blocked"><span lang="en">today</span><span lang="de">heute</span></span></div>
+              <svg viewBox="0 0 300 220" class="uc2-mini uc2-mini--fail" aria-label="Sticker lands offset and creased without touch (illustrative)" data-aria-de="Ohne Tastsinn landet der Aufkleber versetzt und zerknittert (illustrativ)">
+                <rect x="105" y="65" width="90" height="90" rx="3" class="uc2-mini__target"/>
+                <circle cx="150" cy="110" r="6" class="uc2-mini__ring"/><circle cx="150" cy="110" r="12" class="uc2-mini__ring"/>
+                <g class="uc2-mini__sticker"><rect x="-45" y="-45" width="90" height="90" rx="3"/><path d="M5 45 L45 5" class="uc2-mini__crease"/></g>
+                <line x1="150" y1="110" x2="166" y2="122" class="uc2-mini__err"/>
+              </svg>
+              <p class="small text-secondary"><span lang="en">Several millimetres off, creased. Illustrative.</span><span lang="de">Mehrere Millimeter daneben, geknickt. Illustrativ.</span></p>
+            </div>
+            <div class="uc2-compare__panel">
+              <div class="uc2-compare__head"><b lang="en">Camera + touch + wrist cam</b><b lang="de">Kamera + Tastsinn + Handkamera</b><span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span></div>
+              <svg viewBox="0 0 300 220" class="uc2-mini uc2-mini--ok" aria-label="Sticker lands centred with touch and close-range vision (concept)" data-aria-de="Mit Tastsinn und Nahsicht landet der Aufkleber mittig (Konzept)">
+                <rect x="105" y="65" width="90" height="90" rx="3" class="uc2-mini__target"/>
+                <circle cx="150" cy="110" r="6" class="uc2-mini__ring"/><circle cx="150" cy="110" r="12" class="uc2-mini__ring"/>
+                <g class="uc2-mini__sticker"><rect x="-45" y="-45" width="90" height="90" rx="3"/></g>
+              </svg>
+              <p class="small text-secondary"><span lang="en">The path we want to measure next. Concept, not a result.</span><span lang="de">Der Weg, den wir als Nächstes messen wollen. Konzept, kein Ergebnis.</span></p>
+            </div>
+            <div class="uc2-bars">
+              <p class="eyebrow">// <span lang="en">Why touch is the lever</span><span lang="de">Warum der Tastsinn der Hebel ist</span></p>
+              <p class="small text-secondary"><span lang="en">Published study, G1 + 7-DoF hand, GR00T N1.5, “pick apple to bowl”:</span><span lang="de">Veröffentlichte Studie, G1 + 7-DoF-Hand, GR00T N1.5, Aufgabe „Apfel in die Schüssel“:</span></p>
+              <div class="uc2-bar" style="--v: 0"><span class="uc2-bar__label"><span lang="en">zero-shot</span><span lang="de">Zero-Shot</span></span><span class="uc2-bar__track"><span class="uc2-bar__fill"></span></span><span class="uc2-bar__v"><span data-count-to="0">0</span>%</span></div>
+              <div class="uc2-bar" style="--v: 48"><span class="uc2-bar__label"><span lang="en">standard fine-tune</span><span lang="de">Standard-Feintuning</span></span><span class="uc2-bar__track"><span class="uc2-bar__fill"></span></span><span class="uc2-bar__v"><span data-count-to="48">48</span>%</span></div>
+              <div class="uc2-bar" style="--v: 74"><span class="uc2-bar__label"><span lang="en">+ contact signal</span><span lang="de">+ Kontaktsignal</span></span><span class="uc2-bar__track"><span class="uc2-bar__fill"></span></span><span class="uc2-bar__v"><span data-count-to="74">74</span>%</span></div>
+              <div class="uc2-bar uc2-bar--hi" style="--v: 94"><span class="uc2-bar__label"><span lang="en">contact fused into state</span><span lang="de">Kontakt im Zustand</span></span><span class="uc2-bar__track"><span class="uc2-bar__fill"></span></span><span class="uc2-bar__v"><span data-count-to="94">94</span>%</span></div>
+              <p class="small text-muted"><span class="chip chip--concept"><span lang="en">literature</span><span lang="de">Literatur</span></span> arXiv 2512.01358 · <span lang="en">not an HNNA measurement</span><span lang="de">keine HNNA-Messung</span></p>
+            </div>
+          </div>
+          <div class="grid grid--3 uc2-evidence" data-reveal-stagger="0.08">
+            <div class="card glow-card" data-spot>
+              <span class="chip chip--measured"><span lang="en">HNNA · simulation</span><span lang="de">HNNA · Simulation</span></span>
+              <div class="stat__value"><span data-count-to="34">34</span><small>/39</small></div>
+              <p class="text-secondary"><span lang="en">valid grasps (87 %) for the best open model in the calibrated apple benchmark (simulation). Industry expects more than 99 %.</span><span lang="de">gültige Griffe (87 %) für das beste offene Modell im kalibrierten Apfel-Benchmark (Simulation). Die Industrie erwartet über 99 %.</span></p>
+            </div>
+            <div class="card glow-card" data-spot>
+              <span class="chip chip--measured"><span lang="en">HNNA · simulation</span><span lang="de">HNNA · Simulation</span></span>
+              <div class="stat__value"><span data-count-to="43">43</span>%<small lang="en"> vs 2 %</small><small lang="de"> vs. 2 %</small></div>
+              <p class="text-secondary"><span lang="en">lift success when the hand gets within 6 cm, versus otherwise (500 trials). The last centimetres decide. A sticker needs millimetres.</span><span lang="de">Hub-Erfolg, wenn die Hand näher als 6 cm kommt, gegenüber sonst (500 Versuche). Die letzten Zentimeter entscheiden. Ein Aufkleber braucht Millimeter.</span></p>
+            </div>
+            <div class="card glow-card" data-spot>
+              <span class="chip chip--measured"><span lang="en">HNNA · simulation</span><span lang="de">HNNA · Simulation</span></span>
+              <div class="stat__value">−<span data-count-to="67">67</span>%</div>
+              <p class="text-secondary"><span lang="en">of grasps lost by our own model when the table was raised 4 cm and one lamp added. Small scene changes cost up to two thirds.</span><span lang="de">der Griffe verlor unser eigenes Modell, als der Tisch 4 cm höher stand und eine Lampe dazukam. Kleine Szenenänderungen kosten bis zu zwei Drittel.</span></p>
+              <p class="uc2-evidence__fwd"><span lang="en">That shows where the next work starts: robustness.</span><span lang="de">Das zeigt, wo die nächste Arbeit ansetzt: Robustheit.</span></p>
+            </div>
+          </div>
+          <p class="uc2-evidence__note small text-muted" data-reveal><span lang="en">Apple benchmark, simulation, data as of 09.09.2026: the project’s official numbers. No success rate on this page comes from the real G1.</span><span lang="de">Apfel-Benchmark, Simulation, Datenstand 09.09.2026: die offiziellen Zahlen des Projekts. Keine Erfolgsquote auf dieser Seite stammt vom realen G1.</span></p>
+          <figure class="uc2-verdictq" data-reveal>
+            <blockquote><span lang="en">“Handling / decorating raw ceramics: known task, many variants, delicate material → a VLA pilot is conceivable once cycle times, variants and forces are available.”</span><span lang="de">„Rohkeramik handhaben / dekorieren: bekannt, viele Varianten, empfindliches Material → VLA-Pilot denkbar, sobald Taktzeiten, Varianten und Kräfte vorliegen.“</span></blockquote>
+            <figcaption class="mono"><span lang="en">HNNA technical report (advance version, 25.09.2026), use-case classification · the project final report (draft, 07.12.2026) adds: a pilot needs a suitable tool</span><span lang="de">HNNA-Technikbericht (Vorabversion, 25.09.2026), Einordnung der Use Cases · der Projektabschlussbericht (Entwurf, 07.12.2026) ergänzt: Ein Pilot braucht ein passendes Werkzeug</span></figcaption>
+          </figure>
+          <div class="uc2-share-row" data-reveal>
+            <span class="mono"><span lang="en">Share the finding</span><span lang="de">Befund teilen</span></span>
+            <div data-share data-share-compact
+              data-share-text="A clear finding is a result too: why a 3-finger robot hand needs touch for a Villeroy &amp; Boch sticker task. #HNNA @EastSideFab @ZeMA"
+              data-share-text-de="Ein klarer Befund ist auch ein Ergebnis: warum eine 3-Finger-Roboterhand für eine Aufkleberaufgabe von Villeroy &amp; Boch Tastsinn braucht. #HNNA @EastSideFab @ZeMA"
+              data-share-post="No demo video yet, for a good reason.&#10;&#10;Villeroy &amp; Boch brought a real decoration task to ZeMA in Saarbrücken: glue and a 50 mm sticker on an unfired washbasin. In a 3D touch test, an exact model of our cognitive robot in humanoid form (Unitree G1 with Dex3 hands) shows what the task needs next:&#10;· three fingers, ±2 mm at the fingertip, while the sticker needs millimetres&#10;· 33 tactile sensors per hand are live, but not yet in the model&#10;· found in days with a sample part, before any recording campaign or GPU budget&#10;&#10;Next: a suitable tool or an adapted task, on the agenda of the final jour fixe on 10.12.2026 with Villeroy &amp; Boch, ZeMA and EmAI.&#10;An East Side Fab innovation project with ZeMA. #HNNA #Robotics"
+              data-share-post-de="Noch kein Demo-Video, aus gutem Grund.&#10;&#10;Villeroy &amp; Boch hat eine echte Dekoraufgabe ins ZeMA nach Saarbrücken gebracht: Leim und ein 50-mm-Aufkleber auf einem ungebrannten Waschbecken. Im 3D-Touch-Test zeigt ein exaktes Modell unseres kognitiven Roboters in Menschengestalt (Unitree G1 mit Dex3-Händen), was die Aufgabe als Nächstes braucht:&#10;· drei Finger, ±2 mm an der Fingerspitze, der Aufkleber braucht Millimeter&#10;· 33 Tastsensoren pro Hand sind live, aber noch nicht im Modell&#10;· gefunden in Tagen mit einem Musterteil, vor jeder Aufnahmekampagne und jedem GPU-Budget&#10;&#10;Als Nächstes: ein passendes Werkzeug oder eine angepasste Aufgabe; das steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026, mit Villeroy &amp; Boch, ZeMA und EmAI.&#10;Ein Innovationsprojekt der East Side Fab mit dem ZeMA. #HNNA #Robotik"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section uc2-learn" id="learnings">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></p>
+            <h2 data-split><span lang="en">What this use case taught us.</span><span lang="de">Was uns dieser Use Case gelehrt hat.</span></h2>
+          </div>
+          <div class="uc2-learn__grid" data-reveal-stagger="0.08">
+            <article class="uc2-lesson" data-spot><span class="uc2-lesson__no">01</span><h3><span lang="en">“Does it need a robot in humanoid form at all?” comes first.</span><span lang="de">„Braucht es überhaupt einen Roboter in Menschengestalt?“ kommt zuerst.</span></h3><p><span lang="en">Leak detection answered it early: most likely a sensor product.</span><span lang="de">Die Leckage-Ortung hat sie früh beantwortet: eher ein Sensorprodukt.</span></p></article>
+            <article class="uc2-lesson" data-spot><span class="uc2-lesson__no">02</span><h3><span lang="en">Hardware fit before data.</span><span lang="de">Hardware-Eignung vor Daten.</span></h3><p><span lang="en">A sample part at ZeMA showed in days what the task needs, not after a recording campaign and a GPU budget.</span><span lang="de">Ein Musterteil im ZeMA hat in Tagen gezeigt, was die Aufgabe braucht, nicht erst nach Aufnahmekampagne und GPU-Budget.</span></p></article>
+            <article class="uc2-lesson" data-spot><span class="uc2-lesson__no">03</span><h3><span lang="en">Touch matters more than model size.</span><span lang="de">Tastsinn zählt mehr als Modellgröße.</span></h3><p><span lang="en">Literature and HNNA’s own analysis agree: precision and contact sensing are the lever.</span><span lang="de">Literatur und HNNAs eigene Analyse sind sich einig: Präzision und Kontaktsensorik sind der Hebel.</span></p></article>
+            <article class="uc2-lesson" data-spot><span class="uc2-lesson__no">04</span><h3><span lang="en">Ask partners for data early.</span><span lang="de">Partnerdaten früh anfragen.</span></h3><p><span lang="en">Cycle times, variants and the force limit on the blank: they are what makes a real use case assessable.</span><span lang="de">Taktzeiten, Varianten und die Kraftgrenze auf dem Rohling: Erst sie machen einen realen Use Case bewertbar.</span></p></article>
+            <article class="uc2-lesson" data-spot><span class="uc2-lesson__no">05</span><h3><span lang="en">Saying “not yet” builds trust.</span><span lang="de">„Noch nicht“ zu sagen schafft Vertrauen.</span></h3><p><span lang="en">For an industrial audience, a test bench you can trust is worth more than a polished clip. Measure first, then believe.</span><span lang="de">Für ein Industriepublikum ist ein Prüfstand, dem man trauen kann, mehr wert als ein polierter Clip. Erst messen, dann glauben.</span></p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface uc2-next" id="next">
+        <div class="orb orb--teal" style="width: 480px; height: 480px; left: -160px; bottom: -120px"></div>
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">What’s next</span><span lang="de">Ausblick</span></p>
+            <h2 data-split><span lang="en">One decision. Then we start.</span><span lang="de">Eine Entscheidung. Dann geht es los.</span></h2>
+            <p class="lead" data-reveal><span lang="en">Tool or adapted task is on the agenda of the final jour fixe, 10&nbsp;Dec&nbsp;2026, with Villeroy &amp; Boch, ZeMA and EmAI. Either way, the prerequisites stay the same: touch in the model, a close-range view, and partner data on cycle times, variants and forces.</span><span lang="de">Werkzeug oder angepasste Aufgabe steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026, mit Villeroy &amp; Boch, ZeMA und EmAI. Auf jedem Weg bleiben die Voraussetzungen gleich: Tastsinn im Modell, Nahsicht und Partnerdaten zu Taktzeiten, Varianten und Kräften.</span></p>
+          </div>
+          <div class="uc2-road" data-road>
+            <div class="uc2-road__head">
+              <h3 class="uc2-road__title"><span lang="en">After 10 Dec: four steps to a first success rate</span><span lang="de">Nach dem 10.12.: vier Schritte bis zur ersten Erfolgsquote</span></h3>
+              <span class="chip chip--concept"><span lang="en">a path, not a schedule</span><span lang="de">ein Weg, kein Zeitplan</span></span>
+            </div>
+            <ol class="uc2-road__list">
+              <li class="uc2-road__step uc2-road__step--first" data-road-step>
+                <span class="uc2-road__k mono"><span class="uc2-road__no">01</span> <span lang="en">Decide</span><span lang="de">Entscheiden</span></span>
+                <b class="uc2-road__v"><span lang="en">Tool or task</span><span lang="de">Werkzeug oder Aufgabe</span></b>
+                <p><span lang="en">On the agenda on 10 Dec, with Villeroy &amp; Boch, ZeMA and EmAI.</span><span lang="de">Auf der Tagesordnung am 10.12., mit Villeroy &amp; Boch, ZeMA und EmAI.</span></p>
+              </li>
+              <li class="uc2-road__step" data-road-step>
+                <span class="uc2-road__k mono"><span class="uc2-road__no">02</span> <span lang="en">Prepare</span><span lang="de">Vorbereiten</span></span>
+                <b class="uc2-road__v"><span lang="en">Tool or fixture, calibrate touch</span><span lang="de">Werkzeug / Vorrichtung, Tastsinn kalibrieren</span></b>
+                <p><span lang="en">Plus a first look at this task through the wrist cameras.</span><span lang="de">Dazu ein erster Blick durch die Handkameras auf diese Aufgabe.</span></p>
+              </li>
+              <li class="uc2-road__step" data-road-step>
+                <span class="uc2-road__k mono"><span class="uc2-road__no">03</span> <span lang="en">Record</span><span lang="de">Aufnehmen</span></span>
+                <b class="uc2-road__v"><span lang="en">100–200 demos</span><span lang="de">100–200 Demos</span></b>
+                <p><span lang="en">With a force channel: the data that teaches the model to feel the press.</span><span lang="de">Mit Kraftkanal: die Daten, mit denen das Modell den Andruck spüren lernt.</span></p>
+              </li>
+              <li class="uc2-road__step uc2-road__step--goal" data-road-step>
+                <span class="uc2-road__k mono"><span class="uc2-road__no">04</span> <span lang="en">Measure</span><span lang="de">Messen</span></span>
+                <b class="uc2-road__v"><span lang="en">≥ 70 % sticker success</span><span lang="de">≥ 70 % Aufkleber-Erfolg</span></b>
+                <p><span lang="en">Median cycle ≤ 60 s.</span><span lang="de">Median-Zyklus ≤ 60 s.</span> <span class="chip chip--concept"><span lang="en">target, not a forecast</span><span lang="de">Ziel, keine Prognose</span></span></p>
+              </li>
+            </ol>
+            <p class="uc2-road__hint mono" data-road-hint aria-hidden="true"><span data-road-more><span lang="en">PgDn next step</span><span lang="de">Bild ↓ nächster Schritt</span></span><span data-road-done><span lang="en">PgDn next: your task</span><span lang="de">Bild ↓ weiter: Ihre Aufgabe</span></span> · <span data-road-n>1/4</span></p>
+          </div>
+          <p class="uc2-follow small text-secondary" data-reveal><span class="chip chip--concept"><span lang="en">follow-up</span><span lang="de">Folgeantrag</span></span> <span lang="en">A ZTS Saar follow-up application lists “sticker / part placement” as a core task for sovereign local inference. Not a result, an intention.</span><span lang="de">Ein ZTS-Saar-Folgeantrag nennt „Aufkleber-/Teileplatzierung“ als Kernaufgabe für souveräne lokale Inferenz. Kein Ergebnis, eine Absicht.</span></p>
+
+          <div class="uc2-decide card brackets" id="decide" data-decide data-reveal><span class="brackets__tl"></span>
+            <div class="uc2-decide__head">
+              <p class="eyebrow">// <span lang="en">Your task, three questions</span><span lang="de">Ihre Aufgabe, drei Fragen</span></p>
+              <h3 class="uc2-h3big"><span lang="en">Which robot brain fits your use case?</span><span lang="de">Welches Robotergehirn passt zu Ihrem Use Case?</span></h3>
+              <p class="text-secondary small"><span lang="en">The decision path from the HNNA technical report (advance version, 25.09.2026). Click through it for your own task.</span><span lang="de">Der Entscheidungspfad aus dem HNNA-Technikbericht (Vorabversion, 25.09.2026). Klicken Sie sich mit Ihrer eigenen Aufgabe durch.</span></p>
+            </div>
+            <div class="uc2-decide__body" data-decide-body aria-live="polite"></div>
+          </div>
+
+          <div class="uc2-cta" data-reveal>
+            <div>
+              <p class="eyebrow">// <span lang="en">Partner invitation</span><span lang="de">Einladung an Partner</span></p>
+              <h3 class="uc2-h3big"><span lang="en">Help us build the hand, or the tool.</span><span lang="de">Helfen Sie uns, die Hand zu bauen, oder das Werkzeug.</span></h3>
+              <p class="text-secondary"><span lang="en">Gripper makers, tactile-sensor teams, ceramics producers with delicate, high-variant tasks: UC-02 is an open challenge on a real test bench at ZeMA.</span><span lang="de">Greiferhersteller, Taktilsensor-Teams, Keramikhersteller mit empfindlichen, variantenreichen Aufgaben: UC-02 ist eine offene Aufgabe auf einem echten Prüfstand im ZeMA.</span></p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20UC-02%20%E2%80%93%20touch%20%26%20tool" data-magnetic><span lang="en">Talk to EmAI</span><span lang="de">Mit EmAI sprechen</span></a>
+              <a class="btn btn--secondary" href="../../virtual-tour/" data-magnetic><span lang="en">Visit the robot online →</span><span lang="de">Roboter online besuchen →</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section uc2-partners" id="partners-uc2">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow">// <span lang="en">Who made this possible</span><span lang="de">Wer das möglich gemacht hat</span></p>
+            <h2><span lang="en">One task, four partners, one test bench.</span><span lang="de">Eine Aufgabe, vier Partner, ein Prüfstand.</span></h2>
+          </div>
+          <div class="grid grid--4" data-reveal-stagger="0.1">
+            <a class="card glow-card uc2-partner" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener" data-spot>
+              <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab member badge" width="120" height="44" />
+              <h3>East Side Fab e.V.</h3>
+              <p class="text-secondary"><span lang="en">Innovation community in Saarland and the funding frame of HNNA, an East Side Fab innovation project (June – December 2026). ESF is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Innovations-Community im Saarland und Förderrahmen von HNNA, einem Innovationsprojekt der East Side Fab (Juni – Dezember 2026). Die ESF wird gefördert von MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+            </a>
+            <a class="card glow-card uc2-partner" href="https://www.zema.de/" target="_blank" rel="noopener" data-spot>
+              <span class="uc2-partner__word">ZeMA</span>
+              <h3>ZeMA gGmbH · Saarbrücken</h3>
+              <p class="text-secondary"><span lang="en">Zentrum für Mechatronik und Automatisierungstechnik. Hosts the G1, the lab and the RTX 5090 workstation, and the V&amp;B sample part. Implementation and programming partner.</span><span lang="de">Zentrum für Mechatronik und Automatisierungstechnik. Stellt G1, Labor und RTX-5090-Workstation; hier liegt auch das V&amp;B-Musterteil. Partner für Umsetzung und Programmierung.</span></p>
+            </a>
+            <div class="card glow-card uc2-partner" data-spot>
+              <span class="uc2-partner__word uc2-partner__word--vb">Villeroy &amp; Boch</span>
+              <h3>Villeroy &amp; Boch AG · Mettlach</h3>
+              <p class="text-secondary"><span lang="en">Ceramics since 1748. Application partner of HNNA: brought the decoration task and a washbasin with sticker as a sample part to ZeMA.</span><span lang="de">Keramik seit 1748. Anwendungspartner von HNNA: brachte die Dekorationsaufgabe und ein Waschbecken mit Aufkleber als Musterteil ins ZeMA.</span></p>
+            </div>
+            <a class="card glow-card uc2-partner" href="https://www.emai.dev/en" target="_blank" rel="noopener" data-spot>
+              <span class="uc2-partner__word">Em<span class="text-orange">AI</span></span>
+              <h3>EmAI</h3>
+              <p class="text-secondary"><span lang="en">Project lead. The test bench and this site, including the 3D touch test.</span><span lang="de">Projektleitung. Der Prüfstand und diese Seite, samt 3D-Touch-Test.</span></p>
+            </a>
+          </div>
+
+          <div class="next-wrap"><nav class="next-cards" aria-label="More from HNNA" data-aria-de="Mehr von HNNA" data-reveal-stagger="0.08"><a class="next-card glow-card" href="../../"><span class="next-card__media"><img src="../../media/img/hero-g1-apple-zema.jpg" width="2000" height="1334" alt="" loading="lazy" decoding="async" /></span><span class="next-card__body"><span class="next-card__code"><span aria-hidden="true">←</span> HNNA</span><strong class="next-card__title"><span lang="en">The whole project</span><span lang="de">Das ganze Projekt</span></strong><span class="next-card__sub"><span lang="en">Humans Need Not Apply · June – December 2026</span><span lang="de">Humans Need Not Apply · Juni – Dezember 2026</span></span></span></a><a class="next-card glow-card" href="../../use-cases/thyssenkrupp-sheet-metal/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/uc01-loop.jpg" data-src="/media/home/uc01-loop.mp4"></video><span class="chip chip--measured next-card__chip"><span lang="en">3D replay · real episode</span><span lang="de">3D-Replay · echte Episode</span></span></span><span class="next-card__body"><span class="next-card__code">UC-01 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></strong><span class="next-card__sub">thyssenkrupp Automotive Body Solutions</span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></span></a><a class="next-card glow-card" href="../../virtual-tour/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/twin-station.jpg" data-src="/media/home/twin-station.mp4"></video><span class="chip chip--illustrative next-card__chip"><span lang="en">reconstruction</span><span lang="de">Rekonstruktion</span></span></span><span class="next-card__body"><span class="next-card__code">TOUR <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></strong><span class="next-card__sub">ZeMA Halle 10 · Saarbrücken</span></span></a></nav></div>
+
+          <div class="uc2-share card card--elevated">
+            <div>
+              <h3><span lang="en">Know someone building hands, grippers or tactile sensors?</span><span lang="de">Sie kennen jemanden, der Hände, Greifer oder Taktilsensoren baut?</span></h3>
+              <p class="text-secondary small"><span lang="en">Share the touch test. Measured robotics travels further than hype.</span><span lang="de">Teilen Sie den Touch-Test. Gemessene Robotik kommt weiter als Hype.</span></p>
+            </div>
+            <div data-share
+              data-share-text="Where touch makes the difference: a 3D touch test with an exact model of a cognitive robot in humanoid form (Unitree G1 + Dex3) on a Villeroy &amp; Boch decoration task. #HNNA @EastSideFab @ZeMA"
+              data-share-text-de="Wo der Tastsinn den Unterschied macht: ein 3D-Touch-Test mit einem exakten Modell eines kognitiven Roboters in Menschengestalt (Unitree G1 + Dex3) an einer Dekoraufgabe von Villeroy &amp; Boch. #HNNA @EastSideFab @ZeMA"
+              data-share-post="No demo video yet, for a good reason.&#10;&#10;Villeroy &amp; Boch brought a real decoration task to ZeMA in Saarbrücken: glue and a 50 mm sticker on an unfired washbasin. In a 3D touch test, an exact model of our cognitive robot in humanoid form (Unitree G1 with Dex3 hands) shows what the task needs next:&#10;· three fingers, ±2 mm at the fingertip, while the sticker needs millimetres&#10;· 33 tactile sensors per hand are live, but not yet in the model&#10;· found in days with a sample part, before any recording campaign or GPU budget&#10;&#10;Next: a suitable tool or an adapted task, on the agenda of the final jour fixe on 10.12.2026 with Villeroy &amp; Boch, ZeMA and EmAI.&#10;An East Side Fab innovation project with ZeMA. #HNNA #Robotics"
+              data-share-post-de="Noch kein Demo-Video, aus gutem Grund.&#10;&#10;Villeroy &amp; Boch hat eine echte Dekoraufgabe ins ZeMA nach Saarbrücken gebracht: Leim und ein 50-mm-Aufkleber auf einem ungebrannten Waschbecken. Im 3D-Touch-Test zeigt ein exaktes Modell unseres kognitiven Roboters in Menschengestalt (Unitree G1 mit Dex3-Händen), was die Aufgabe als Nächstes braucht:&#10;· drei Finger, ±2 mm an der Fingerspitze, der Aufkleber braucht Millimeter&#10;· 33 Tastsensoren pro Hand sind live, aber noch nicht im Modell&#10;· gefunden in Tagen mit einem Musterteil, vor jeder Aufnahmekampagne und jedem GPU-Budget&#10;&#10;Als Nächstes: ein passendes Werkzeug oder eine angepasste Aufgabe; das steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026, mit Villeroy &amp; Boch, ZeMA und EmAI.&#10;Ein Innovationsprojekt der East Side Fab mit dem ZeMA. #HNNA #Robotik"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
+      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
+      <div class="partner-row">
+        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
+          <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
+          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
+        </a>
+        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
+          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
+          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
+        </a>
+        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
+          <span class="partner__emai" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
+          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
+        </a>
+      </div>
+      <p class="site-footer__apps">
+        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
+        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
+      </p>
+    </div>
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
+        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+      </div>
+      <nav aria-label="Explore" data-aria-de="Entdecken">
+        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
+        <ul><li><a href="../../use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="../../use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="../../virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
+      </nav>
+      <nav aria-label="Links">
+        <p class="footer-title">Links</p>
+        <ul>
+          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
+          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
+          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
+          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__share">
+        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
+        <div class="share" data-share data-share-compact></div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p class="small text-muted">
+        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="../../licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
+        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="../../licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
+        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
+        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="../../licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
+      </p>
+      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
