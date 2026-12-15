@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://raasaar-org.github.io/hnna/sitemap.xml
+Sitemap: https://hnna.emai.dev/sitemap.xml

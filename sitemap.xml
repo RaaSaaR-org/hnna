@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://raasaar-org.github.io/hnna/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/"/>
+    <loc>https://hnna.emai.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hnna.emai.dev/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hnna.emai.dev/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hnna.emai.dev/"/>
   </url>
   <url>
-    <loc>https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/"/>
+    <loc>https://hnna.emai.dev/use-cases/thyssenkrupp-sheet-metal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hnna.emai.dev/use-cases/thyssenkrupp-sheet-metal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hnna.emai.dev/use-cases/thyssenkrupp-sheet-metal/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hnna.emai.dev/use-cases/thyssenkrupp-sheet-metal/"/>
   </url>
   <url>
-    <loc>https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/"/>
+    <loc>https://hnna.emai.dev/use-cases/villeroy-boch-ceramics/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hnna.emai.dev/use-cases/villeroy-boch-ceramics/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hnna.emai.dev/use-cases/villeroy-boch-ceramics/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hnna.emai.dev/use-cases/villeroy-boch-ceramics/"/>
   </url>
   <url>
-    <loc>https://raasaar-org.github.io/hnna/virtual-tour/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/virtual-tour/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/virtual-tour/?lang=de"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/virtual-tour/"/>
+    <loc>https://hnna.emai.dev/virtual-tour/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hnna.emai.dev/virtual-tour/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hnna.emai.dev/virtual-tour/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hnna.emai.dev/virtual-tour/"/>
   </url>
 </urlset>
