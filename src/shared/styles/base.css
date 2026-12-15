@@ -1,0 +1,64 @@
+/* reset + base typography */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: var(--root-fs); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--base); color-scheme: dark; scroll-padding-top: calc(var(--header-h) + 1rem); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; min-height: 100vh; background: var(--base); color: var(--text-primary);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden;
+}
+/* Clip (not hidden: no scroll container, so sticky/pin keep working). Reveal offsets (x: ±48px) and glow orbs
+   otherwise widen the mobile layout viewport, which zooms the whole page out on phones. */
+main, .site-footer { overflow-x: clip; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; } /* the rule above (and component display values) must not resurrect hidden elements */
+img, video { height: auto; }
+a { color: inherit; text-decoration: none; }
+a:not([class]) { color: var(--orange-400); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:not([class]):hover { color: var(--orange-300); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+/* no grey/blue tap flash on touch devices (the focus ring and :active states give the feedback) */
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; margin: 0 0 0.6em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); letter-spacing: -0.05em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; }
+strong { font-weight: 600; }
+::selection { background: var(--orange); color: var(--on-orange); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+/* Skip link / in-page anchors move focus to their target (motion.ts sets tabindex=-1): no ring on whole sections. */
+main:focus, [tabindex='-1']:focus { outline: none; }
+
+/* i18n: inline <span lang="en">…</span><span lang="de">…</span>; hide the inactive one */
+html[data-lang='en'] body [lang='de'], html[data-lang='de'] body [lang='en'] { display: none !important; }
+
+/* utilities */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.text-orange { color: var(--orange); }
+.text-teal { color: var(--teal); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-gradient { color: var(--orange); } /* historical name: solid orange (no colour gradients) */
+.small { font-size: var(--fs-small); }
+.mono { font-family: var(--font-mono); }
+.hl { color: var(--orange-400); font-weight: 600; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 1000; background: var(--orange); color: var(--on-orange); font-weight: 600; padding: 0.5rem 1rem; border-radius: var(--radius-btn); transition: top 0.2s; }
+.skip-link:focus { top: 1rem; }
+
+/* typography recipes */
+.eyebrow {
+  font-family: var(--font-mono); font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--orange); margin: 0 0 1rem;
+}
+.readout { font-family: var(--font-mono); font-size: var(--fs-readout); letter-spacing: 0.04em; color: var(--text-secondary); }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.8; color: var(--text-secondary); max-width: 38rem; }
+.display {
+  font-family: var(--font-display); font-weight: 500; font-size: var(--fs-hero);
+  letter-spacing: -0.06em; line-height: 1.04; max-width: 11em;
+}
+@media (min-width: 900px) { .display { font-size: clamp(3.4rem, 5.6vw, 5.6rem); } }

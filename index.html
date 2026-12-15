@@ -7,120 +7,13 @@
     <meta name="hnna:description-de" content="Ein Unitree G1, offene VLA-Modelle, zwei echte Fabrikaufgaben: was ein kognitiver Roboter in Menschengestalt heute schon kann, gemessen. Von EmAI, ZeMA und East Side Fab." />
     <meta name="hnna:og-image" content="og/home.jpg" />
     <meta name="hnna:og-alt" content="Unitree G1 with Dex3 hands reaching for an apple at ZeMA Saarbrücken" />
-    <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#090C0F" />
-<meta name="color-scheme" content="dark" />
-<meta name="site-root" content="./" />
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
-<script>
-  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
-     A ?lang= link is remembered, so the language survives clicks to other pages. */
-  ;(function () {
-    var d = document.documentElement, l = null, q = null
-    try {
-      q = new URLSearchParams(location.search).get('lang')
-      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
-      l = q || localStorage.getItem('hnna-lang')
-    } catch (e) {}
-    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
-    d.lang = l
-    d.dataset.lang = l
-    d.dataset.titleEn = document.title
-    var td = "Humans Need Not Apply? Ein kognitiver Roboter in Menschengestalt bei echter Fabrikarbeit · HNNA"
-    if (l === 'de' && td) document.title = td
-    d.classList.add('js')
-    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
-    try {
-      var p = new URLSearchParams(location.search).get('present')
-      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
-      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
-    } catch (e) {}
-  })()
-</script>
-<link rel="canonical" href="https://raasaar-org.github.io/hnna/" />
-<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/" />
-<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/?lang=de" />
-<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/" />
-<link rel="icon" type="image/svg+xml" href="./brand/emai-icon-v2.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="./brand/emai-icon-32-v2.png" />
-<link rel="apple-touch-icon" href="./brand/emai-apple-touch-v2.png" />
-<link rel="preload" href="./fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="./fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
-
-<script>;(function(){try{var r='./',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
-<meta property="og:title" content="Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA" />
-<meta property="og:description" content="A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab." />
-<meta property="og:url" content="https://raasaar-org.github.io/hnna/" />
-<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/home.jpg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Unitree G1 with Dex3 hands reaching for an apple at ZeMA Saarbrücken" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA" />
-<meta name="twitter:description" content="A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab." />
-<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/home.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/#page","url":"https://raasaar-org.github.io/hnna/","name":"Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA","description":"A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/home.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
-
-    <script type="module" crossorigin src="./assets/home-V4l8k_i1.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/motion-tC3qjMt3.js">
-    <link rel="modulepreload" crossorigin href="./assets/shared-vHn_v8aM.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
-    <link rel="stylesheet" crossorigin href="./assets/shared-Bwb5Wds8.css">
-    <link rel="stylesheet" crossorigin href="./assets/home-DT-SRWCi.css">
+    <!-- hnna:head -->
   </head>
   <body data-page="home">
-    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
-<header class="site-header" data-site-header>
-  <div class="site-header__inner">
-    <a class="brand" href="./" aria-label="HNNA home" data-aria-de="HNNA Startseite">
-      <span class="brand__mark" aria-hidden="true"><img src="./brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
-      <span class="brand__text">
-        <span class="brand__name">HNNA</span>
-        <span class="brand__sub">Humans Need Not Apply</span>
-      </span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="./#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
-        <li class="site-nav__group">
-          <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
-            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          </button>
-          <ul class="site-nav__menu" id="site-nav-use-cases">
-            <li><a class="site-nav__item" href="./use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="./use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
-          </ul>
-        </li>
-        <li><a class="site-nav__link" href="./virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
-        <li><a class="site-nav__link" href="./#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
-        <li><a class="site-nav__link" href="./#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
-        <li><a class="site-nav__link" href="./#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
-        <li><a class="site-nav__link" href="./#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
-        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
-      </ul>
-    </nav>
-    <div class="site-header__actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
-        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" data-set-lang="en" aria-label="English">EN</button>
-      </div>
-      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
-      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-</header>
-
+    <!-- hnna:header -->
     <main id="main">
 
+      <!-- ═════════════ HERO ═════════════ -->
       <section class="hero home-hero" id="top" aria-labelledby="hero-title">
         <div class="hero__bg" id="hero-3d"></div>
         <div class="home-hero__scan" aria-hidden="true"></div>
@@ -143,6 +36,7 @@
           </div>
         </div>
 
+        <!-- 3D HUD (desktop: right column; mobile: compact top row) -->
         <div class="home-hud" aria-label="3D controls" data-aria-de="3D-Steuerung">
           <div class="hud-panel home-hud__tele" aria-hidden="true">
             <div class="home-hud__row"><b>G1 · <span lang="en">TELEMETRY</span><span lang="de">TELEMETRIE</span></b><span class="home-hud__live"><i></i><span lang="en">MODEL</span><span lang="de">MODELL</span></span></div>
@@ -161,6 +55,7 @@
             <button type="button" class="home-tool" data-hero="wave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 9V6a2 2 0 0 1 4 0v8a7 7 0 0 1-12.6 4.2L3.5 14a2 2 0 0 1 3.2-2.4L7 12"/></svg><span lang="en">Say hi</span><span lang="de">Hallo</span></button>
           </div>
         </div>
+        <!-- AI view as a staged x-ray: HTML labels + leader lines, positioned from projected 3D anchors (xray.ts) -->
         <div class="home-xray" aria-hidden="true">
           <svg class="home-xray__lines" data-xray-lines></svg>
           <div class="home-xray__labels" data-xray-labels></div>
@@ -179,6 +74,7 @@
         <a class="scroll-cue" href="#update">Scroll</a>
       </section>
 
+      <!-- ═════════════ UPDATE BAND (status 09.12.2026) ═════════════ -->
       <section class="home-update" id="update" aria-labelledby="update-title" data-present-center=".container">
         <div class="container">
           <div class="home-update__head" data-reveal="fade">
@@ -217,6 +113,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 01 PROJECT ═════════════ -->
       <section class="section home-project" id="project" data-present-center=".home-project__intro">
         <div class="orb orb--orange" style="width:520px;height:520px;left:-180px;top:10%" aria-hidden="true"></div>
         <div class="container">
@@ -239,7 +136,7 @@
             </div>
             <figure class="home-team" data-tilt>
               <div class="home-team__frame brackets"><span class="brackets__tl"></span>
-                <img src="./media/img/team-esf.jpg" alt="The HNNA project team at a project meeting in a bright workshop hall" width="819" height="1024" loading="lazy" data-parallax-img />
+                <img src="/media/img/team-esf.jpg" alt="The HNNA project team at a project meeting in a bright workshop hall" width="819" height="1024" loading="lazy" data-parallax-img />
                 <div class="home-team__tag"><span class="chip chip--measured"><span lang="en">Real people</span><span lang="de">Echte Menschen</span></span></div>
               </div>
               <figcaption class="caption"><span lang="en">Project meeting at ZeMA · Photo: East Side Fab</span><span lang="de">Projekttreffen im ZeMA · Foto: East Side Fab</span> · <a href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">emai.dev/news</a></figcaption>
@@ -264,6 +161,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 02 CHALLENGE ═════════════ -->
       <section class="section section--surface home-challenge" id="challenge">
         <div class="bg-dots home-challenge__dots" aria-hidden="true"></div>
         <div class="container">
@@ -300,6 +198,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 03 APPROACH (scrollytelling 3D pipeline) ═════════════ -->
       <section class="section home-approach" id="approach" data-present-center=".section__head">
         <div class="container">
           <div class="section__head">
@@ -320,7 +219,7 @@
                     <div><b data-count-to="260" data-count-duration="0.9">260</b><small><span lang="en">apple-to-plate episodes</span><span lang="de">Apfel-Episoden</span></small></div>
                     <div><b data-count-to="250" data-count-duration="0.9">250</b><small><span lang="en">sheet-metal episodes</span><span lang="de">Blech-Episoden</span></small></div>
                   </div>
-                  <figure class="home-step__media"><img src="./media/img/vr-teleoperation-zema.jpg" alt="VR teleoperation of the G1 at ZeMA" width="720" height="400" loading="lazy" /><figcaption class="caption"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span> <span lang="en">VR teleoperation at ZeMA</span><span lang="de">VR-Teleoperation im ZeMA</span></figcaption></figure>
+                  <figure class="home-step__media"><img src="/media/img/vr-teleoperation-zema.jpg" alt="VR teleoperation of the G1 at ZeMA" width="720" height="400" loading="lazy" /><figcaption class="caption"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span> <span lang="en">VR teleoperation at ZeMA</span><span lang="de">VR-Teleoperation im ZeMA</span></figcaption></figure>
                 </div>
               </article>
               <article class="home-step" id="step-record" data-step="1" data-present-stop data-present-offset="-0.1">
@@ -395,7 +294,7 @@
                   <canvas class="home-pipe__waterfall"></canvas>
                 </div>
                 <figure class="home-pipe__cam" aria-hidden="true">
-                  <video muted playsinline loop preload="none" poster="./data/episode-000000.jpg" data-pipe-video></video>
+                  <video muted playsinline loop preload="none" poster="/data/episode-000000.jpg" data-pipe-video></video>
                   <figcaption><i></i><span lang="en">HEAD CAM</span><span lang="de">KOPFKAMERA</span> · D435i</figcaption>
                 </figure>
                 <div class="home-pipe__bottom">
@@ -409,6 +308,7 @@
             </div>
           </div>
 
+          <!-- before / after: real vs sim -->
           <div class="home-compare" data-reveal="up" data-present-stop data-present-center>
             <div class="home-compare__text">
               <p class="eyebrow">// <span lang="en">Real vs. twin</span><span lang="de">Echt vs. Zwilling</span></p>
@@ -420,9 +320,9 @@
               </div>
             </div>
             <div class="home-compare__stage brackets" data-compare-stage style="--pos:50%"><span class="brackets__tl"></span>
-              <img class="home-compare__img" src="./media/home/real-start.jpg" alt="Real head-camera frame" width="636" height="470" data-compare-real />
-              <div class="home-compare__top"><img class="home-compare__img" src="./media/home/sim-start.jpg" alt="Simulated head-camera frame" width="636" height="470" data-compare-sim /></div>
-              <img src="./media/home/real-grasp.jpg" alt="" hidden /><img src="./media/home/sim-grasp.jpg" alt="" hidden />
+              <img class="home-compare__img" src="/media/home/real-start.jpg" alt="Real head-camera frame" width="636" height="470" data-compare-real />
+              <div class="home-compare__top"><img class="home-compare__img" src="/media/home/sim-start.jpg" alt="Simulated head-camera frame" width="636" height="470" data-compare-sim /></div>
+              <img src="/media/home/real-grasp.jpg" alt="" hidden /><img src="/media/home/sim-grasp.jpg" alt="" hidden />
               <span class="home-compare__lbl home-compare__lbl--l"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span></span>
               <span class="home-compare__lbl home-compare__lbl--r"><span class="chip chip--orange">sim · <span lang="en">calibrated scene</span><span lang="de">kalibrierte Szene</span></span></span>
               <div class="home-compare__handle" aria-hidden="true"><span></span></div>
@@ -432,6 +332,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 04 RESULTS ═════════════ -->
       <section class="section section--surface home-results" id="results">
         <div class="bg-scanlines home-results__lines" aria-hidden="true"></div>
         <div class="container">
@@ -442,6 +343,7 @@
             <p data-reveal="fade"><span class="chip chip--measured"><span lang="en">apple benchmark · simulation</span><span lang="de">Apfel-Benchmark · Simulation</span></span></p>
           </div>
 
+          <!-- funnel 10 -> 3 -->
           <div class="home-funnel" data-funnel>
             <div class="home-funnel__col">
               <span class="home-funnel__big" data-count-to="10" data-count-duration="0.9">10</span>
@@ -458,6 +360,7 @@
 
         </div>
 
+        <!-- the results moment: one full-screen stage, five beats, driven by scroll (CSS sticky, no pin spacer) -->
         <div class="home-moment" data-moment data-present-stops="0.1,0.3,0.5,0.7,0.9" aria-label="Results in five steps" data-aria-de="Ergebnisse in fünf Schritten">
           <div class="home-moment__stage">
             <div class="home-moment__grid container">
@@ -500,6 +403,7 @@
               </div>
               <div class="home-moment__viz" aria-hidden="true">
                 <div class="home-moment__dots" data-moment-dots></div>
+                <!-- beat 05: 100 cells = 100 %; 87 solid teal (best open model, simulation), 88-99 hatched (the way to the >99 % target); filled by results.ts -->
                 <div class="home-moment__hundred" data-moment-hundred></div>
                 <p class="home-moment__legend" data-moment-legend></p>
               </div>
@@ -510,6 +414,7 @@
 
         <div class="container">
           <p class="eyebrow home-bench__eyebrow" data-present-stop data-present-offset="-0.08">// <span lang="en">Explore the 39 trials yourself</span><span lang="de">Die 39 Versuche selbst erkunden</span></p>
+          <!-- interactive scene switch + waffles + reliability gap -->
           <div class="home-bench card card--elevated brackets"><span class="brackets__tl"></span>
             <div class="home-bench__head">
               <div>
@@ -545,6 +450,7 @@
           </div>
           <div class="home-share-inline"><span class="small text-muted"><span lang="en">Worth sharing?</span><span lang="de">Teilenswert?</span></span><div data-share data-share-compact></div></div>
 
+          <!-- the last 6 cm -->
           <div class="home-6cm" data-present-stop data-present-center>
             <div class="home-6cm__text">
               <p class="eyebrow">// <span lang="en">The last 6&nbsp;cm</span><span lang="de">Die letzten 6&nbsp;cm</span></p>
@@ -564,6 +470,7 @@
             </div>
           </div>
 
+          <!-- surprising numbers -->
           <div class="grid grid--3 home-numbers" data-reveal-stagger="0.07" data-present-stop data-present-center data-present-span=".home-numbers + .home-bigquote">
             <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">19 · 17</span><span class="stat__label"><span lang="en">grasps of 39 in simulation: the same model, measured twice, unchanged. Repeat every run.</span><span lang="de">Griffe von 39 in der Simulation: dasselbe Modell, zweimal unverändert gemessen. Jeden Lauf wiederholen.</span></span></div></div>
             <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">0 · 0 · 18 · 11 · 1</span><span class="stat__label"><span lang="en">of 39 in simulation: five plausible fixes, each pre-registered. None helped, which narrowed the search.</span><span lang="de">von 39 in der Simulation: fünf plausible Verbesserungen, jede vorab registriert. Keine half, und das grenzte die Suche ein.</span></span></div></div>
@@ -579,6 +486,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 05 USE CASES ═════════════ -->
       <section class="section home-uc" id="use-cases" data-present-center=".section__head">
         <div class="orb orb--teal" style="width:480px;height:480px;right:-160px;top:20%" aria-hidden="true"></div>
         <div class="container">
@@ -590,8 +498,9 @@
 
           <div class="home-uc__grid" data-present-stop data-present-center>
             <a class="home-uccard glow-card home-spot" href="use-cases/thyssenkrupp-sheet-metal/" data-tilt>
+              <!-- 3D replay of real ZeMA episode 236 + its real head-camera video (⚠ partner approval pending, as on the UC-01 page). Rendered by src/pages/home/rec/record.mjs, driven by src/pages/home/ucart.ts -->
               <div class="home-uccard__art home-ucart home-ucart--uc01" data-ucart="uc01" aria-hidden="true">
-                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="./media/home/uc01-loop.jpg"></video>
+                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="/media/home/uc01-loop.jpg"></video>
                 <svg class="home-ucart__fx" viewBox="0 0 1280 704" preserveAspectRatio="none" focusable="false">
                   <defs><pattern id="home-uc-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ff6700" fill-opacity=".1"/><rect width="3.5" height="12" fill="#ff6700" fill-opacity=".55"/></pattern></defs>
                   <path class="home-ucart__blind" data-uc="blind" d=""/>
@@ -629,8 +538,9 @@
             </a>
 
             <a class="home-uccard glow-card home-spot" href="use-cases/villeroy-boch-ceramics/" data-tilt>
+              <!-- concept: the UC-02 page's touch test (IK-posed G1 + Dex3, failure illustrative), rendered by src/pages/home/rec/record.mjs, driven by src/pages/home/ucart.ts -->
               <div class="home-uccard__art home-ucart home-ucart--uc02" data-ucart="uc02" aria-hidden="true">
-                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="./media/home/uc02-loop.jpg"></video>
+                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="/media/home/uc02-loop.jpg"></video>
                 <svg class="home-ucart__fx" viewBox="0 0 1280 704" preserveAspectRatio="none" focusable="false">
                   <polygon class="home-ucart__target" data-uc="target" points=""/>
                   <rect class="home-ucart__frame" x="860" y="380" width="384" height="288" rx="4"/>
@@ -665,6 +575,7 @@
             </a>
           </div>
 
+          <!-- demonstrator: one robot, three stations -->
           <div class="home-demo" data-reveal="up" data-present-stop data-present-center>
             <div class="home-demo__head">
               <p class="eyebrow">// <span lang="en">The demonstrator</span><span lang="de">Der Demonstrator</span></p>
@@ -672,8 +583,9 @@
               <p class="text-secondary small"><span lang="en">So partners can see how it works in the real world. Status as of 9 December 2026.</span><span lang="de">Damit Partner sehen, wie es in der echten Welt funktioniert. Stand 9. Dezember 2026.</span></p>
             </div>
             <div class="home-demo__grid">
+              <!-- station thumbnails: the card loops' 3D scenes without the robot (illustrative props), move + goal drawn in; regenerate: node src/pages/home/rec/stations.mjs -->
               <article class="home-station">
-                <img class="home-station__art" src="./media/home/station-apple.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <img class="home-station__art" src="/media/home/station-apple.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
                 <p class="home-station__k"><span lang="en">Reference task</span><span lang="de">Referenzaufgabe</span></p>
                 <h4><span lang="en">Apple to plate</span><span lang="de">Apfel auf Teller</span></h4>
                 <ul class="home-station__status">
@@ -683,7 +595,7 @@
                 </ul>
               </article>
               <article class="home-station">
-                <img class="home-station__art" src="./media/home/station-uc01.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <img class="home-station__art" src="/media/home/station-uc01.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
                 <p class="home-station__k">UC-01 · thyssenkrupp</p>
                 <h4><span lang="en">Sheet metal into the crate</span><span lang="de">Blech in die Kiste</span></h4>
                 <ul class="home-station__status">
@@ -693,7 +605,7 @@
                 </ul>
               </article>
               <article class="home-station">
-                <img class="home-station__art" src="./media/home/station-uc02.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <img class="home-station__art" src="/media/home/station-uc02.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
                 <p class="home-station__k">UC-02 · Villeroy &amp; Boch</p>
                 <h4><span lang="en">Sticker onto a washbasin</span><span lang="de">Aufkleber aufs Waschbecken</span></h4>
                 <ul class="home-station__status">
@@ -709,6 +621,7 @@
             </div>
           </div>
 
+          <!-- decision map -->
           <div class="home-decide" data-reveal="up" data-present-stop data-present-center>
             <div class="home-decide__head">
               <p class="eyebrow">// <span lang="en">Which robot brain for which task</span><span lang="de">Welches Robotergehirn für welche Aufgabe</span></p>
@@ -726,6 +639,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 06 NEW DATA PATHS: Video2World (+ virtual-tour teaser) · Video2Data ═════════════ -->
       <section class="section home-v2" id="new-data" data-present-center=".section__head">
         <div class="container">
           <div class="section__head">
@@ -736,7 +650,7 @@
 
           <a class="home-tour" href="virtual-tour/" data-reveal="up" data-present-stop data-present-center data-present-span=".home-tour__cap">
             <div class="home-tour__media">
-              <video data-autoplay muted playsinline loop preload="none" poster="./media/home/twin-station.jpg" src="./media/home/twin-station.mp4" aria-hidden="true" tabindex="-1"></video>
+              <video data-autoplay muted playsinline loop preload="none" poster="/media/home/twin-station.jpg" src="/media/home/twin-station.mp4" aria-hidden="true" tabindex="-1"></video>
             </div>
             <div class="home-tour__shade" aria-hidden="true"></div>
             <div class="home-tour__body">
@@ -768,13 +682,14 @@
               </ol>
             </div>
             <figure class="home-v2d__media">
-              <div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/home/v2d-handpose.jpg" src="./media/home/v2d-handpose.mp4"></video></div>
+              <div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="/media/home/v2d-handpose.jpg" src="/media/home/v2d-handpose.mp4"></video></div>
               <figcaption class="caption"><span class="chip chip--concept"><span lang="en">estimate</span><span lang="de">Schätzung</span></span> <span lang="en">The estimated 3D hand from three angles, 193 frames. The person in the source video is not shown.</span><span lang="de">Die geschätzte 3D-Hand aus drei Blickwinkeln, 193 Bilder. Die Person im Ausgangsvideo wird nicht gezeigt.</span></figcaption>
             </figure>
           </div>
         </div>
       </section>
 
+      <!-- ═════════════ 07 TIMELINE (four phases, no pin, no horizontal scroll) ═════════════ -->
       <section class="section section--surface home-time" id="timeline" data-present-center=".section__head">
         <div class="container">
           <div class="section__head">
@@ -829,6 +744,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 08 LEARNINGS ═════════════ -->
       <section class="section home-learn" id="learnings" data-present-center=".section__head" data-present-span=".home-flips">
         <div class="container">
           <div class="section__head">
@@ -912,6 +828,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 09 FUTURE ═════════════ -->
       <section class="section section--surface home-future" id="future" data-present-center=".section__head" data-present-span=".home-stages">
         <div class="container">
           <div class="section__head">
@@ -1005,6 +922,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ 10 FILMS ═════════════ -->
       <section class="section home-films" id="films" data-present-center=".section__head" data-present-span=".home-reel">
         <div class="container">
           <div class="section__head">
@@ -1014,21 +932,23 @@
           </div>
         </div>
         <div class="home-reel" data-reel tabindex="0" role="region" aria-label="Explainer films" data-aria-de="Erklärfilme">
-          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-01-go-to-the-shelf.jpg" src="./media/video/explainer-01-go-to-the-shelf.mp4"></video></div><figcaption><b>01</b> <span lang="en">Go to the shelf</span><span lang="de">Geh zum Regal</span><span class="sr-only"> · <span lang="en">Simulation: one sentence becomes a two-block plan (turn, go to the shelf), and the robot reports what it measured: 0.9975 m walked, not one metre. The base is moved kinematically, no gait policy.</span><span lang="de">Simulation: Ein Satz wird zu einem Plan aus zwei Blöcken (drehen, zum Regal gehen), und der Roboter meldet, was er gemessen hat: 0,9975 m statt einem Meter. Die Basis wird kinematisch bewegt, ohne Lauf-Policy.</span></span></figcaption></figure>
-          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-02-how-far-is-that.jpg" src="./media/video/explainer-02-how-far-is-that.mp4"></video></div><figcaption><b>02</b> <span lang="en">How far is that?</span><span lang="de">Wie weit ist das?</span><span class="sr-only"> · <span lang="en">Simulation: the LiDAR measures the distance to the shelf; only readings that agree within ±8° count, and the walk is limited by a 0.45 m clearance. The base is moved kinematically.</span><span lang="de">Simulation: Das LiDAR misst den Abstand zum Regal; nur Messungen, die innerhalb von ±8° übereinstimmen, zählen, und der Gang wird durch 0,45 m Sicherheitsabstand begrenzt. Die Basis wird kinematisch bewegt.</span></span></figcaption></figure>
-          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-03-it-was-sure.jpg" src="./media/video/explainer-03-it-was-sure.mp4"></video></div><figcaption><b>03</b> <span lang="en">It was sure</span><span lang="de">Es war sich sicher</span><span class="sr-only"> · <span lang="en">Simulation: the model reported purple crates that were not in the frame; the LiDAR ranged 78 of 100 objects, the model 0. Confidence is not evidence.</span><span lang="de">Simulation: Das Modell meldete lila Kisten, die nicht im Bild waren; das LiDAR vermaß 78 von 100 Objekten, das Modell 0. Zuversicht ist kein Beleg.</span></span></figcaption></figure>
-          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-04-nobody-programs-the-skill.jpg" src="./media/video/explainer-04-nobody-programs-the-skill.mp4"></video></div><figcaption><b>04</b> <span lang="en">Nobody programs the skill</span><span lang="de">Niemand programmiert die Fähigkeit</span><span class="sr-only"> · <span lang="en">Simulation, no policy drove this footage: a schematic of what a VLA takes in (one image, joint positions, one sentence) and puts out (8 – 16 actions at 5 Hz). The skill is demonstrated about fifty times, not programmed.</span><span lang="de">Simulation, keine Policy hat diese Aufnahmen gesteuert: Schema dessen, was ein VLA aufnimmt (ein Bild, Gelenkpositionen, ein Satz) und ausgibt (8 – 16 Aktionen mit 5 Hz). Die Fähigkeit wird etwa fünfzigmal vorgemacht, nicht programmiert.</span></span></figcaption></figure>
-          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-05-will-it-work-here.jpg" src="./media/video/explainer-05-will-it-work-here.mp4"></video></div><figcaption><b>05</b> <span lang="en">Will it work here?</span><span lang="de">Klappt es hier?</span><span class="sr-only"> · <span lang="en">Simulation: the room is read from the scene geometry, not guessed, and a 360° LiDAR scan checks every ray. It ends with three questions: measured or estimated, what is not simulated, what if it does not know?</span><span lang="de">Simulation: Der Raum wird aus der Szenengeometrie gelesen, nicht geschätzt, und ein 360°-LiDAR-Scan prüft jeden Strahl. Am Ende stehen drei Fragen: gemessen oder geschätzt, was ist nicht simuliert, was, wenn es etwas nicht weiß?</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/explainer-01-go-to-the-shelf.jpg" src="/media/video/explainer-01-go-to-the-shelf.mp4"></video></div><figcaption><b>01</b> <span lang="en">Go to the shelf</span><span lang="de">Geh zum Regal</span><span class="sr-only"> · <span lang="en">Simulation: one sentence becomes a two-block plan (turn, go to the shelf), and the robot reports what it measured: 0.9975 m walked, not one metre. The base is moved kinematically, no gait policy.</span><span lang="de">Simulation: Ein Satz wird zu einem Plan aus zwei Blöcken (drehen, zum Regal gehen), und der Roboter meldet, was er gemessen hat: 0,9975 m statt einem Meter. Die Basis wird kinematisch bewegt, ohne Lauf-Policy.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/explainer-02-how-far-is-that.jpg" src="/media/video/explainer-02-how-far-is-that.mp4"></video></div><figcaption><b>02</b> <span lang="en">How far is that?</span><span lang="de">Wie weit ist das?</span><span class="sr-only"> · <span lang="en">Simulation: the LiDAR measures the distance to the shelf; only readings that agree within ±8° count, and the walk is limited by a 0.45 m clearance. The base is moved kinematically.</span><span lang="de">Simulation: Das LiDAR misst den Abstand zum Regal; nur Messungen, die innerhalb von ±8° übereinstimmen, zählen, und der Gang wird durch 0,45 m Sicherheitsabstand begrenzt. Die Basis wird kinematisch bewegt.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/explainer-03-it-was-sure.jpg" src="/media/video/explainer-03-it-was-sure.mp4"></video></div><figcaption><b>03</b> <span lang="en">It was sure</span><span lang="de">Es war sich sicher</span><span class="sr-only"> · <span lang="en">Simulation: the model reported purple crates that were not in the frame; the LiDAR ranged 78 of 100 objects, the model 0. Confidence is not evidence.</span><span lang="de">Simulation: Das Modell meldete lila Kisten, die nicht im Bild waren; das LiDAR vermaß 78 von 100 Objekten, das Modell 0. Zuversicht ist kein Beleg.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/explainer-04-nobody-programs-the-skill.jpg" src="/media/video/explainer-04-nobody-programs-the-skill.mp4"></video></div><figcaption><b>04</b> <span lang="en">Nobody programs the skill</span><span lang="de">Niemand programmiert die Fähigkeit</span><span class="sr-only"> · <span lang="en">Simulation, no policy drove this footage: a schematic of what a VLA takes in (one image, joint positions, one sentence) and puts out (8 – 16 actions at 5 Hz). The skill is demonstrated about fifty times, not programmed.</span><span lang="de">Simulation, keine Policy hat diese Aufnahmen gesteuert: Schema dessen, was ein VLA aufnimmt (ein Bild, Gelenkpositionen, ein Satz) und ausgibt (8 – 16 Aktionen mit 5 Hz). Die Fähigkeit wird etwa fünfzigmal vorgemacht, nicht programmiert.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/explainer-05-will-it-work-here.jpg" src="/media/video/explainer-05-will-it-work-here.mp4"></video></div><figcaption><b>05</b> <span lang="en">Will it work here?</span><span lang="de">Klappt es hier?</span><span class="sr-only"> · <span lang="en">Simulation: the room is read from the scene geometry, not guessed, and a 360° LiDAR scan checks every ray. It ends with three questions: measured or estimated, what is not simulated, what if it does not know?</span><span lang="de">Simulation: Der Raum wird aus der Szenengeometrie gelesen, nicht geschätzt, und ein 360°-LiDAR-Scan prüft jeden Strahl. Am Ende stehen drei Fragen: gemessen oder geschätzt, was ist nicht simuliert, was, wenn es etwas nicht weiß?</span></span></figcaption></figure>
         </div>
         <div class="container">
           <div class="grid grid--3 home-films__wide">
-            <figure data-reveal="up"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/agent-mode-scan-navigate.jpg" src="./media/video/agent-mode-scan-navigate.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> <span lang="en">Agent mode: scan the room, go to the shelf. Kinematic base, no locomotion policy.</span><span lang="de">Agentenmodus: Raum scannen, zum Regal gehen. Kinematische Basis, keine Lauf-Policy.</span></figcaption></figure>
-            <figure lang="de" data-reveal="up" data-reveal-delay="0.1"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/sim-scene-sweep.jpg" src="./media/video/sim-scene-sweep.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> Szenen-Sweep: Tuch, näherer Apfel, Tisch +5&nbsp;cm, kleinerer Apfel.</figcaption></figure>
-            <figure data-reveal="up" data-reveal-delay="0.2"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/cosmos-var-banana-distractor.jpg" src="./media/video/cosmos-var-banana-distractor.mp4"></video></div><figcaption class="caption"><span class="chip chip--concept"><span lang="en">generated</span><span lang="de">generiert</span></span> <span lang="en">World-model variant that was never recorded. Shown as an example, not scored.</span><span lang="de">Weltmodell-Variante, nie aufgenommen. Als Beispiel gezeigt, nicht bewertet.</span></figcaption></figure>
+            <figure data-reveal="up"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/agent-mode-scan-navigate.jpg" src="/media/video/agent-mode-scan-navigate.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> <span lang="en">Agent mode: scan the room, go to the shelf. Kinematic base, no locomotion policy.</span><span lang="de">Agentenmodus: Raum scannen, zum Regal gehen. Kinematische Basis, keine Lauf-Policy.</span></figcaption></figure>
+            <!-- burned-in labels are German; shown on the DE page only until an EN render exists -->
+            <figure lang="de" data-reveal="up" data-reveal-delay="0.1"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/sim-scene-sweep.jpg" src="/media/video/sim-scene-sweep.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> Szenen-Sweep: Tuch, näherer Apfel, Tisch +5&nbsp;cm, kleinerer Apfel.</figcaption></figure>
+            <figure data-reveal="up" data-reveal-delay="0.2"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="/media/video/cosmos-var-banana-distractor.jpg" src="/media/video/cosmos-var-banana-distractor.mp4"></video></div><figcaption class="caption"><span class="chip chip--concept"><span lang="en">generated</span><span lang="de">generiert</span></span> <span lang="en">World-model variant that was never recorded. Shown as an example, not scored.</span><span lang="de">Weltmodell-Variante, nie aufgenommen. Als Beispiel gezeigt, nicht bewertet.</span></figcaption></figure>
           </div>
         </div>
       </section>
 
+      <!-- ═════════════ 11 PARTNERS ═════════════ -->
       <section class="section section--surface home-partners" id="partners" data-present-center=".section__head" data-present-span=".home-partners__hero">
         <div class="container">
           <div class="section__head section__head--center">
@@ -1037,7 +957,7 @@
           </div>
           <div class="home-partners__hero">
             <article class="home-partner home-spot" data-tilt data-reveal="left">
-              <div class="home-partner__logo"><img src="./brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="96" height="96" /></div>
+              <div class="home-partner__logo"><img src="/brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="96" height="96" /></div>
               <p class="btn__label-mono text-orange"><span lang="en">Innovation program &amp; funding frame</span><span lang="de">Innovationsprogramm &amp; Förderrahmen</span></p>
               <h3>East Side Fab e.V.</h3>
               <p class="text-secondary"><span lang="en">The innovation community in Saarland and the frame of this project: application, kick-off, a jour fixe every two weeks. Results stay available to ESF members free or at a discount for at least three years. The public closing presentation took place on 25.11.2026 at FabConnection #3.</span><span lang="de">Die Innovationsgemeinschaft im Saarland und der Rahmen dieses Projekts: Antrag, Kick-off, Jour fixe alle zwei Wochen. Die Ergebnisse stehen ESF-Mitgliedern mindestens drei Jahre kostenfrei oder vergünstigt zur Verfügung. Die öffentliche Abschlusspräsentation fand am 25.11.2026 auf der FabConnection #3 statt.</span></p>
@@ -1059,7 +979,7 @@
           </div>
           <p class="eyebrow home-partners__wall" data-present-only data-present-stop data-present-center data-present-span="#partners .home-bigquote">// <span lang="en">More partners</span><span lang="de">Weitere Partner</span></p>
           <div class="home-partners__more" data-reveal-stagger="0.06">
-            <div class="home-mini"><span class="partner__emai"><img src="./brand/emai-icon-v2.svg" alt="" width="28" height="28" />Em<b>AI</b></span><small><span lang="en">Project lead: concept, training, evaluation, test bench</span><span lang="de">Projektleitung: Konzept, Training, Evaluation, Prüfstand</span></small></div>
+            <div class="home-mini"><span class="partner__emai"><img src="/brand/emai-icon-v2.svg" alt="" width="28" height="28" />Em<b>AI</b></span><small><span lang="en">Project lead: concept, training, evaluation, test bench</span><span lang="de">Projektleitung: Konzept, Training, Evaluation, Prüfstand</span></small></div>
             <div class="home-mini"><strong>thyssenkrupp Automotive Body Solutions</strong><small><span lang="en">Application partner · UC-01</span><span lang="de">Anwendungspartner · UC-01</span></small></div>
             <div class="home-mini"><strong>Villeroy &amp; Boch</strong><small><span lang="en">Application partner · UC-02</span><span lang="de">Anwendungspartner · UC-02</span></small></div>
             <div class="home-mini"><strong>Woll Maschinenbau</strong><small><span lang="en">Consortium partner</span><span lang="de">Konsortialpartner</span></small></div>
@@ -1072,6 +992,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ END CARD ═════════════ -->
       <section class="home-end" id="contact" aria-labelledby="end-title">
         <div class="home-end__grid bg-dots" aria-hidden="true"></div>
         <div class="container home-end__inner">
@@ -1099,6 +1020,7 @@
         </div>
       </section>
 
+      <!-- ═════════════ PRESENTER CLOSING SLIDE (presenter mode only; shared CSS .present-close) ═════════════ -->
       <section class="present-close" id="questions" data-present-only aria-labelledby="questions-title">
         <div class="container present-close__inner">
           <p class="eyebrow">// Humans Need Not Apply? · <span lang="en">June – December 2026</span><span lang="de">Juni – Dezember 2026</span></p>
@@ -1134,63 +1056,7 @@
       <a href="#contact" data-rail="contact"><span lang="en">End</span><span lang="de">Ende</span></a>
     </nav>
 
-    <footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
-      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
-      <div class="partner-row">
-        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
-          <img src="./brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
-          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
-        </a>
-        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
-          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
-          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
-        </a>
-        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
-          <span class="partner__emai" aria-hidden="true"><img src="./brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
-          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
-        </a>
-      </div>
-      <p class="site-footer__apps">
-        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
-        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
-      </p>
-    </div>
-    <div class="site-footer__grid">
-      <div>
-        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
-        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
-      </div>
-      <nav aria-label="Explore" data-aria-de="Entdecken">
-        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
-        <ul><li><a href="./use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="./use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="./virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
-      </nav>
-      <nav aria-label="Links">
-        <p class="footer-title">Links</p>
-        <ul>
-          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
-          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
-          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
-          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__share">
-        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
-        <div class="share" data-share data-share-compact></div>
-      </div>
-    </div>
-    <div class="site-footer__legal">
-      <p class="small text-muted">
-        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="./licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
-        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="./licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
-        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
-        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="./licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
-      </p>
-      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
-    </div>
-  </div>
-</footer>
-
+    <!-- hnna:footer -->
+    <script type="module" src="/src/pages/home/main.ts"></script>
   </body>
 </html>

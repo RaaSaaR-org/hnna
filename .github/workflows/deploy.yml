@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+# Builds the site on every push to main and publishes dist/ to the gh-pages branch.
+# GitHub Pages serves the gh-pages branch (Settings -> Pages -> Deploy from a branch -> gh-pages / root).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SITE_URL: https://hnna.emai.dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist/ to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          cname: hnna.emai.dev
+          enable_jekyll: false
+          force_orphan: true
+          commit_message: "Deploy ${{ github.sha }}"

@@ -1,0 +1,50 @@
+[
+  {
+    "out": "public/og/home.jpg",
+    "image": "public/media/img/hero-g1-apple-zema.jpg",
+    "eyebrow": "// East Side Fab innovation project · June – December 2026",
+    "title": "Humans Need <em>Not</em> Apply?",
+    "sub": "A cognitive robot in humanoid form on real industrial work. In the lab: yes. On the line: not yet.",
+    "chips": [
+      "Unitree G1 + Dex3",
+      "Open VLA models",
+      "ZeMA Saarbrücken"
+    ]
+  },
+  {
+    "out": "public/og/thyssenkrupp-sheet-metal.jpg",
+    "image": "public/media/uc01/strip-ep156.jpg",
+    "eyebrow": "// HNNA · UC-01 · thyssenkrupp Automotive Body Solutions",
+    "title": "Shown, <em>not</em> programmed.",
+    "sub": "250 real teleoperated demos with a body-in-white part. Trained on the EU supercomputer in 43 minutes.",
+    "chips": [
+      "250 demos",
+      "86,214 frames",
+      "GR00T N1.7"
+    ]
+  },
+  {
+    "out": "public/og/villeroy-boch-ceramics.jpg",
+    "image": "public/media/villeroy-boch-ceramics/touch-test-render.jpg",
+    "eyebrow": "// HNNA · UC-02 · Villeroy & Boch",
+    "title": "Where <em>touch</em> makes the difference.",
+    "sub": "Glue and a 50 mm sticker on a washbasin, tested on an exact 3D model of the Unitree G1 + Dex3: the hand's sensors feel the contact, but the model cannot use that signal yet.",
+    "chips": [
+      "Real G1 + Dex3 model",
+      "33 tactile sensors",
+      "Next step: touch"
+    ]
+  },
+  {
+    "out": "public/og/virtual-tour.jpg",
+    "image": "public/media/virtual-tour/poster.jpg",
+    "eyebrow": "// HNNA · ZeMA Halle 10 · Saarbrücken",
+    "title": "Visit the robot <em>online</em>.",
+    "sub": "The Unitree G1 with Dex3 hands at its station, in a 3D reconstruction of the hall from ZeMA's 360° tour.",
+    "chips": [
+      "Real G1 + Dex3 model",
+      "Photo vs 3D",
+      "Reconstruction"
+    ]
+  }
+]

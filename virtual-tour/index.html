@@ -7,119 +7,20 @@
     <meta name="hnna:description-de" content="Sehen Sie sich den Unitree G1 mit Dex3-Händen an seiner Station in der ZeMA-Halle 10 in Saarbrücken an: eine 3D-Rekonstruktion aus dem 360°-Rundgang des ZeMA, mit dem echten Foto zum Vergleich." />
     <meta name="hnna:og-image" content="og/virtual-tour.jpg" />
     <meta name="hnna:og-alt" content="The Unitree G1 at its station in the 3D reconstruction of ZeMA Halle 10" />
-    <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#090C0F" />
-<meta name="color-scheme" content="dark" />
-<meta name="site-root" content="../" />
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
-<script>
-  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
-     A ?lang= link is remembered, so the language survives clicks to other pages. */
-  ;(function () {
-    var d = document.documentElement, l = null, q = null
-    try {
-      q = new URLSearchParams(location.search).get('lang')
-      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
-      l = q || localStorage.getItem('hnna-lang')
-    } catch (e) {}
-    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
-    d.lang = l
-    d.dataset.lang = l
-    d.dataset.titleEn = document.title
-    var td = "Den Roboter online besuchen: der G1 in der ZeMA-Halle 10 · HNNA"
-    if (l === 'de' && td) document.title = td
-    d.classList.add('js')
-    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
-    try {
-      var p = new URLSearchParams(location.search).get('present')
-      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
-      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
-    } catch (e) {}
-  })()
-</script>
-<link rel="canonical" href="https://raasaar-org.github.io/hnna/virtual-tour/" />
-<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/virtual-tour/" />
-<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/virtual-tour/?lang=de" />
-<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/virtual-tour/" />
-<link rel="icon" type="image/svg+xml" href="../brand/emai-icon-v2.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="../brand/emai-icon-32-v2.png" />
-<link rel="apple-touch-icon" href="../brand/emai-apple-touch-v2.png" />
-<link rel="preload" href="../fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
-
-<script>;(function(){try{var r='../',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
-<meta property="og:title" content="Visit the robot online: the G1 in ZeMA Halle 10 · HNNA" />
-<meta property="og:description" content="Look at the Unitree G1 with Dex3 hands at its station in ZeMA Halle 10, Saarbrücken: a 3D reconstruction from ZeMA's 360° tour, with the real photo for comparison." />
-<meta property="og:url" content="https://raasaar-org.github.io/hnna/virtual-tour/" />
-<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/virtual-tour.jpg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="The Unitree G1 at its station in the 3D reconstruction of ZeMA Halle 10" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Visit the robot online: the G1 in ZeMA Halle 10 · HNNA" />
-<meta name="twitter:description" content="Look at the Unitree G1 with Dex3 hands at its station in ZeMA Halle 10, Saarbrücken: a 3D reconstruction from ZeMA's 360° tour, with the real photo for comparison." />
-<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/virtual-tour.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/virtual-tour/#page","url":"https://raasaar-org.github.io/hnna/virtual-tour/","name":"Visit the robot online: the G1 in ZeMA Halle 10 · HNNA","description":"Look at the Unitree G1 with Dex3 hands at its station in ZeMA Halle 10, Saarbrücken: a 3D reconstruction from ZeMA's 360° tour, with the real photo for comparison.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/virtual-tour.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
-
-    <script type="module" crossorigin src="../assets/virtual-tour-DI23wdLR.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="../assets/motion-tC3qjMt3.js">
-    <link rel="modulepreload" crossorigin href="../assets/shared-vHn_v8aM.js">
-    <link rel="modulepreload" crossorigin href="../assets/preload-helper-uBIymjUX.js">
-    <link rel="stylesheet" crossorigin href="../assets/shared-Bwb5Wds8.css">
-    <link rel="stylesheet" crossorigin href="../assets/virtual-tour-CkzzTrks.css">
+    <!-- hnna:head -->
   </head>
   <body data-page="virtual-tour">
-    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
-<header class="site-header" data-site-header>
-  <div class="site-header__inner">
-    <a class="brand" href="../" aria-label="HNNA home" data-aria-de="HNNA Startseite">
-      <span class="brand__mark" aria-hidden="true"><img src="../brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
-      <span class="brand__text">
-        <span class="brand__name">HNNA</span>
-        <span class="brand__sub">Humans Need Not Apply</span>
-      </span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="../#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
-        <li class="site-nav__group">
-          <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
-            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          </button>
-          <ul class="site-nav__menu" id="site-nav-use-cases">
-            <li><a class="site-nav__item" href="../use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="../use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
-          </ul>
-        </li>
-        <li><a class="site-nav__link" href="../virtual-tour/" data-nav="virtual-tour" aria-current="page"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
-        <li><a class="site-nav__link" href="../#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
-        <li><a class="site-nav__link" href="../#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
-        <li><a class="site-nav__link" href="../#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
-        <li><a class="site-nav__link" href="../#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
-        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
-      </ul>
-    </nav>
-    <div class="site-header__actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
-        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" data-set-lang="en" aria-label="English">EN</button>
-      </div>
-      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
-      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-</header>
-
+    <!-- hnna:header -->
+    <!--
+      ⚠ PARTNER APPROVAL PENDING ⚠
+      This page uses ZeMA imagery: the 360° panoramas of ZeMA's public virtual tour (rundgang.zema.de, © ZeMA gGmbH)
+      and the hall model reconstructed from them by EmAI (/media/virtual-tour/*). The robot replay uses the real UC-01
+      recording (/data/uc01-episode-000236.json, ZeMA teleoperation, thyssenkrupp task).
+      Do NOT publish before ZeMA (and thyssenkrupp for the UC-01 data) have approved.
+      Facts: research/update-2026-12.md §3.1, research/project.md; zema-twin assets/data/manifest.json + stations.json.
+    -->
     <main id="main" class="vt">
+      <!-- ═════════════════════ 1 · STAGE ═════════════════════ -->
       <section class="vt-hero" id="visit" aria-labelledby="vt-title" data-current="station">
         <header class="vt-head">
           <p class="eyebrow">// <span lang="en">ZeMA Halle 10 · Saarbrücken</span><span lang="de">ZeMA-Halle 10 · Saarbrücken</span></p>
@@ -144,20 +45,23 @@
             <figcaption class="mono"><span lang="en">Halle 10 · your view</span><span lang="de">Halle 10 · Ihr Blick</span></figcaption>
           </figure>
 
+          <!-- robot's-eye viewfinder -->
           <div class="vt-eyecam" aria-hidden="true">
             <span class="vt-eyecam__c vt-eyecam__c--tl"></span><span class="vt-eyecam__c vt-eyecam__c--tr"></span><span class="vt-eyecam__c vt-eyecam__c--bl"></span><span class="vt-eyecam__c vt-eyecam__c--br"></span>
             <p class="vt-eyecam__label mono"><span class="vt-eyecam__rec"></span><span lang="en">Head cam · D435i · 3D: position from the robot model, view levelled</span><span lang="de">Kopfkamera · D435i · 3D: Position aus dem Robotermodell, Blick waagerecht</span></p>
           </div>
 
+          <!-- real head-camera recording of UC-01 ep 236 (shown in replay mode and in the robot's-eye view) -->
           <figure class="vt-headcam" data-headcam hidden>
             <span class="vt-eyecam__c vt-eyecam__c--tl"></span><span class="vt-eyecam__c vt-eyecam__c--tr"></span><span class="vt-eyecam__c vt-eyecam__c--bl"></span><span class="vt-eyecam__c vt-eyecam__c--br"></span>
             <div class="vt-headcam__media">
-              <video data-headcam-video muted playsinline loop preload="none" poster="../data/uc01-episode-000236.jpg" aria-label="Real head-camera recording of UC-01 episode 236" data-aria-de="Echte Kopfkamera-Aufnahme von UC-01, Episode 236"></video>
+              <video data-headcam-video muted playsinline loop preload="none" poster="/data/uc01-episode-000236.jpg" aria-label="Real head-camera recording of UC-01 episode 236" data-aria-de="Echte Kopfkamera-Aufnahme von UC-01, Episode 236"></video>
               <button class="vt-headcam__play btn btn--primary btn--sm" type="button" data-headcam-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span lang="en">Play the real recording</span><span lang="de">Echte Aufnahme abspielen</span></button>
             </div>
             <figcaption class="vt-headcam__cap mono"><span class="chip chip--measured"><span lang="en">real recording</span><span lang="de">echte Aufnahme</span></span><span class="chip chip--orange"><span lang="en">teleoperated, not autonomous</span><span lang="de">teleoperiert, nicht autonom</span></span><span class="vt-headcam__meta"><span lang="en">head cam · UC-01 · ep 236</span><span lang="de">Kopfkamera · UC-01 · Ep. 236</span></span></figcaption>
           </figure>
 
+          <!-- photo | 3D wipe line -->
           <div class="vt-wipe" data-wipe aria-hidden="true">
             <div class="vt-wipe__line">
               <span class="vt-wipe__tag vt-wipe__tag--l"><span lang="en">Photo</span><span lang="de">Foto</span></span>
@@ -166,6 +70,7 @@
             </div>
           </div>
 
+          <!-- guided tour caption (button / key T) -->
           <div class="vt-tourcap" data-tour-cap hidden>
             <span class="vt-tourcap__step mono" data-tour-step></span>
             <p class="vt-tourcap__text" data-tour-text aria-live="polite"></p>
@@ -173,6 +78,7 @@
             <button class="vt-tourcap__stop" type="button" data-tour-stop><span lang="en">Stop</span><span lang="de">Stopp</span> <kbd>Esc</kbd></button>
           </div>
 
+          <!-- intro -->
           <div class="vt-intro" data-intro hidden>
             <ol class="vt-intro__steps" aria-hidden="true">
               <li data-intro-step><span lang="en">360° photo</span><span lang="de">360°-Foto</span></li>
@@ -183,6 +89,7 @@
             <button class="btn btn--secondary btn--sm vt-intro__skip" type="button" data-skip><span lang="en">Skip intro</span><span lang="de">Intro überspringen</span> <kbd>Esc</kbd></button>
           </div>
 
+          <!-- photo vs reconstruction -->
           <div class="vt-photo hud-panel" data-photo-bar hidden>
             <div class="vt-photo__row">
               <button class="vt-photo__end" type="button" data-photo-set="0"><span lang="en">3D</span><span lang="de">3D</span></button>
@@ -199,6 +106,7 @@
             </div>
           </div>
 
+          <!-- bottom HUD -->
           <div class="vt-hud">
             <div class="vt-views">
               <div class="vt-seg vt-seg--views" role="group" aria-label="Viewpoint" data-aria-de="Blickpunkt">
@@ -237,6 +145,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 2 · WHERE IT STANDS ═════════════════════ -->
       <section class="section vt-where" id="where" aria-labelledby="where-title">
         <div class="container vt-where__grid">
           <div class="vt-where__text" data-reveal="up">
@@ -267,6 +176,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 3 · PHOTO VS RECONSTRUCTION ═════════════════════ -->
       <section class="section section--tight vt-compare" id="compare" aria-labelledby="compare-title">
         <div class="container vt-compare__grid">
           <div data-reveal="up">
@@ -279,8 +189,8 @@
           <figure class="media-frame vt-compare__fig vt-ba" data-reveal="up" data-reveal-delay="0.1" data-ba>
             <div class="vt-ba__frame">
               <div class="vt-ba__pics" role="img" aria-label="The G1 station from the 360° camera’s position: left ZeMA’s real photo, right EmAI’s 3D reconstruction" data-aria-de="Die G1-Station vom Standpunkt der 360°-Kamera: links das echte Foto des ZeMA, rechts die 3D-Rekonstruktion von EmAI">
-                <img src="../media/virtual-tour/compare-3d.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async" />
-                <img class="vt-ba__top" src="../media/virtual-tour/compare-photo.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async" />
+                <img src="/media/virtual-tour/compare-3d.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async" />
+                <img class="vt-ba__top" src="/media/virtual-tour/compare-photo.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="vt-ba__line" aria-hidden="true"><span class="vt-ba__knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
               <span class="vt-ba__tag vt-ba__tag--l" aria-hidden="true"><span lang="en">Photo · ZeMA · G1 added</span><span lang="de">Foto · ZeMA · G1 ergänzt</span></span>
@@ -292,6 +202,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 4 · HOW THIS VIEW WAS MADE ═════════════════════ -->
       <section class="section vt-how" id="how" aria-labelledby="how-title">
         <div class="container">
           <div class="vt-how__top">
@@ -301,7 +212,7 @@
             <p class="text-secondary"><span lang="en">EmAI rebuilt Halle 10 from ZeMA’s public virtual tour (26 panoramas, 11 of them in this hall) and placed the G1 at its spot today. Built in October 2026.</span><span lang="de">EmAI hat die Halle 10 aus dem öffentlichen virtuellen Rundgang des ZeMA nachgebaut (26 Panoramen, 11 davon in dieser Halle) und den G1 an seinen heutigen Platz gestellt. Gebaut im Oktober 2026.</span></p>
           </div>
             <figure class="media-frame vt-how__fig">
-              <img src="../media/virtual-tour/isaac-g1-station.jpg" width="1280" height="720" alt="The G1 at its station in the Isaac Sim version of the reconstructed hall" loading="lazy" decoding="async" />
+              <img src="/media/virtual-tour/isaac-g1-station.jpg" width="1280" height="720" alt="The G1 at its station in the Isaac Sim version of the reconstructed hall" loading="lazy" decoding="async" />
               <figcaption class="caption"><span lang="en">Step 07: the same hall as an Isaac Sim scene with the G1 + Dex3 (render).</span><span lang="de">Schritt 07: dieselbe Halle als Isaac-Sim-Szene mit dem G1 + Dex3 (Render).</span> <span class="chip chip--illustrative"><span lang="en">simulation</span><span lang="de">Simulation</span></span></figcaption>
             </figure>
           </div>
@@ -332,73 +243,18 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 5 · NEXT ═════════════════════ -->
       <section class="section section--tight vt-next" id="next" aria-labelledby="next-title">
         <div class="container">
           <p class="eyebrow">// <span lang="en">Where next</span><span lang="de">Wie es weitergeht</span></p>
           <h2 class="vt-next__title" id="next-title" data-reveal="fade"><span lang="en">What the G1 works on here</span><span lang="de">Woran der G1 hier arbeitet</span></h2>
           <p class="vt-next__lead text-secondary"><span lang="en">First autonomous trials on the real G1 are running. <b>Next milestone:</b> a measured result with task, model, number of trials and date.</span><span lang="de">Die ersten autonomen Versuche am echten G1 laufen. <b>Nächster Meilenstein:</b> ein gemessenes Ergebnis mit Aufgabe, Modell, Versuchszahl und Datum.</span></p>
-          <div class="next-wrap"><nav class="next-cards" aria-label="More from HNNA" data-aria-de="Mehr von HNNA" data-reveal-stagger="0.08"><a class="next-card glow-card" href="../"><span class="next-card__media"><img src="../media/img/hero-g1-apple-zema.jpg" width="2000" height="1334" alt="" loading="lazy" decoding="async" /></span><span class="next-card__body"><span class="next-card__code"><span aria-hidden="true">←</span> HNNA</span><strong class="next-card__title"><span lang="en">The whole project</span><span lang="de">Das ganze Projekt</span></strong><span class="next-card__sub"><span lang="en">Humans Need Not Apply · June – December 2026</span><span lang="de">Humans Need Not Apply · Juni – Dezember 2026</span></span></span></a><a class="next-card glow-card" href="../use-cases/thyssenkrupp-sheet-metal/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../media/home/uc01-loop.jpg" data-src="/media/home/uc01-loop.mp4"></video><span class="chip chip--measured next-card__chip"><span lang="en">3D replay · real episode</span><span lang="de">3D-Replay · echte Episode</span></span></span><span class="next-card__body"><span class="next-card__code">UC-01 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></strong><span class="next-card__sub">thyssenkrupp Automotive Body Solutions</span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></span></a><a class="next-card glow-card" href="../use-cases/villeroy-boch-ceramics/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../media/home/uc02-loop.jpg" data-src="/media/home/uc02-loop.mp4"></video><span class="chip chip--concept next-card__chip"><span lang="en">concept · 3D illustration</span><span lang="de">Konzept · 3D-Illustration</span></span></span><span class="next-card__body"><span class="next-card__code">UC-02 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></strong><span class="next-card__sub"><span lang="en">Villeroy & Boch · decision on 10 Dec</span><span lang="de">Villeroy & Boch · Entscheidung am 10.12.</span></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></span></a></nav></div>
+          <div class="next-wrap"><!-- hnna:next --></div>
           <p class="vt-note mono small text-muted"><span lang="en">Panoramas: ZeMA (rundgang.zema.de) · reconstruction: EmAI · pending partner approval. Photos and panoramas © ZeMA gGmbH. Unitree G1 model: Unitree Robotics (BSD-3-Clause). Robot position fitted to a hand-held video of the hall; reconstruction built 25.10.2026.</span><span lang="de">Panoramen: ZeMA (rundgang.zema.de) · Rekonstruktion: EmAI · Freigabe der Partner ausstehend. Fotos und Panoramen © ZeMA gGmbH. Unitree-G1-Modell: Unitree Robotics (BSD-3-Clause). Roboterposition nach einem Handvideo der Halle bestimmt; Rekonstruktion vom 25.10.2026.</span></p>
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
-      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
-      <div class="partner-row">
-        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
-          <img src="../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
-          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
-        </a>
-        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
-          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
-          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
-        </a>
-        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
-          <span class="partner__emai" aria-hidden="true"><img src="../brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
-          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
-        </a>
-      </div>
-      <p class="site-footer__apps">
-        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
-        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
-      </p>
-    </div>
-    <div class="site-footer__grid">
-      <div>
-        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
-        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
-      </div>
-      <nav aria-label="Explore" data-aria-de="Entdecken">
-        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
-        <ul><li><a href="../use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="../use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="../virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
-      </nav>
-      <nav aria-label="Links">
-        <p class="footer-title">Links</p>
-        <ul>
-          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
-          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
-          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
-          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__share">
-        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
-        <div class="share" data-share data-share-compact></div>
-      </div>
-    </div>
-    <div class="site-footer__legal">
-      <p class="small text-muted">
-        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="../licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
-        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="../licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
-        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
-        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="../licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
-      </p>
-      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
-    </div>
-  </div>
-</footer>
-
+    <!-- hnna:footer -->
+    <script type="module" src="/src/pages/virtual-tour/main.ts"></script>
   </body>
 </html>

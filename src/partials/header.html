@@ -1,0 +1,42 @@
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="{{root}}" aria-label="HNNA home" data-aria-de="HNNA Startseite">
+      <span class="brand__mark" aria-hidden="true"><img src="{{root}}brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
+      <span class="brand__text">
+        <span class="brand__name">HNNA</span>
+        <span class="brand__sub">Humans Need Not Apply</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="{{root}}#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
+        <li class="site-nav__group">
+          <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
+            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="site-nav__menu" id="site-nav-use-cases">
+            {{navUseCases}}
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="{{root}}virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
+        <li><a class="site-nav__link" href="{{root}}#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
+        <li><a class="site-nav__link" href="{{root}}#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
+        <li><a class="site-nav__link" href="{{root}}#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
+        <li><a class="site-nav__link" href="{{root}}#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
+        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
+        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
+      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+</header>

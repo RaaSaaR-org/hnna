@@ -7,122 +7,26 @@
     <meta name="hnna:description-de" content="Dekoraufgabe von Villeroy &amp; Boch, getestet im ZeMA: Ein 3D-Touch-Test mit einem exakten Modell des Unitree G1 zeigt, warum Tastsinn der Schlüssel zum präzisen Platzieren ist. Stand Dezember 2026: mit der heutigen Hand noch nicht möglich; Werkzeug oder angepasste Aufgabe steht auf der Tagesordnung." />
     <meta name="hnna:og-image" content="og/villeroy-boch-ceramics.jpg" />
     <meta name="hnna:og-alt" content="Digital twin of the G1 Dex3 hand attempting a precise sticker placement" />
-    <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#090C0F" />
-<meta name="color-scheme" content="dark" />
-<meta name="site-root" content="../../" />
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
-<script>
-  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
-     A ?lang= link is remembered, so the language survives clicks to other pages. */
-  ;(function () {
-    var d = document.documentElement, l = null, q = null
-    try {
-      q = new URLSearchParams(location.search).get('lang')
-      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
-      l = q || localStorage.getItem('hnna-lang')
-    } catch (e) {}
-    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
-    d.lang = l
-    d.dataset.lang = l
-    d.dataset.titleEn = document.title
-    var td = "Wo der Tastsinn den Unterschied macht: Villeroy & Boch Keramik · HNNA"
-    if (l === 'de' && td) document.title = td
-    d.classList.add('js')
-    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
-    try {
-      var p = new URLSearchParams(location.search).get('present')
-      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
-      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
-    } catch (e) {}
-  })()
-</script>
-<link rel="canonical" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
-<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
-<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/?lang=de" />
-<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
-<link rel="icon" type="image/svg+xml" href="../../brand/emai-icon-v2.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="../../brand/emai-icon-32-v2.png" />
-<link rel="apple-touch-icon" href="../../brand/emai-apple-touch-v2.png" />
-<link rel="preload" href="../../fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="../../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
-
-<script>;(function(){try{var r='../../',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
-<meta property="og:title" content="Where touch makes the difference: Villeroy &amp; Boch ceramics · HNNA" />
-<meta property="og:description" content="A Villeroy &amp; Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda." />
-<meta property="og:url" content="https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/" />
-<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Digital twin of the G1 Dex3 hand attempting a precise sticker placement" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Where touch makes the difference: Villeroy &amp; Boch ceramics · HNNA" />
-<meta name="twitter:description" content="A Villeroy &amp; Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda." />
-<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/#page","url":"https://raasaar-org.github.io/hnna/use-cases/villeroy-boch-ceramics/","name":"Where touch makes the difference: Villeroy & Boch ceramics · HNNA","description":"A Villeroy & Boch decoration task, tested at ZeMA: a 3D touch test with an exact model of the Unitree G1 shows why touch is the key to precise placement. Status December 2026: not yet possible with today's hand; tool or adapted task is on the agenda.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/villeroy-boch-ceramics.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
-
-    <script type="module" crossorigin src="../../assets/villeroy-boch-ceramics-DsidfVqQ.js"></script>
-    <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="../../assets/motion-tC3qjMt3.js">
-    <link rel="modulepreload" crossorigin href="../../assets/shared-vHn_v8aM.js">
-    <link rel="modulepreload" crossorigin href="../../assets/preload-helper-uBIymjUX.js">
-    <link rel="stylesheet" crossorigin href="../../assets/shared-Bwb5Wds8.css">
-    <link rel="stylesheet" crossorigin href="../../assets/villeroy-boch-ceramics-DzA-yu13.css">
+    <!-- hnna:head -->
+    <!--
+      UC-02 page. Owner: UC-02 page agent (this file + src/pages/villeroy-boch-ceramics/*).
+      Honesty rules: every robot motion on this page is ILLUSTRATIVE (no UC-02 recording exists, no model was trained).
+      The washbasin exists only as a sketch: no photo of the part is published; the 3D basin is procedural.
+      Hardware numbers are manufacturer specs or measured project facts (research/usecase-villeroy-boch-ceramics.md,
+      research/update-2026-12.md). All success rates are simulation or literature; never a real-G1 rate.
+      Status 07.12.2026 (ESF final-report draft): still blocked, not paused; tool or adapted task is on the agenda of the
+      final jour fixe, 10.12.2026. No decision is recorded yet: update #intro, #verdict and #next once it is minuted.
+      Partner naming: V&B shown as text only (no logo). Check partner approval for use-case details before public release.
+    -->
   </head>
   <body data-page="villeroy-boch-ceramics">
-    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
-<header class="site-header" data-site-header>
-  <div class="site-header__inner">
-    <a class="brand" href="../../" aria-label="HNNA home" data-aria-de="HNNA Startseite">
-      <span class="brand__mark" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
-      <span class="brand__text">
-        <span class="brand__name">HNNA</span>
-        <span class="brand__sub">Humans Need Not Apply</span>
-      </span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="../../#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
-        <li class="site-nav__group">
-          <button class="site-nav__link site-nav__toggle is-current" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
-            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          </button>
-          <ul class="site-nav__menu" id="site-nav-use-cases">
-            <li><a class="site-nav__item" href="../../use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="../../use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics" aria-current="page"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
-          </ul>
-        </li>
-        <li><a class="site-nav__link" href="../../virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
-        <li><a class="site-nav__link" href="../../#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
-        <li><a class="site-nav__link" href="../../#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
-        <li><a class="site-nav__link" href="../../#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
-        <li><a class="site-nav__link" href="../../#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
-        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
-      </ul>
-    </nav>
-    <div class="site-header__actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
-        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" data-set-lang="en" aria-label="English">EN</button>
-      </div>
-      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
-      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-</header>
-
+    <!-- hnna:header -->
     <main id="main">
+      <!-- ═════════ 1 · HERO: THE TOUCH TEST (interactive 3D player) ═════════ -->
       <section class="hero uc2-hero" id="demo" aria-label="The touch test: interactive 3D demonstration" data-aria-de="Der Touch-Test: interaktive 3D-Demonstration">
         <div class="hero__bg uc2-hero__bg" id="uc2-hero3d"></div>
 
+        <!-- HUD overlay (decorative; the same information is in the page text) -->
         <div class="uc2-hud" aria-hidden="true">
           <div class="uc2-tags" data-hud-tags></div>
           <div class="uc2-hud__right">
@@ -195,6 +99,7 @@
           </div>
         </div>
 
+        <!-- player controls -->
         <div class="uc2-player" role="group" aria-label="Touch test controls" data-aria-de="Steuerung Touch-Test">
           <button class="uc2-player__btn uc2-player__play" type="button" data-play aria-label="Pause">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
@@ -233,6 +138,7 @@
         <p class="uc2-hero__hint mono" data-hint><span lang="en">drag to orbit · space pauses · esc exits</span><span lang="de">ziehen zum Drehen · Leertaste pausiert · Esc beendet</span></p>
       </section>
 
+      <!-- ═════════ 2 · STATEMENT + STATUS ═════════ -->
       <section class="section uc2-statement" id="intro">
         <div class="container">
           <div class="uc2-statement__grid">
@@ -276,6 +182,7 @@
               <span class="chip chip--measured"><span lang="en">spec</span><span lang="de">Datenblatt</span></span>
             </div>
           </div>
+          <!-- reduced-motion / no-WebGL fallback: static three-panel infographic -->
           <div class="uc2-static" aria-label="The touch test in three panels" data-aria-de="Der Touch-Test in drei Bildern">
             <div class="uc2-static__panel"><span class="mono">01</span><b lang="en">Perceive</b><b lang="de">Wahrnehmen</b><p lang="en">The head depth camera finds the basin and the decor spot.</p><p lang="de">Die Kopf-Tiefenkamera findet Becken und Dekorstelle.</p></div>
             <div class="uc2-static__panel"><span class="mono">02</span><b lang="en">Touch</b><b lang="de">Tasten</b><p lang="en">33 tactile sensors per hand already deliver values; the model does not use them yet.</p><p lang="de">33 Tastsensoren pro Hand liefern schon Werte; das Modell nutzt sie noch nicht.</p></div>
@@ -284,6 +191,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 3 · THE INDUSTRIAL PROBLEM ═════════ -->
       <section class="section section--surface uc2-problem" id="problem">
         <div class="orb orb--orange" style="width: 520px; height: 520px; right: -180px; top: -120px"></div>
         <div class="container">
@@ -326,6 +234,7 @@
             </ol>
           </div>
 
+          <!-- path not taken: leak detection -->
           <div class="uc2-leak card card--elevated brackets" data-reveal><span class="brackets__tl"></span>
             <div class="uc2-leak__viz">
               <canvas data-leak width="640" height="360" aria-label="Animated acoustic beamforming heat map over a compressed-air hose (illustrative)" data-aria-de="Animierte akustische Beamforming-Heatmap über einem Druckluftschlauch (illustrativ)"></canvas>
@@ -347,6 +256,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 4 · HOW IT WORKS (scroll-synced 3D) ═════════ -->
       <section class="section uc2-how" id="how">
         <div class="container">
           <div class="section__head">
@@ -413,6 +323,7 @@
                   <div class="uc2-step__chips"><span class="chip chip--blocked"><span lang="en">not yet</span><span lang="de">noch nicht</span></span><span class="chip chip--measured"><span lang="en">found 29.09.2026</span><span lang="de">festgestellt 29.09.2026</span></span></div>
                 </div>
               </article>
+              <!-- last step lands 0.2 vh higher: at -0.1 the steps column ended before the sticky stage and pushed it ~85 px up -->
               <article class="uc2-step" data-step="7" data-present-stop data-present-offset="-0.2">
                 <div class="uc2-step__card glass">
                   <span class="uc2-step__no mono">07</span>
@@ -445,11 +356,13 @@
                 </ul>
                 <p class="uc2-verdict__yet"><span lang="en">→ next step: on the agenda, 10.12.</span><span lang="de">→ nächster Schritt: auf der Agenda am 10.12.</span></p>
               </div>
+              <!-- step 05: the miss as a picture (same drawing as the compare plate in #results; illustrative) -->
               <div class="uc2-scrolly__miss" data-s-miss aria-hidden="true">
                 <div class="uc2-miss__head mono"><b>Δ</b> <span lang="en">several mm</span><span lang="de">mehrere mm</span> <span class="chip chip--concept"><span lang="en">illustrative</span><span lang="de">illustrativ</span></span></div>
                 <div class="uc2-miss__plate">
                   <svg class="uc2-miss__svg" viewBox="0 0 240 150">
                     <g class="uc2-miss__sticker"><rect x="-40" y="-40" width="80" height="80" rx="3"/><path class="uc2-miss__crease" d="M6 40 L40 6"/><circle class="uc2-miss__dot" r="2.5"/></g>
+                    <!-- the target drawn over the sticker (a cased dashed line, readable on the plate and on the sticker) -->
                     <rect class="uc2-miss__target uc2-miss__target--case" x="80" y="35" width="80" height="80" rx="3"/>
                     <rect class="uc2-miss__target" x="80" y="35" width="80" height="80" rx="3"/>
                     <path class="uc2-miss__ring" d="M114 75h12M120 69v12"/>
@@ -464,6 +377,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 5 · THE VERDICT (staged: millimetres vs centimetres → BLOCKED → two ways → decision) ═════════ -->
       <section class="uc2-vd" id="verdict" aria-labelledby="uc2-vd-title" data-verdict>
         <div class="container uc2-vd__inner">
           <div class="uc2-vd__grid">
@@ -552,6 +466,7 @@
             </div>
           </div>
 
+          <!-- the decision: two ways forward, one open decision (full width below the staged verdict; wires drawn in verdict.ts) -->
           <div class="uc2-vd__decide" id="vd-decide" data-vd-decide data-present-stop data-present-offset="-0.14">
             <svg class="uc2-dn__wires" data-vd-wires aria-hidden="true"></svg>
             <p class="uc2-dn__eyebrow eyebrow">// <span lang="en">Two ways forward · one choice ahead</span><span lang="de">Zwei Wege · eine Wahl steht an</span></p>
@@ -589,6 +504,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 6 · WHY IT IS BLOCKED (hardware facts + tactile) ═════════ -->
       <section class="section section--surface uc2-blocked" id="blocked">
         <div class="container">
           <div class="section__head">
@@ -624,6 +540,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 7 · DATA & MODELS ═════════ -->
       <section class="section uc2-data" id="data">
         <div class="container">
           <div class="section__head">
@@ -641,6 +558,7 @@
             </div>
             <p class="uc2-net__swipe mono" aria-hidden="true"><span lang="en">swipe → GR00T → action</span><span lang="de">wischen → GR00T → Aktion</span></p>
             <div class="uc2-net__ui">
+              <!-- both states of the label and the note sit in one grid cell (page.css), so plugging in never changes their size -->
               <button class="btn btn--outline btn--sm" type="button" data-net-plug aria-pressed="false" data-magnetic><span class="uc2-net__swap"><span data-plug="off"><span lang="en">Plug in touch + wrist cam</span><span lang="de">Tastsinn + Handkamera anschließen</span></span><span data-plug="on"><span lang="en">Connected (concept) · reset</span><span lang="de">Angeschlossen (Konzept) · zurücksetzen</span></span></span><span class="btn__label-mono"><span lang="en">concept</span><span lang="de">Konzept</span></span></button>
               <p class="small text-muted uc2-net__swap" data-net-note>
                 <span data-plug="off"><span lang="en">Today: tactile is already live on the robot, not yet in the observation space. Wrist cameras are on the G1 since 12.11. (fitted for UC-01), with no UC-02 data yet.</span><span lang="de">Heute: Taktil ist am Roboter schon live, aber noch nicht im Beobachtungsraum. Handgelenkkameras sind seit 12.11. am G1 (für UC-01 montiert), noch ohne UC-02-Daten.</span></span>
@@ -677,6 +595,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 8 · RESULTS ═════════ -->
       <section class="section section--surface uc2-results" id="results">
         <div class="container">
           <div class="section__head">
@@ -748,6 +667,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 9 · LEARNINGS ═════════ -->
       <section class="section uc2-learn" id="learnings">
         <div class="container">
           <div class="section__head">
@@ -764,6 +684,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 10 · WHAT'S NEXT ═════════ -->
       <section class="section section--surface uc2-next" id="next">
         <div class="orb orb--teal" style="width: 480px; height: 480px; left: -160px; bottom: -120px"></div>
         <div class="container">
@@ -772,6 +693,8 @@
             <h2 data-split><span lang="en">One decision. Then we start.</span><span lang="de">Eine Entscheidung. Dann geht es los.</span></h2>
             <p class="lead" data-reveal><span lang="en">Tool or adapted task is on the agenda of the final jour fixe, 10&nbsp;Dec&nbsp;2026, with Villeroy &amp; Boch, ZeMA and EmAI. Either way, the prerequisites stay the same: touch in the model, a close-range view, and partner data on cycle times, variants and forces.</span><span lang="de">Werkzeug oder angepasste Aufgabe steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026, mit Villeroy &amp; Boch, ZeMA und EmAI. Auf jedem Weg bleiben die Voraussetzungen gleich: Tastsinn im Modell, Nahsicht und Partnerdaten zu Taktzeiten, Varianten und Kräften.</span></p>
           </div>
+          <!-- after 10.12.: the way forward, built only from facts on this page (agenda, prerequisites, target KPIs).
+               Presenter mode: PageDown lights one step after the other (road.ts) -->
           <div class="uc2-road" data-road>
             <div class="uc2-road__head">
               <h3 class="uc2-road__title"><span lang="en">After 10 Dec: four steps to a first success rate</span><span lang="de">Nach dem 10.12.: vier Schritte bis zur ersten Erfolgsquote</span></h3>
@@ -803,6 +726,7 @@
           </div>
           <p class="uc2-follow small text-secondary" data-reveal><span class="chip chip--concept"><span lang="en">follow-up</span><span lang="de">Folgeantrag</span></span> <span lang="en">A ZTS Saar follow-up application lists “sticker / part placement” as a core task for sovereign local inference. Not a result, an intention.</span><span lang="de">Ein ZTS-Saar-Folgeantrag nennt „Aufkleber-/Teileplatzierung“ als Kernaufgabe für souveräne lokale Inferenz. Kein Ergebnis, eine Absicht.</span></p>
 
+          <!-- decision flow -->
           <div class="uc2-decide card brackets" id="decide" data-decide data-reveal><span class="brackets__tl"></span>
             <div class="uc2-decide__head">
               <p class="eyebrow">// <span lang="en">Your task, three questions</span><span lang="de">Ihre Aufgabe, drei Fragen</span></p>
@@ -826,6 +750,7 @@
         </div>
       </section>
 
+      <!-- ═════════ 11 · PARTNERS · NAV · SHARE ═════════ -->
       <section class="section uc2-partners" id="partners-uc2">
         <div class="container">
           <div class="section__head">
@@ -834,7 +759,7 @@
           </div>
           <div class="grid grid--4" data-reveal-stagger="0.1">
             <a class="card glow-card uc2-partner" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener" data-spot>
-              <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab member badge" width="120" height="44" />
+              <img src="/brand/esf-mitglied-weiss.svg" alt="East Side Fab member badge" width="120" height="44" />
               <h3>East Side Fab e.V.</h3>
               <p class="text-secondary"><span lang="en">Innovation community in Saarland and the funding frame of HNNA, an East Side Fab innovation project (June – December 2026). ESF is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Innovations-Community im Saarland und Förderrahmen von HNNA, einem Innovationsprojekt der East Side Fab (Juni – Dezember 2026). Die ESF wird gefördert von MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
             </a>
@@ -855,7 +780,7 @@
             </a>
           </div>
 
-          <div class="next-wrap"><nav class="next-cards" aria-label="More from HNNA" data-aria-de="Mehr von HNNA" data-reveal-stagger="0.08"><a class="next-card glow-card" href="../../"><span class="next-card__media"><img src="../../media/img/hero-g1-apple-zema.jpg" width="2000" height="1334" alt="" loading="lazy" decoding="async" /></span><span class="next-card__body"><span class="next-card__code"><span aria-hidden="true">←</span> HNNA</span><strong class="next-card__title"><span lang="en">The whole project</span><span lang="de">Das ganze Projekt</span></strong><span class="next-card__sub"><span lang="en">Humans Need Not Apply · June – December 2026</span><span lang="de">Humans Need Not Apply · Juni – Dezember 2026</span></span></span></a><a class="next-card glow-card" href="../../use-cases/thyssenkrupp-sheet-metal/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/uc01-loop.jpg" data-src="/media/home/uc01-loop.mp4"></video><span class="chip chip--measured next-card__chip"><span lang="en">3D replay · real episode</span><span lang="de">3D-Replay · echte Episode</span></span></span><span class="next-card__body"><span class="next-card__code">UC-01 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></strong><span class="next-card__sub">thyssenkrupp Automotive Body Solutions</span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></span></a><a class="next-card glow-card" href="../../virtual-tour/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/twin-station.jpg" data-src="/media/home/twin-station.mp4"></video><span class="chip chip--illustrative next-card__chip"><span lang="en">reconstruction</span><span lang="de">Rekonstruktion</span></span></span><span class="next-card__body"><span class="next-card__code">TOUR <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></strong><span class="next-card__sub">ZeMA Halle 10 · Saarbrücken</span></span></a></nav></div>
+          <div class="next-wrap"><!-- hnna:next --></div>
 
           <div class="uc2-share card card--elevated">
             <div>
@@ -871,63 +796,7 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
-      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
-      <div class="partner-row">
-        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
-          <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
-          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
-        </a>
-        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
-          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
-          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
-        </a>
-        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
-          <span class="partner__emai" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
-          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
-        </a>
-      </div>
-      <p class="site-footer__apps">
-        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
-        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
-      </p>
-    </div>
-    <div class="site-footer__grid">
-      <div>
-        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
-        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
-      </div>
-      <nav aria-label="Explore" data-aria-de="Entdecken">
-        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
-        <ul><li><a href="../../use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="../../use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="../../virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
-      </nav>
-      <nav aria-label="Links">
-        <p class="footer-title">Links</p>
-        <ul>
-          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
-          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
-          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
-          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__share">
-        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
-        <div class="share" data-share data-share-compact></div>
-      </div>
-    </div>
-    <div class="site-footer__legal">
-      <p class="small text-muted">
-        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="../../licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
-        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="../../licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
-        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
-        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="../../licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
-      </p>
-      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
-    </div>
-  </div>
-</footer>
-
+    <!-- hnna:footer -->
+    <script type="module" src="/src/pages/villeroy-boch-ceramics/main.ts"></script>
   </body>
 </html>

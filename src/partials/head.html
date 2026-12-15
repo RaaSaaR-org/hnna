@@ -1,0 +1,79 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#090C0F" />
+<meta name="color-scheme" content="dark" />
+<meta name="site-root" content="{{root}}" />
+<style>
+  /* Cross-page view transition (Chromium 126+; other browsers just navigate). Inline, so both pages opt in before
+     first paint. The old page slides up and away like a solid panel with a hard bottom edge, uncovering the new page,
+     which fades in on the base colour; the header and the presenter rail stay in place. Transform / opacity only
+     (composited, smooth while the next page boots its 3D). No blur, no gradient. Off under reduced motion.
+     Everything is scoped to the transition type hnna-page, so in-page transitions of a page (UC-01 lab) keep their
+     own look, and names exist only while the transition runs: a named element is a backdrop root (it would switch
+     off the blur of the burger panel and the dropdown inside the header). Elements a page names for its own
+     in-page transitions ride along inside the page picture. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; types: hnna-page; }
+    html:active-view-transition-type(hnna-page) main * { view-transition-name: none !important; }
+    html:active-view-transition-type(hnna-page) .site-header { view-transition-name: hnna-header; }
+    html:active-view-transition-type(hnna-page) .present-rail { view-transition-name: hnna-rail; }
+    html:active-view-transition-type(hnna-page)::view-transition { background: #090c0f; }
+    html:active-view-transition-type(hnna-page)::view-transition-old(root) { z-index: 1; mix-blend-mode: normal; animation: hnna-vt-out 0.5s cubic-bezier(0.65, 0, 0.35, 1) both; }
+    html:active-view-transition-type(hnna-page)::view-transition-new(root) { mix-blend-mode: normal; animation: hnna-vt-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both; }
+    @keyframes hnna-vt-out { to { transform: translateY(-100%); } }
+    @keyframes hnna-vt-in { from { opacity: 0; transform: translateY(2rem); } }
+  }
+</style>
+<script>
+  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
+     A ?lang= link is remembered, so the language survives clicks to other pages. */
+  ;(function () {
+    var d = document.documentElement, l = null, q = null
+    try {
+      q = new URLSearchParams(location.search).get('lang')
+      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
+      l = q || localStorage.getItem('hnna-lang')
+    } catch (e) {}
+    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
+    d.lang = l
+    d.dataset.lang = l
+    d.dataset.titleEn = document.title
+    var td = {{titleDe}}
+    if (l === 'de' && td) document.title = td
+    d.classList.add('js')
+    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
+    try {
+      var p = new URLSearchParams(location.search).get('present')
+      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
+      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
+    } catch (e) {}
+  })()
+</script>
+<link rel="canonical" href="{{url}}" />
+<link rel="alternate" hreflang="en" href="{{url}}" />
+<link rel="alternate" hreflang="de" href="{{urlDe}}" />
+<link rel="alternate" hreflang="x-default" href="{{url}}" />
+<link rel="icon" type="image/svg+xml" href="{{root}}brand/emai-icon-v2.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="{{root}}brand/emai-icon-32-v2.png" />
+<link rel="apple-touch-icon" href="{{root}}brand/emai-apple-touch-v2.png" />
+<link rel="preload" href="{{root}}fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="{{root}}fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<!-- Robot model: start the download at once, at low priority so it never competes with text, fonts and CSS; src/shared/three/robot.ts takes the responses over (takePrefetch). Not a link rel=preload as=fetch: WebKit never hands those to fetch() and downloads the model twice. The media query matches isMobile(). Keep the script on one line: the 404 page drops every line that contains "models/". -->
+<script>;(function(){try{var r='{{root}}',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
+<meta property="og:title" content="{{ogTitle}}" />
+<meta property="og:description" content="{{description}}" />
+<meta property="og:url" content="{{url}}" />
+<meta property="og:image" content="{{image}}" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{imageAlt}}" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ogTitle}}" />
+<meta name="twitter:description" content="{{description}}" />
+<meta name="twitter:image" content="{{image}}" />
+<script type="application/ld+json">{{jsonLd}}</script>

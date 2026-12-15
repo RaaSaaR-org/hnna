@@ -7,119 +7,25 @@
     <meta name="hnna:description-de" content="250 echte Demos mit thyssenkrupp-Karosserieteil am Unitree G1 im ZeMA, in 43 min auf Discoverer+ trainiert, in 3D nachgespielt. Seit November: Handgelenkkameras und ein neuer Datensatz. Ein East-Side-Fab-Projekt." />
     <meta name="hnna:og-image" content="og/thyssenkrupp-sheet-metal.jpg" />
     <meta name="hnna:og-alt" content="Unitree G1 replaying a real sheet-metal pick and place demonstration" />
-    <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#090C0F" />
-<meta name="color-scheme" content="dark" />
-<meta name="site-root" content="../../" />
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
-<script>
-  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
-     A ?lang= link is remembered, so the language survives clicks to other pages. */
-  ;(function () {
-    var d = document.documentElement, l = null, q = null
-    try {
-      q = new URLSearchParams(location.search).get('lang')
-      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
-      l = q || localStorage.getItem('hnna-lang')
-    } catch (e) {}
-    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
-    d.lang = l
-    d.dataset.lang = l
-    d.dataset.titleEn = document.title
-    var td = "Gezeigt, nicht programmiert: thyssenkrupp-Blech auf einem kognitiven Roboter · HNNA"
-    if (l === 'de' && td) document.title = td
-    d.classList.add('js')
-    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
-    try {
-      var p = new URLSearchParams(location.search).get('present')
-      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
-      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
-    } catch (e) {}
-  })()
-</script>
-<link rel="canonical" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
-<link rel="alternate" hreflang="en" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
-<link rel="alternate" hreflang="de" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/?lang=de" />
-<link rel="alternate" hreflang="x-default" href="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
-<link rel="icon" type="image/svg+xml" href="../../brand/emai-icon-v2.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="../../brand/emai-icon-32-v2.png" />
-<link rel="apple-touch-icon" href="../../brand/emai-apple-touch-v2.png" />
-<link rel="preload" href="../../fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="../../fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
-
-<script>;(function(){try{var r='../../',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
-<meta property="og:title" content="Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA" />
-<meta property="og:description" content="250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project." />
-<meta property="og:url" content="https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/" />
-<meta property="og:image" content="https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Unitree G1 replaying a real sheet-metal pick and place demonstration" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="de_DE" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA" />
-<meta name="twitter:description" content="250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project." />
-<meta name="twitter:image" content="https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://raasaar-org.github.io/hnna/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/#page","url":"https://raasaar-org.github.io/hnna/use-cases/thyssenkrupp-sheet-metal/","name":"Shown, not programmed: thyssenkrupp sheet metal on a cognitive robot · HNNA","description":"250 real demos with a thyssenkrupp body part on the Unitree G1 at ZeMA, trained on Discoverer+ in 43 min, replayed in 3D. Since November: wrist cameras and a new dataset. An East Side Fab project.","inLanguage":["en","de"],"image":"https://raasaar-org.github.io/hnna/og/thyssenkrupp-sheet-metal.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://raasaar-org.github.io/hnna/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
-
-    <script type="module" crossorigin src="../../assets/thyssenkrupp-sheet-metal-CPLClne0.js"></script>
-    <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="../../assets/motion-tC3qjMt3.js">
-    <link rel="modulepreload" crossorigin href="../../assets/shared-vHn_v8aM.js">
-    <link rel="modulepreload" crossorigin href="../../assets/preload-helper-uBIymjUX.js">
-    <link rel="stylesheet" crossorigin href="../../assets/shared-Bwb5Wds8.css">
-    <link rel="stylesheet" crossorigin href="../../assets/thyssenkrupp-sheet-metal-CjnumRke.css">
+    <!-- hnna:head -->
   </head>
   <body data-page="thyssenkrupp-sheet-metal">
-    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
-<header class="site-header" data-site-header>
-  <div class="site-header__inner">
-    <a class="brand" href="../../" aria-label="HNNA home" data-aria-de="HNNA Startseite">
-      <span class="brand__mark" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
-      <span class="brand__text">
-        <span class="brand__name">HNNA</span>
-        <span class="brand__sub">Humans Need Not Apply</span>
-      </span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
-      <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="../../#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
-        <li class="site-nav__group">
-          <button class="site-nav__link site-nav__toggle is-current" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
-            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
-            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          </button>
-          <ul class="site-nav__menu" id="site-nav-use-cases">
-            <li><a class="site-nav__item" href="../../use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal" aria-current="page"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="../../use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
-          </ul>
-        </li>
-        <li><a class="site-nav__link" href="../../virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
-        <li><a class="site-nav__link" href="../../#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
-        <li><a class="site-nav__link" href="../../#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
-        <li><a class="site-nav__link" href="../../#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
-        <li><a class="site-nav__link" href="../../#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
-        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
-      </ul>
-    </nav>
-    <div class="site-header__actions">
-      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
-        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" data-set-lang="en" aria-label="English">EN</button>
-      </div>
-      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
-      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
-</header>
-
+    <!-- hnna:header -->
+    <!--
+      ⚠ PARTNER APPROVAL PENDING ⚠
+      This page uses REAL ZeMA / thyssenkrupp footage and data:
+        /data/uc01-episode-000236.{json,mp4,jpg}  (ZeMA teleoperation, holdout episode 236)
+        /media/uc01/*                              (head-camera frames, start/end grids, contact sheet,
+                                                    audit-44.jpg = frames of the 44 audited episodes,
+                                                    two-endings.mp4 = two teleoperated episodes, closing deck)
+        /media/uc01/handpose.jpg                   (Video2Data: estimated 3D hands only, the person is cropped out)
+      Do NOT publish before thyssenkrupp Automotive Body Solutions and ZeMA have approved.
+      Numbers: research/usecase-thyssenkrupp-sheet-metal.md (HNNA interim report as of 25.09.2026, data as of 09/2026)
+      and research/update-2026-12.md (status 09.12.2026: 30/44 occluded, wrist cameras + Jetson Thor, new dataset
+      recorded and new model trained by ZeMA in Nov; no counts, model type or results documented; no real-G1 rate).
+    -->
     <main id="main" class="tk">
+      <!-- ═════════════════════ 1 · HERO LAB (interactive 3D replay) ═════════════════════ -->
       <section class="tk-lab" id="lab" data-present-stops="0,0.5" aria-label="Interactive 3D replay of a real demonstration" data-aria-de="Interaktive 3D-Wiedergabe einer echten Demonstration">
         <div class="tk-lab__sticky">
           <div class="tk-lab__stage" id="tk-stage"></div>
@@ -155,17 +61,19 @@
 
           <figure class="tk-pip" data-pip>
             <div class="tk-pip__media">
-              <video id="tk-ego" muted playsinline loop preload="auto" poster="../../data/uc01-episode-000236.jpg" src="../../data/uc01-episode-000236.mp4" aria-label="Real head-camera video of episode 236" data-aria-de="Echtes Kopfkamera-Video von Episode 236"></video>
+              <video id="tk-ego" muted playsinline loop preload="auto" poster="/data/uc01-episode-000236.jpg" src="/data/uc01-episode-000236.mp4" aria-label="Real head-camera video of episode 236" data-aria-de="Echtes Kopfkamera-Video von Episode 236"></video>
               <div class="tk-pip__handle" data-split-handle role="slider" tabindex="0" aria-label="Real vs twin split" data-aria-de="Trenner echt ⟷ Zwilling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><span lang="en">REAL ⟷ TWIN</span><span lang="de">ECHT ⟷ ZWILLING</span></span></div>
             </div>
             <figcaption><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span><span lang="en">head camera · 640×480 · 15 fps</span><span lang="de">Kopfkamera · 640×480 · 15 fps</span></figcaption>
           </figure>
 
+          <!-- side-by-side view: labels + caption for the two frames (real video left, 3D twin right) -->
           <div class="tk-th" aria-hidden="true">
             <p class="tk-th__label tk-th__label--real"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span><b><span lang="en">Head camera · ZeMA</span><span lang="de">Kopfkamera · ZeMA</span></b><span class="mono" data-th-real></span></p>
             <p class="tk-th__label tk-th__label--twin"><span class="chip chip--measured"><span lang="en">43 joints measured</span><span lang="de">43 Gelenke gemessen</span></span><span class="chip chip--concept"><span lang="en">objects reconstructed</span><span lang="de">Objekte rekonstruiert</span></span><b><span lang="en">3D twin · same clock</span><span lang="de">3D-Zwilling · gleicher Takt</span></b><span class="mono" data-th-twin></span></p>
             <p class="tk-th__cap"><b class="mono" data-th-no>01</b><span class="mono tk-th__of">/ <span data-beat-count>13</span></span><strong data-th-title></strong><span data-th-text></span></p>
           </div>
+          <!-- cinema view: letterbox + big beat caption -->
           <div class="tk-cine" aria-hidden="true">
             <p class="tk-cine__no mono"><span lang="en">BEAT</span><span lang="de">SCHRITT</span> <b data-cine-no>01</b> / <span data-beat-count>13</span></p>
             <p class="tk-cine__title" data-cine-title></p>
@@ -232,6 +140,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 2 · KEY FACTS TICKER ═════════════════════ -->
       <section class="tk-facts" aria-label="Key facts" data-aria-de="Eckdaten">
         <div class="container">
           <a class="tk-update" href="#blind" data-reveal="up">
@@ -248,6 +157,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 3 · THE INDUSTRIAL PROBLEM ═════════════════════ -->
       <section class="section tk-problem" id="problem" data-present-offset="0.07">
         <div class="container">
           <div class="split split--wide-left">
@@ -297,6 +207,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 4 · HOW IT WORKS (scroll-synced 3D) ═════════════════════ -->
       <section class="section section--surface tk-how" id="how">
         <div class="container">
           <div class="section__head">
@@ -368,6 +279,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 5 · THE BLIND SPOT (new since October) ═════════════════════ -->
       <section class="section tk-blind" id="blind">
         <div class="container">
           <div class="tk-blind__head">
@@ -406,6 +318,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 6 · DATA & MODELS ═════════════════════ -->
       <section class="section tk-data" id="data">
         <div class="container">
           <div class="section__head">
@@ -422,6 +335,7 @@
             <li class="tk-pipe__node"><span class="tk-pipe__icon">05</span><strong><span lang="en">Run</span><span lang="de">Ausführen</span></strong><small><span lang="en">On the real G1 at ZeMA, inference on an RTX 5090 workstation next to the robot</span><span lang="de">Am echten G1 im ZeMA, Inferenz auf einer RTX-5090-Workstation neben dem Roboter</span></small><b class="mono text-orange"><span lang="en">next · fixed number of trials</span><span lang="de">als Nächstes · feste Versuchszahl</span></b></li>
           </ol>
 
+          <!-- dataset wall: full-width, staged clean-up (record → audit → hold out → train) -->
           <div class="tk-clean" id="dataset" data-clean data-present-stop data-present-offset="-0.08">
             <div class="tk-clean__head">
               <div>
@@ -466,11 +380,12 @@
               <p class="text-secondary"><span lang="en">They came from metadata copied through a browser, not from the dataset. Rule since then: audits only on original data.</span><span lang="de">Sie stammten aus per Browser kopierten Metadaten, nicht aus dem Datensatz. Regel seitdem: Audits nur auf Originaldaten.</span></p>
             </div>
             <figure class="tk-endings media-frame" data-reveal="up">
-              <video muted playsinline loop preload="none" data-autoplay poster="../../media/uc01/two-endings.jpg" data-src="/media/uc01/two-endings.mp4" width="960" height="360"></video>
+              <video muted playsinline loop preload="none" data-autoplay poster="/media/uc01/two-endings.jpg" data-src="/media/uc01/two-endings.mp4" width="960" height="360"></video>
               <figcaption><span class="chip chip--measured"><span lang="en">real · teleoperated</span><span lang="de">echt · teleoperiert</span></span><span lang="en"><b>One sentence, two endings.</b> Same task string, “put the metal plates into the gray box”: left, a plate stays on the table; right, the table ends empty. That is why the audit splits protocols.</span><span lang="de"><b>Ein Satz, zwei Enden.</b> Gleicher Aufgabensatz, „put the metal plates into the gray box“: links bleibt ein Blech liegen, rechts endet der Tisch leer. Deshalb trennt das Audit die Protokolle.</span></figcaption>
             </figure>
           </div>
 
+          <!-- VLA neural visual -->
           <div class="tk-vla split" data-present-stop data-present-offset="-0.14">
             <div>
               <p class="eyebrow">// <span lang="en">The model</span><span lang="de">Das Modell</span></p>
@@ -488,6 +403,7 @@
             </div>
           </div>
 
+          <!-- training pulse -->
           <div class="tk-train" data-present-stop data-present-offset="-0.12">
             <div class="tk-train__map media-frame">
               <svg viewBox="0 0 640 400" data-map aria-label="Data link from ZeMA Saarbrücken to Discoverer+ in Sofia" data-aria-de="Datenverbindung von ZeMA Saarbrücken zu Discoverer+ in Sofia"></svg>
@@ -508,6 +424,7 @@
             </div>
           </div>
 
+          <!-- model landscape -->
           <div class="tk-models" data-present-stop data-present-offset="-0.16">
             <div class="tk-models__head">
               <p class="eyebrow">// <span lang="en">Why GR00T? The apple benchmark</span><span lang="de">Warum GR00T? Der Apfel-Benchmark</span></p>
@@ -525,6 +442,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 7 · RESULTS ═════════════════════ -->
       <section class="section section--surface tk-results" id="results">
         <div class="container">
           <div class="section__head">
@@ -544,6 +462,7 @@
             </div>
           </div>
 
+          <!-- real footage: before / after slider -->
           <div class="tk-footage split" data-present-stop data-present-offset="-0.14">
             <div>
               <p class="eyebrow">// <span lang="en">Real footage · G1 head camera</span><span lang="de">Echte Aufnahmen · G1-Kopfkamera</span></p>
@@ -552,8 +471,8 @@
               <div class="hero__meta"><span class="chip chip--measured"><span lang="en">real · ZeMA head camera</span><span lang="de">echt · ZeMA-Kopfkamera</span></span></div>
             </div>
             <div class="tk-ba media-frame" data-ba style="--ba: 50%">
-              <img src="../../media/uc01/end-grid-c.jpg" alt="End frames of episodes 0 to 110: plates placed into the crate" aria-label="End frames of episodes 0 to 110: plates placed into the crate" data-aria-de="Endbilder der Episoden 0 bis 110: Bleche in der Kiste" loading="lazy" />
-              <div class="tk-ba__top"><img src="../../media/uc01/start-grid-c.jpg" alt="Start frames of episodes 0 to 110: plates on the table in front of the crate" aria-label="Start frames of episodes 0 to 110: plates on the table in front of the crate" data-aria-de="Startbilder der Episoden 0 bis 110: Bleche auf dem Tisch vor der Kiste" loading="lazy" /></div>
+              <img src="/media/uc01/end-grid-c.jpg" alt="End frames of episodes 0 to 110: plates placed into the crate" aria-label="End frames of episodes 0 to 110: plates placed into the crate" data-aria-de="Endbilder der Episoden 0 bis 110: Bleche in der Kiste" loading="lazy" />
+              <div class="tk-ba__top"><img src="/media/uc01/start-grid-c.jpg" alt="Start frames of episodes 0 to 110: plates on the table in front of the crate" aria-label="Start frames of episodes 0 to 110: plates on the table in front of the crate" data-aria-de="Startbilder der Episoden 0 bis 110: Bleche auf dem Tisch vor der Kiste" loading="lazy" /></div>
               <span class="tk-ba__tag tk-ba__tag--l mono">START</span><span class="tk-ba__tag tk-ba__tag--r mono">END</span>
               <input type="range" min="0" max="100" value="50" aria-label="Compare start and end frames" data-aria-de="Start- und Endbild vergleichen" data-ba-range />
               <span class="tk-ba__handle" aria-hidden="true"></span>
@@ -562,11 +481,12 @@
 
           <div class="tk-strip" data-reveal="up">
             <div class="tk-strip__track" data-strip tabindex="0" aria-label="Filmstrip of episode 156, scroll horizontally" data-aria-de="Filmstreifen von Episode 156, horizontal scrollen">
-              <img src="../../media/uc01/strip-ep156-c.jpg" alt="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" aria-label="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" data-aria-de="Acht Bilder eines ganzen Pick-Place in Episode 156 mit Handschluss- und Tempokurve" width="1560" height="674" loading="lazy" />
+              <img src="/media/uc01/strip-ep156-c.jpg" alt="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" aria-label="Eight frames of one full pick and place in episode 156 with hand-closure and speed traces" data-aria-de="Acht Bilder eines ganzen Pick-Place in Episode 156 mit Handschluss- und Tempokurve" width="1560" height="674" loading="lazy" />
             </div>
             <p class="caption"><span class="chip chip--measured"><span lang="en">ep 156 · 53 s</span><span lang="de">Ep. 156 · 53 s</span></span><span lang="en">One full pick-place with the measured hand closure (orange) and speed (grey).<span class="tk-strip__hint"> Drag to scrub.</span></span><span lang="de">Ein ganzes Pick-Place mit gemessenem Handschluss (orange) und Tempo (grau).<span class="tk-strip__hint"> Ziehen zum Spulen.</span></span></p>
           </div>
 
+          <!-- business check -->
           <div class="tk-biz" data-present-stop data-present-offset="-0.08">
             <div class="tk-biz__gauge">
               <svg viewBox="0 0 200 200" data-gauge aria-label="AUCA automation-readiness score 76 of 100" data-aria-de="AUCA-Score für Automatisierungsreife: 76 von 100">
@@ -600,6 +520,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 8 · LEARNINGS ═════════════════════ -->
       <section class="section tk-learn" id="learnings" data-present-offset="0.075">
         <div class="container">
           <div class="section__head">
@@ -615,6 +536,7 @@
             <article class="card glow-card tk-lcard"><p class="tk-lcard__k">43 / 22</p><h3><span lang="en">Show your errors</span><span lang="de">Fehler zeigen</span></h3><p class="text-secondary"><span lang="en">Pre-registered expectations: 43 confirmed and 22 retracted findings (as of 25.09.). Ask partners for cycle times, variants and forces early.</span><span lang="de">Vorab festgelegte Erwartungen: 43 bestätigte und 22 zurückgezogene Befunde (Stand 25.09.). Taktzeiten, Varianten und Kräfte früh bei Partnern erfragen.</span></p></article>
           </div>
 
+          <!-- variance demo -->
           <div class="tk-var" id="variance" data-present-stop data-present-offset="-0.14">
             <div class="tk-var__copy">
               <p class="eyebrow">// <span lang="en">Will it work here?</span><span lang="de">Klappt es auch hier?</span></p>
@@ -636,6 +558,7 @@
             </div>
           </div>
 
+          <!-- reliability calculator -->
           <div class="tk-rel" id="reliability" data-present-stop data-present-offset="-0.12">
             <div class="tk-rel__clock">
               <svg viewBox="0 0 300 300" data-clock aria-label="8-hour shift clock with intervention flags" data-aria-de="8-Stunden-Schichtuhr mit Eingriffsmarken"></svg>
@@ -656,6 +579,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 9 · STATUS + WHAT'S NEXT ═════════════════════ -->
       <section class="section section--surface tk-next" id="next">
         <div class="container">
           <div class="section__head">
@@ -683,7 +607,7 @@
               <aside class="tk-v2d card card--elevated">
                 <p class="eyebrow">// <span lang="en">Research · learning from watching people</span><span lang="de">Forschung · Lernen durch Zuschauen</span></p>
                 <h3><span lang="en">Human video → robot data</span><span lang="de">Menschenvideo → Roboterdaten</span></h3>
-                <figure class="tk-v2d__hands"><img src="../../media/uc01/handpose.jpg" alt="Three views of a 3D hand estimated from a phone video of the sheet-metal move" aria-label="Three views of a 3D hand estimated from a phone video of the sheet-metal move" data-aria-de="Drei Ansichten einer 3D-Hand, geschätzt aus einem Handyvideo der Blech-Bewegung" width="1060" height="340" loading="lazy" /></figure>
+                <figure class="tk-v2d__hands"><img src="/media/uc01/handpose.jpg" alt="Three views of a 3D hand estimated from a phone video of the sheet-metal move" aria-label="Three views of a 3D hand estimated from a phone video of the sheet-metal move" data-aria-de="Drei Ansichten einer 3D-Hand, geschätzt aus einem Handyvideo der Blech-Bewegung" width="1060" height="340" loading="lazy" /></figure>
                 <p class="text-secondary small"><span lang="en">From a 6.5-second phone video of the sheet-metal move we estimated the worker’s hand in 3D, frame by frame: 193 of 193 frames. Next steps toward the robot: the sheet’s motion, the contacts and the transfer to a three-finger hand.</span><span lang="de">Aus einem 6,5-Sekunden-Handyvideo der Blech-Bewegung haben wir die Hand des Werkers Bild für Bild in 3D geschätzt: 193 von 193 Bildern. Die nächsten Schritte zum Roboter: Bewegung des Blechs, Kontakte und die Übertragung auf eine Dreifingerhand.</span></p>
                 <span class="chip chip--concept"><span lang="en">estimate, not measured</span><span lang="de">Schätzung, nicht gemessen</span></span>
                 <div class="tk-v2d__bars">
@@ -698,6 +622,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 10 · PARTNERS ═════════════════════ -->
       <section class="section tk-partners" id="partners">
         <div class="container">
           <div class="section__head section__head--center">
@@ -706,7 +631,7 @@
           </div>
           <div class="grid grid--4 tk-partners__grid" data-reveal-stagger="0.08">
             <a class="card glow-card tk-pcard" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
-              <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="56" height="56" />
+              <img src="/brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="56" height="56" />
               <h3>East Side Fab e.V.</h3>
               <p class="text-secondary small"><span lang="en">Innovation program and funding frame in Saarland. ESF is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Innovationsprogramm und Förderrahmen im Saarland. Die ESF wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
             </a>
@@ -729,6 +654,7 @@
         </div>
       </section>
 
+      <!-- ═════════════════════ 11 · CONTINUE + SHARE ═════════════════════ -->
       <section class="section section--tight tk-cta">
         <div class="container">
           <div class="tk-cta__share glass brackets"><span class="brackets__tl"></span>
@@ -739,68 +665,12 @@
             </div>
             <div data-share data-share-text="A real sheet-metal demonstration on the Unitree G1 + Dex3, replayed in 3D. 250 demos, 43 min training, every number with its source. #HNNA" data-share-text-de="Eine echte Blech-Demonstration am Unitree G1 + Dex3, in 3D nachgespielt. 250 Demos, 43 min Training, jede Zahl mit Quelle. #HNNA" data-share-post="Shown, not programmed: a cognitive robot in humanoid form, taught a thyssenkrupp sheet-metal task by human demonstration.&#10;&#10;• 250 teleoperated demonstrations on the real Unitree G1 + Dex3 at ZeMA Saarbrücken&#10;• Audited down to 200 clean episodes, trained on the EU supercomputer Discoverer+ in 43 minutes&#10;• Since November: wrist cameras on the G1, a new dataset and a new model (ZeMA), because the head camera could not see into the crate in 30 of 44 audited episodes&#10;• Next: the test on the real G1. Its success rate comes with sample size and date.&#10;&#10;An East Side Fab innovation project with ZeMA and thyssenkrupp Automotive Body Solutions. Scrub the real recording in 3D:&#10;&#10;#HNNA #EmbodiedAI #Robotics" data-share-post-de="Gezeigt, nicht programmiert: ein kognitiver Roboter in Menschengestalt lernt eine thyssenkrupp-Blechaufgabe aus menschlichen Demonstrationen.&#10;&#10;• 250 teleoperierte Demonstrationen am echten Unitree G1 + Dex3 im ZeMA Saarbrücken&#10;• Per Audit auf 200 saubere Episoden reduziert, in 43 Minuten auf dem EU-Supercomputer Discoverer+ trainiert&#10;• Seit November: Handgelenkkameras am G1, ein neuer Datensatz und ein neues Modell (ZeMA), weil die Kopfkamera in 30 von 44 geprüften Episoden nicht in die Kiste sah&#10;• Als Nächstes: der Test am echten G1. Seine Erfolgsquote kommt mit Fallzahl und Datum.&#10;&#10;Ein Innovationsprojekt der East Side Fab mit ZeMA und thyssenkrupp Automotive Body Solutions. Die echte Aufnahme in 3D durchspulen:&#10;&#10;#HNNA #EmbodiedAI #Robotik"></div>
           </div>
-          <div class="next-wrap"><nav class="next-cards" aria-label="More from HNNA" data-aria-de="Mehr von HNNA" data-reveal-stagger="0.08"><a class="next-card glow-card" href="../../"><span class="next-card__media"><img src="../../media/img/hero-g1-apple-zema.jpg" width="2000" height="1334" alt="" loading="lazy" decoding="async" /></span><span class="next-card__body"><span class="next-card__code"><span aria-hidden="true">←</span> HNNA</span><strong class="next-card__title"><span lang="en">The whole project</span><span lang="de">Das ganze Projekt</span></strong><span class="next-card__sub"><span lang="en">Humans Need Not Apply · June – December 2026</span><span lang="de">Humans Need Not Apply · Juni – Dezember 2026</span></span></span></a><a class="next-card glow-card" href="../../use-cases/villeroy-boch-ceramics/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/uc02-loop.jpg" data-src="/media/home/uc02-loop.mp4"></video><span class="chip chip--concept next-card__chip"><span lang="en">concept · 3D illustration</span><span lang="de">Konzept · 3D-Illustration</span></span></span><span class="next-card__body"><span class="next-card__code">UC-02 <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></strong><span class="next-card__sub"><span lang="en">Villeroy & Boch · decision on 10 Dec</span><span lang="de">Villeroy & Boch · Entscheidung am 10.12.</span></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></span></a><a class="next-card glow-card" href="../../virtual-tour/"><span class="next-card__media"><video data-autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="704" poster="../../media/home/twin-station.jpg" data-src="/media/home/twin-station.mp4"></video><span class="chip chip--illustrative next-card__chip"><span lang="en">reconstruction</span><span lang="de">Rekonstruktion</span></span></span><span class="next-card__body"><span class="next-card__code">TOUR <span aria-hidden="true">→</span></span><strong class="next-card__title"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></strong><span class="next-card__sub">ZeMA Halle 10 · Saarbrücken</span></span></a></nav></div>
+          <div class="next-wrap"><!-- hnna:next --></div>
           <p class="tk-cta__note mono small text-muted"><span lang="en">Recording: ZeMA teleoperation, holdout episode 236 (15 Hz, 43.6 s). Joint angles measured; table, crate and plates are procedurally modelled, plate poses reconstructed from the hand trajectory. Status as of December 2026. Sources: HNNA interim report (as of 25.09.2026, data as of 09/2026), dataset audit (14.09.2026), project final report (draft, 07.12.2026), jour fixe decks 12.11. and 26.11.2026. Real ZeMA/thyssenkrupp footage, shown subject to partner approval.</span><span lang="de">Aufnahme: ZeMA-Teleoperation, Holdout-Episode 236 (15 Hz, 43,6 s). Gelenkwinkel gemessen; Tisch, Kiste und Bleche prozedural modelliert, Blechlagen aus der Handbahn rekonstruiert. Stand Dezember 2026. Quellen: HNNA-Zwischenbericht (Stand 25.09.2026, Daten 09/2026), Datensatz-Audit (14.09.2026), Projektabschlussbericht (Entwurf, 07.12.2026), Jour-fixe-Decks 12.11. und 26.11.2026. Echte ZeMA-/thyssenkrupp-Aufnahmen, gezeigt vorbehaltlich der Freigabe der Partner.</span></p>
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-  <div class="container">
-    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
-      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
-      <div class="partner-row">
-        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
-          <img src="../../brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
-          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
-        </a>
-        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
-          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
-          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
-        </a>
-        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
-          <span class="partner__emai" aria-hidden="true"><img src="../../brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
-          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
-        </a>
-      </div>
-      <p class="site-footer__apps">
-        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
-        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
-      </p>
-    </div>
-    <div class="site-footer__grid">
-      <div>
-        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
-        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
-      </div>
-      <nav aria-label="Explore" data-aria-de="Entdecken">
-        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
-        <ul><li><a href="../../use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="../../use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="../../virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
-      </nav>
-      <nav aria-label="Links">
-        <p class="footer-title">Links</p>
-        <ul>
-          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
-          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
-          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
-          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
-        </ul>
-      </nav>
-      <div class="site-footer__share">
-        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
-        <div class="share" data-share data-share-compact></div>
-      </div>
-    </div>
-    <div class="site-footer__legal">
-      <p class="small text-muted">
-        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="../../licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
-        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="../../licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
-        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
-        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="../../licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
-      </p>
-      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
-    </div>
-  </div>
-</footer>
-
+    <!-- hnna:footer -->
+    <script type="module" src="/src/pages/thyssenkrupp-sheet-metal/main.ts"></script>
   </body>
 </html>

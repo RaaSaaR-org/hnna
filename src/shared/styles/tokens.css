@@ -1,0 +1,90 @@
+/* emai design tokens — live emai.dev values (blue-black), see research/design-and-tech.md §1 */
+
+/* Registered so getComputedStyle() returns a px length (motion.ts / page code parse it), even though the value
+   is calc()/rem based. Without @property support the fallbacks in that code (68 / 64) apply. */
+@property --header-h { syntax: '<length>'; inherits: true; initial-value: 68px; }
+
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/SpaceGrotesk-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/SpaceGrotesk-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/SpaceGrotesk-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  /* accent: orange */
+  --orange-50: #fff7f0; --orange-100: #ffece0; --orange-200: #ffd4b8; --orange-300: #ffa366;
+  --orange-400: #ff8534; --orange: #ff6700; --orange-600: #cc5200; --orange-700: #993e00;
+  --orange-800: #662900; --orange-900: #331500;
+  --orange-bg: rgba(255, 103, 0, 0.08); --orange-bg-hover: rgba(255, 103, 0, 0.12);
+  --orange-glow: rgba(255, 103, 0, 0.35);
+  /* secondary: teal (marketing accent) */
+  --teal: #2dd4bf; --teal-500: #14b8a6; --teal-muted: rgba(45, 212, 191, 0.15);
+  /* neutrals (live site, blue-black) */
+  --base: #090c0f; --surface: #10161b; --surface-elevated: #192128;
+  --border: #354149; --border-subtle: #263038; --border-hero: #293139;
+  /* text */
+  --text-primary: #f1f3f3; --text-secondary: #a9b3bb; --text-muted: #89959e;
+  /* status */
+  --success: #4ade80; --error: #f87171; --warning: #fbbf24;
+  /* honesty chips (HNNA thesis: measured vs illustrative) */
+  --chip-measured: var(--teal); --chip-concept: var(--warning); --chip-blocked: var(--error);
+
+  /* type */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Geist', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --fs-hero: clamp(2.8rem, 10.35vw, 4.4rem);
+  --fs-h1: clamp(2.4rem, 5vw, 4rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --fs-body: 1.02rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+  --fs-readout: 0.8rem;
+
+  /* shape */
+  --radius-sm: 0.25rem; --radius-btn: 8px; --radius-card: 0.75rem; --radius-glow: 1rem;
+
+  /* elevation */
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-large: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --shadow-orange: 0 4px 12px rgba(0, 0, 0, 0.35); /* neutral: no coloured glows (Dec 2026) */
+  --shadow-focus: 0 0 0 3px var(--orange-bg);
+
+  /* No colour gradients on this site (Dec 2026 decision): solid brand colours only. The --grad-* tokens are kept
+     for compatibility but now paint one solid colour. They stay <image> values (a one-colour linear-gradient), so
+     every existing use keeps working: background, background-image, mask and background-clip:text (-> solid
+     orange text). Allowed gradients: neutral dark scrims (base colour -> transparent, for legibility over images
+     and 3D) and pure alpha fade masks. */
+  --grad-brand: linear-gradient(#ff6700, #ff6700);
+  --grad-border: linear-gradient(#ff6700, #ff6700);
+  --grad-hairline: linear-gradient(#ff6700, #ff6700);
+  --dot-grid: radial-gradient(circle, rgba(241, 243, 243, 0.07) 1px, transparent 1px); /* neutral dot pattern */
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+  --transition-medium: all 0.3s ease;
+
+  /* layout (rem: grows with the big-screen scale below; 77.5rem = 1240px at 16px) */
+  --container: 77.5rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: calc(44px + 1.5rem); /* 68px at 16px root, 80px at 24px (registered below, so JS reads px) */
+  --section-y: clamp(5rem, 12vw, 9rem);
+
+  /* Big-screen scale. The root font size is 16px (100 %) up to 1440×900 and on every phone/laptop, then grows
+     with the viewport to 24px at 2560×1440: 19.2px at 1920×1080. Everything in rem (type, spacing, container,
+     cards, HUD panels) scales with it, so a projector shows the same layout, just bigger. The height term keeps
+     wide-but-short screens (2560×1080) from overflowing pinned / 100svh sections. Presenter mode multiplies it
+     (present.css). Use rem for anything that should scale; px stays px. */
+  --root-fs: clamp(100%, min(100% + (100vw - 1440px) * 0.00714, 1.7778vh), 150%);
+  --on-orange: #101214; /* text on orange fills (emai.dev .button-primary): 6.4:1 on #ff6700, 7.2:1 on #ff7a24 */
+  --btn-primary-bg: #ff7a24; --btn-primary-bd: #ff944b; --btn-primary-hover: #ff944b;
+
+  /* 3D scene colours (for JS: read via getComputedStyle if needed) */
+  --scene-bg: #05070a;
+  --holo: #ff6700; --holo-hi: #ffba78; --holo-edge: #ff9b50;
+}

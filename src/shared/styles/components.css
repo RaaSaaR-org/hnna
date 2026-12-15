@@ -1,0 +1,341 @@
+/* ───────── buttons ───────── */
+.btn {
+  --btn-bg: var(--surface); --btn-fg: var(--text-primary); --btn-bd: var(--border);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px;
+  padding: 0.75rem 1.5rem; border-radius: var(--radius-btn); border: 1px solid var(--btn-bd);
+  background: var(--btn-bg); color: var(--btn-fg); font-family: var(--font-body); font-weight: 500; font-size: 0.95rem;
+  line-height: 1; white-space: nowrap; transition: background 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s, border-color 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 1.05em; height: 1.05em; flex: none; }
+/* Primary = emai.dev .button-primary: dark text on a warm orange (AA: #101214 on #ff7a24 is 7.2:1, white on
+   #ff6700 was 2.9:1), light top edge, semibold label. */
+.btn--primary {
+  --btn-bg: var(--btn-primary-bg); --btn-fg: var(--on-orange); --btn-bd: var(--btn-primary-bd); font-weight: 600;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.19);
+}
+.btn--primary:hover { --btn-bg: var(--btn-primary-hover); --btn-bd: var(--btn-primary-hover); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.19); }
+.btn--primary:active { --btn-bg: var(--orange); --btn-bd: var(--orange); }
+.btn--primary .btn__label-mono { opacity: 0.72; }
+/* the orange outline would vanish against the orange fill's glow: use a light ring on primaries */
+.btn--primary:focus-visible { outline-color: var(--text-primary); }
+.btn--secondary:hover { --btn-bg: var(--surface-elevated); }
+.btn--outline { --btn-bg: transparent; --btn-fg: var(--orange); --btn-bd: var(--orange); border-width: 2px; }
+.btn--outline:hover { --btn-bg: var(--orange-bg); }
+.btn--ghost { --btn-bg: transparent; --btn-bd: transparent; color: var(--text-secondary); }
+.btn--ghost:hover { color: var(--text-primary); --btn-bg: var(--orange-bg); }
+.btn--sm { min-height: 38px; padding: 0.5rem 1rem; font-size: 0.85rem; }
+.btn__label-mono { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ───────── chips (honesty labels) ───────── */
+.chip {
+  --chip: var(--text-muted);
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.22rem 0.55rem; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--chip); border: 1px solid color-mix(in srgb, var(--chip) 40%, transparent); background: color-mix(in srgb, var(--chip) 9%, transparent);
+}
+.chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--chip); }
+.chip--measured { --chip: var(--chip-measured); }
+.chip--concept, .chip--illustrative { --chip: var(--chip-concept); }
+.chip--blocked { --chip: var(--chip-blocked); }
+.chip--orange { --chip: var(--orange-400); }
+.chip--plain::before { display: none; }
+
+/* ───────── cards ───────── */
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card);
+  padding: clamp(1.25rem, 3vw, 2rem); transition: transform 0.35s var(--ease-out), border-color 0.3s, background 0.3s;
+}
+.card--elevated { background: var(--surface-elevated); }
+/* glow card: solid 1px orange border on hover (mask-composite ring; --grad-border is one solid colour) */
+.glow-card { border-radius: var(--radius-glow); }
+.glow-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: var(--grad-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.35s; pointer-events: none;
+}
+.glow-card:hover { transform: translateY(-4px); }
+.glow-card:hover::before { opacity: 1; }
+/* corner brackets: brand signature */
+.brackets::after, .brackets > .brackets__tl {
+  content: ''; position: absolute; width: 20px; height: 20px; pointer-events: none; opacity: 0.5; transition: opacity 0.3s;
+}
+.brackets::after { right: -1px; bottom: -1px; border-right: 2px solid var(--orange); border-bottom: 2px solid var(--orange); border-bottom-right-radius: 4px; }
+.brackets > .brackets__tl { left: -1px; top: -1px; border-left: 2px solid var(--orange); border-top: 2px solid var(--orange); border-top-left-radius: 4px; }
+.brackets:hover::after, .brackets:hover > .brackets__tl { opacity: 1; }
+
+/* ───────── stats ───────── */
+.stat { display: flex; flex-direction: column; gap: 0.35rem; }
+.stat__value { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.8rem); letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat__value small { font-size: 0.45em; color: var(--text-muted); letter-spacing: -0.02em; margin-left: 0.1em; }
+.stat__label { color: var(--text-secondary); font-size: var(--fs-small); max-width: 22ch; }
+
+/* ───────── header ───────── */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease-out); border-bottom: 1px solid transparent;
+}
+/* Neutral legibility scrim while the header floats over a hero (3D scenes can put bright objects under the nav).
+   Base colour -> transparent only, no colour; it fades out once the solid scrolled background takes over. */
+.site-header::before { content: ''; position: absolute; inset: 0 0 auto 0; height: calc(100% + 3rem); z-index: -1; pointer-events: none; background: linear-gradient(rgba(9, 12, 15, 0.72), rgba(9, 12, 15, 0.5) 45%, rgba(9, 12, 15, 0.18) 75%, rgba(9, 12, 15, 0)); transition: opacity 0.3s; }
+.site-header.is-scrolled::before { opacity: 0; }
+.site-header.is-scrolled { background: rgba(9, 12, 15, 0.72); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-bottom-color: var(--border-subtle); }
+.site-header.is-hidden { transform: translateY(-100%); }
+/* Keyboard focus inside the header always brings it back (chrome.ts also drops .is-hidden on focusin). */
+.site-header:has(:focus-visible) { transform: none; }
+/* Immersive mode (e.g. UC-02 theatre; pages toggle html.is-immersive): header out of the way and out of the
+   tab order, page scroll locked (motion.ts tells Lenis to ignore input while the class is set). */
+html.is-immersive .site-header { transform: translateY(-100%); pointer-events: none; visibility: hidden; transition: transform 0.4s var(--ease-out), visibility 0s 0.4s; }
+html.is-immersive body { overflow: hidden; }
+.site-header__inner { height: 100%; max-width: 90rem; margin: 0 auto; padding-inline: var(--gutter); display: flex; align-items: center; gap: 1.5rem; }
+.brand { display: flex; align-items: center; gap: 0.7rem; flex: none; }
+.brand__mark img { width: 1.9rem; height: 1.9rem; } /* rem: grows with the big-screen scale like the wordmark */
+.brand__text { display: flex; flex-direction: column; line-height: 1.05; }
+.brand__name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+.brand__sub { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+.site-nav { margin-left: auto; }
+.site-nav__list { display: flex; align-items: center; gap: 0.15rem; list-style: none; }
+.site-nav__link {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-btn);
+  color: var(--text-secondary); font-size: 0.9rem; white-space: nowrap; transition: color 0.2s, background 0.2s;
+}
+/* [aria-current]: this page; .is-current: the use-case toggle on a use-case page; .is-active: the home section in view (chrome.ts) */
+.site-nav__link:hover, .site-nav__link[aria-current], .site-nav__link.is-current, .site-nav__link.is-active, .site-nav__toggle[aria-expanded='true'] { color: var(--text-primary); background: var(--orange-bg); }
+.site-nav__group { position: relative; }
+.site-nav__toggle svg { transition: transform 0.2s; }
+.site-nav__toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.site-nav__menu {
+  /* as wide as its longest line (labels, partner lines and chips are nowrap), capped as before: no half-empty panel */
+  position: absolute; top: calc(100% + 10px); left: 50%; width: max-content; max-width: min(33rem, 90vw); list-style: none; padding: 0.5rem;
+  background: rgba(16, 22, 27, 0.96); backdrop-filter: blur(20px); border: 1px solid var(--border-subtle); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-large); opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 0.2s, transform 0.25s var(--ease-out), visibility 0.2s;
+}
+.site-nav__group.is-open .site-nav__menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.site-nav__item { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.9rem; align-items: start; padding: 0.8rem 0.9rem; border-radius: var(--radius-btn); transition: background 0.2s; }
+.site-nav__item:hover, .site-nav__item[aria-current] { background: var(--surface-elevated); }
+.site-nav__item .chip { grid-column: 2; justify-self: start; max-width: 100%; }
+.site-nav__code { font-family: var(--font-mono); font-size: 0.72rem; color: var(--orange); padding-top: 0.2rem; white-space: nowrap; }
+.site-nav__label { display: flex; flex-direction: column; font-weight: 500; }
+.site-nav__label small { color: var(--text-muted); font-weight: 400; font-size: 0.8rem; white-space: nowrap; }
+/* burger-panel extras (contact button): only in the phone / tablet menu */
+.site-nav__extra { display: none; }
+.site-header__actions { display: flex; align-items: center; gap: 0.75rem; }
+.lang-switch { display: flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+.lang-switch button { padding: 0.3rem 0.25rem; color: var(--text-muted); transition: color 0.2s; }
+.lang-switch button:hover { color: var(--text-primary); }
+html[data-lang='de'] .lang-switch [data-set-lang='de'], html[data-lang='en'] .lang-switch [data-set-lang='en'] { color: var(--orange); }
+.nav-burger { display: none; width: 40px; height: 40px; border-radius: var(--radius-btn); position: relative; }
+.nav-burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--text-primary); transition: transform 0.3s var(--ease-out); }
+.nav-burger span:first-child { top: 15px; } .nav-burger span:last-child { top: 23px; }
+.nav-burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
+.nav-burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.scroll-progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad-brand); }
+/* the header slides up by its own height on scroll: keep the 2px progress line at the top edge of the screen */
+.scroll-progress { transition: transform 0.4s var(--ease-out); }
+.site-header.is-hidden:not(:has(:focus-visible)) .scroll-progress { transform: translateY(2px); }
+
+/* Desktop nav widths (7 items): EN ~1140px / DE ~1155px with the CTA, ~1060px without it. So: CTA from 1280px,
+   tighter links from 1101px to 1279px, burger menu at 1100px and below (qa/checks.mjs nav: 900–1300px, EN + DE). */
+@media (max-width: 1279px) {
+  .site-header__cta { display: none; }
+  .site-nav__link { padding-inline: 0.6rem; }
+}
+@media (max-width: 1100px) {
+  .nav-burger { display: block; margin-right: -10px; }
+  .site-header__actions { margin-left: auto; }
+  .site-nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; height: calc(100dvh - var(--header-h)); overflow: auto; overscroll-behavior: contain;
+    background: rgba(9, 12, 15, 0.97); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle);
+    padding: 1rem var(--gutter) 2rem; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 0.25s, transform 0.3s var(--ease-out), visibility 0.25s;
+  }
+  /* visibility flips at once on open (not at the start of a transition) so chrome.ts can move focus into the panel */
+  .site-header.nav-open .site-nav { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s, transform 0.3s var(--ease-out), visibility 0s; }
+  .site-header.nav-open { background: rgba(9, 12, 15, 0.97); }
+  .site-nav__list { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .site-nav__link { width: 100%; font-size: 1.1rem; padding: 0.85rem 0.75rem; white-space: normal; }
+  .site-nav__menu { position: static; width: 100%; max-width: none; transform: none; opacity: 1; visibility: visible; display: none; box-shadow: none; background: transparent; border: 0; padding: 0 0 0 0.5rem; }
+  .site-nav__group.is-open .site-nav__menu { display: block; transform: none; }
+  .site-nav__label small { white-space: normal; }
+  /* the panel covers the page (above) and ends with the contact button the header hides at this width */
+  .site-nav__extra { display: block; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); }
+  .site-nav__extra .btn { width: 100%; min-height: 52px; font-size: 1rem; }
+  /* language buttons: at least 32×44 px touch targets (were 22×29) */
+  .lang-switch button { min-width: 32px; min-height: 44px; padding-inline: 0.2rem; }
+}
+
+/* Narrow phones: long (often German) labels wrap instead of running past the viewport edge. */
+@media (max-width: 600px) {
+  .chip { white-space: normal; max-width: 100%; line-height: 1.35; }
+  .card { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+}
+
+/* ───────── footer ───────── */
+.site-footer { position: relative; border-top: 1px solid var(--border-subtle); padding: 4.5rem 0 2.5rem; background: var(--base); }
+.site-footer::before { content: ''; position: absolute; top: -1px; left: 0; width: 40%; height: 1px; background: var(--grad-hairline); }
+.partner-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.partner {
+  display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card); transition: border-color 0.25s, transform 0.3s var(--ease-out);
+}
+.partner:hover { border-color: var(--border); transform: translateY(-2px); }
+.partner img { flex: none; height: 44px; width: auto; }
+.partner__emai { display: flex; align-items: center; gap: 0.5rem; flex: none; font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.03em; }
+.partner__emai img { height: 2.25rem; width: 2.25rem; }
+.partner__emai b { color: var(--orange); font-weight: 700; }
+/* the wordmark is one word: when "Em" and <b>AI</b> sit directly in the flex row (no wrapper span), cancel the gap */
+.partner__emai > b { margin-left: -0.5rem; }
+.partner strong { display: block; font-weight: 600; font-size: 0.95rem; }
+.partner small { display: block; color: var(--text-muted); font-size: 0.8rem; line-height: 1.4; }
+.partner__wordmark { flex: none; font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--text-primary); padding: 0 0.15rem; }
+.site-footer__apps { color: var(--text-muted); font-size: var(--fs-small); margin: 0 0 3rem; }
+/* A page that already shows the partner cards (ESF badge in its own #partners… section) does not repeat the partner
+   block in the footer right below (its partner section names the application partner too); the footer then starts
+   with its link columns. */
+body:has(main [id^='partners'] img[src*='esf-mitglied']) .site-footer__partners { display: none; }
+body:has(main [id^='partners'] img[src*='esf-mitglied']) .site-footer { padding-top: 0.5rem; }
+body:has(main [id^='partners'] img[src*='esf-mitglied']) .site-footer__grid { border-top: 0; }
+.site-footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--border-subtle); }
+.site-footer__grid ul { list-style: none; display: grid; gap: 0.5rem; font-size: var(--fs-small); }
+.site-footer__grid a, .site-footer__legal a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+.site-footer__grid a:hover, .site-footer__legal a:hover { color: var(--orange-400); }
+.site-footer__tagline { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; letter-spacing: -0.02em; }
+.footer-title { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.9rem; }
+/* Share: a page that ends on its own share block (an element with data-share inside main) does not repeat the four
+   buttons in the footer right below. Where the footer keeps them (tour, 404) they are one row of icon buttons
+   (data-share-compact; aria-label + title name each one). */
+.site-footer__share .share { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.site-footer__share .share__btn { width: 44px; height: 44px; padding: 0; }
+body:has(main [data-share]) .site-footer__share { display: none; }
+@media (min-width: 901px) { body:has(main [data-share]) .site-footer__grid { grid-template-columns: 1.6fr 1fr 1fr; } }
+.site-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); }
+.site-footer__legal p { margin: 0; }
+.site-footer__legal a { color: var(--text-secondary); text-decoration: none; }
+@media (max-width: 900px) {
+  .partner-row { grid-template-columns: 1fr; }
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) { .site-footer__grid { grid-template-columns: 1fr; } }
+
+/* ───────── share ───────── */
+.share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.share__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; height: 40px; min-width: 40px; padding: 0 0.8rem;
+  border-radius: var(--radius-btn); border: 1px solid var(--border-subtle); background: var(--surface); color: var(--text-secondary);
+  font-size: 0.82rem; transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s var(--ease-out);
+}
+.share__btn:hover { color: var(--text-primary); border-color: var(--orange); background: var(--orange-bg); transform: translateY(-2px); }
+.share__btn svg { width: 16px; height: 16px; }
+.share__btn.is-done { color: var(--orange-400); border-color: var(--orange); } /* teal stays reserved for measured data */
+.share--float { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 90; flex-direction: column; }
+
+/* ───────── "where next" cards: <!-- hnna:next --> / <!-- hnna:next:stack --> (vite.config.ts nextCards) ─────────
+   One pattern for every page end: picture (home loops, with their honesty chip) + orange mono code + title + line. */
+.next-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.next-card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; color: inherit; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border-subtle); transition: transform 0.35s var(--ease-out), border-color 0.3s;
+}
+.next-card:hover { transform: translateY(-4px); }
+.next-card__media {
+  position: relative; display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: var(--scene-bg);
+  border-radius: calc(var(--radius-glow) - 1px) calc(var(--radius-glow) - 1px) 0 0;
+}
+.next-card__media img, .next-card__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+.next-card:hover .next-card__media img, .next-card:hover .next-card__media video { transform: scale(1.04); }
+/* neutral scrim at the foot of the picture (base colour -> transparent): the picture settles into the card */
+.next-card__media::after { content: ''; position: absolute; inset: auto 0 0 0; height: 35%; background: linear-gradient(rgba(9, 12, 15, 0), rgba(9, 12, 15, 0.7)); pointer-events: none; }
+.next-card__chip { position: absolute; left: 0.75rem; top: 0.75rem; z-index: 1; max-width: calc(100% - 1.5rem); background: rgba(9, 12, 15, 0.84); }
+.next-card__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; padding: clamp(1rem, 1.8vw, 1.35rem); min-width: 0; }
+.next-card__code { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
+.next-card__title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.next-card__sub { color: var(--text-secondary); font-size: var(--fs-small); }
+.next-card__body .chip { margin-top: auto; white-space: normal; max-width: 100%; line-height: 1.35; }
+/* stacked (404, and tablets): picture left, text right */
+@media (min-width: 761px) {
+  .next-cards--stack { grid-template-columns: 1fr; gap: 1rem; }
+  .next-cards--stack .next-card { flex-direction: row; }
+  .next-cards--stack .next-card__media { flex: 0 0 44%; aspect-ratio: 16 / 10; border-radius: calc(var(--radius-glow) - 1px) 0 0 calc(var(--radius-glow) - 1px); }
+  .next-cards--stack .next-card__media::after { display: none; }
+  .next-cards--stack .next-card__body { justify-content: center; }
+  .next-cards--stack .next-card__body .chip { margin-top: 0.35rem; }
+  .next-cards--stack .next-card__title { font-size: clamp(1.15rem, 1.7vw, 1.45rem); }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .next-cards:not(.next-cards--stack) { grid-template-columns: 1fr; gap: 1rem; }
+  .next-cards:not(.next-cards--stack) .next-card { flex-direction: row; }
+  .next-cards:not(.next-cards--stack) .next-card__media { flex: 0 0 42%; border-radius: calc(var(--radius-glow) - 1px) 0 0 calc(var(--radius-glow) - 1px); }
+}
+@media (max-width: 760px) { .next-cards { grid-template-columns: 1fr; } }
+/* page wrapper for the row variant: <div class="next-wrap" data-present-stop data-present-offset="-0.3"><!-- hnna:next --></div>
+   (the closing presenter frame of a page: the three cards a third down the screen) */
+.next-wrap { margin-block: clamp(2rem, 4vw, 3.5rem); }
+
+/* ───────── presenter closing slide (presenter mode only) ─────────
+   <section class="present-close" id="questions" data-present-only aria-labelledby="questions-title"> as the last
+   section of a page's <main>: eyebrow, a big "Questions?", a solid orange hard-stop band that wipes in from the left
+   while the slide scrolls into place (scroll-driven, so it is complete when the slide lands; static under reduced
+   motion or without scroll-driven animations), the partners as text wordmarks, one status line. No gradient, no glow. */
+.present-close { position: relative; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 1.5rem) 2.5rem; background: var(--base); border-top: 1px solid var(--border-subtle); }
+.present-close__inner { width: 100%; }
+.present-close__title { margin: 0; max-width: none; font-size: clamp(4.5rem, 10vw, 9.5rem); line-height: 0.95; }
+.present-close__band { display: block; width: min(100%, 46rem); height: max(6px, 0.45rem); margin: clamp(1.4rem, 3vh, 2.2rem) 0 clamp(2rem, 5vh, 3.4rem); background: var(--orange); transform-origin: 0 50%; }
+.present-close__partners { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 2.4rem; list-style: none; margin: 0 0 clamp(1.6rem, 4vh, 2.6rem); font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 1.7vw, 1.7rem); letter-spacing: -0.02em; color: var(--text-primary); }
+.present-close__partners b { color: var(--orange); font-weight: inherit; }
+.present-close__note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 0; max-width: 60rem; color: var(--text-secondary); font-size: var(--fs-small); }
+.present-close__note .chip { flex: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .present-close__band { animation: present-close-band linear both; animation-timeline: view(); animation-range: entry 100% cover 50%; }
+  }
+}
+@keyframes present-close-band { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ───────── 3D stage container + loader ───────── */
+.stage3d { position: relative; overflow: hidden; background: var(--scene-bg); isolation: isolate; }
+.stage3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; }
+.stage3d__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
+.stage3d.is-fallback .stage3d__poster { opacity: 1; }
+.stage3d__hud { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.stage3d__hud > * { pointer-events: auto; }
+.loader {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; align-content: center; gap: 0.9rem;
+  background: var(--scene-bg); transition: opacity 0.7s var(--ease-out), visibility 0.7s;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+/* Hero loaders: the headline sits bottom-left over the canvas, so keep the ring where the robot appears. */
+@media (min-width: 900px) { .hero__bg > .loader { padding-left: 42%; } }
+.loader__ring { width: 64px; height: 64px; }
+.loader__ring circle { fill: none; stroke-width: 2; }
+.loader__ring .track { stroke: var(--border-subtle); }
+.loader__ring .bar { stroke: var(--orange); stroke-linecap: round; stroke-dasharray: 176; stroke-dashoffset: 176; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.25s; }
+.loader__label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.loader__pct { color: var(--orange); }
+
+/* HUD primitives for 3D overlays */
+.hud-panel {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--text-secondary);
+  background: rgba(9, 12, 15, 0.62); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 103, 0, 0.14); border-radius: 6px; padding: 0.6rem 0.75rem;
+}
+.hud-panel b { color: var(--text-primary); font-weight: 500; }
+.hud-line { height: 1px; background: var(--grad-hairline); opacity: 0.6; margin: 0.4rem 0; }
+
+/* ───────── media frames ───────── */
+.media-frame { position: relative; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--border-subtle); background: var(--surface); }
+.media-frame img, .media-frame video { width: 100%; height: 100%; object-fit: cover; }
+.media-frame figcaption, .caption { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; color: var(--text-muted); padding: 0.6rem 0.8rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.media-frame--phone { aspect-ratio: 9 / 16; max-width: 340px; border-radius: 1.4rem; }
+
+/* ───────── decorative layers ───────── */
+.bg-dots { background-image: var(--dot-grid); background-size: 40px 40px; }
+.bg-scanlines { background-image: repeating-linear-gradient(0deg, rgba(241, 243, 243, 0.015) 0 2px, transparent 2px 4px); } /* neutral */
+.hairline { height: 1px; background: var(--grad-hairline); border: 0; margin: 0; }
+.glass { background: rgba(16, 22, 27, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 103, 0, 0.1); }
+/* Colour glow orbs are retired (no colour gradients): .orb elements render nothing. */
+.orb { display: none; position: absolute; border-radius: 50%; pointer-events: none; }
+.orb--orange, .orb--teal { display: none; }
+@keyframes float-orb { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, -40px); } }
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } }

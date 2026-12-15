@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Robot lab (dev only) · HNNA</title>
+    <meta name="description" content="Dev tool: pose the real G1 + Dex3, try looks and shots, copy pose JSON." />
+    <meta name="robots" content="noindex" />
+    <!-- hnna:head -->
+    <style>
+      body { margin: 0; overflow: hidden; }
+      #lab { position: fixed; inset: 0 360px 0 0; }
+      #panel { position: fixed; top: 0; right: 0; bottom: 0; width: 360px; overflow: auto; padding: 1rem; background: var(--surface); border-left: 1px solid var(--border-subtle); font-size: 0.8rem; }
+      #panel h3 { font-size: 0.8rem; font-family: var(--font-mono); color: var(--orange); margin: 1rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.1em; }
+      #panel label { display: grid; grid-template-columns: 1fr 120px 44px; gap: 0.4rem; align-items: center; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary); }
+      #panel select, #panel button { background: var(--surface-elevated); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem 0.5rem; font: inherit; }
+      .row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.3rem 0; }
+      @media (max-width: 800px) { #lab { inset: 0 0 50vh 0; } #panel { top: 50vh; width: 100%; } }
+    </style>
+  </head>
+  <body data-page="dev">
+    <div id="lab"></div>
+    <aside id="panel"></aside>
+    <script type="module" src="./robot-lab.ts"></script>
+  </body>
+</html>

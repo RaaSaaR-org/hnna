@@ -1,0 +1,7 @@
+/* Shared design system entry. Import once per page via src/shared/index.ts (initSite). */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './motion.css';
+@import './present.css';

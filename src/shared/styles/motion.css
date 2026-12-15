@@ -1,0 +1,33 @@
+/* Initial states for scroll reveals. Only applied when JS runs (html.js) and motion is allowed;
+   motion.ts animates them in with GSAP ScrollTrigger. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal]:not(.is-revealed) { opacity: 0; }
+  html.js [data-reveal-stagger]:not(.is-revealed) > * { opacity: 0; }
+  html.js [data-split]:not(.is-revealed) { opacity: 0; }
+  /* Failsafe: if motion.ts never runs (chunk blocked, slow 3D bundle, script error), show the content after 2.5 s.
+     motion.ts sets html.motion-ready first thing, which switches this off before GSAP takes over. */
+  html.js:not(.motion-ready) [data-reveal]:not(.is-revealed),
+  html.js:not(.motion-ready) [data-split]:not(.is-revealed),
+  html.js:not(.motion-ready) [data-reveal-stagger]:not(.is-revealed) > * { animation: hnna-failsafe 0s 2.5s forwards; }
+}
+@keyframes hnna-failsafe { to { opacity: 1; } }
+[data-split] .split-word { display: inline-block; white-space: nowrap; }
+[data-split] .split-char { display: inline-block; will-change: transform, opacity, filter; }
+
+/* CSS keyframes from emai.dev globals.css (usable without GSAP) */
+@keyframes text-reveal { from { opacity: 0; transform: translateY(30px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes count-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes wordmark-breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } } /* no colour glow */
+@keyframes glow-border { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@keyframes pulse-slow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes scan-sweep { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.anim-breath { animation: wordmark-breath 6s ease-in-out infinite; }
+.anim-pulse { animation: pulse-slow 4s ease-in-out infinite; }
+.scan-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scan-sweep::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--orange); opacity: 0.35; animation: scan-line 4s linear infinite; } /* thin solid line, no colour gradient */
+@keyframes scan-line { from { top: 0; } to { top: 100%; } }
+/* Sections far off screen (motion.ts toggles .is-offscreen) stop their infinite CSS loops: saves main-thread style recalcs. */
+.is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

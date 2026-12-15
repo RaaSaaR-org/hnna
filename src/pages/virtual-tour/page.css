@@ -1,0 +1,508 @@
+/* Visit the robot online · page styles (scoped: .vt-*) */
+
+/* ───────── stage ───────── */
+.vt-hero { position: relative; padding-top: var(--header-h); background: var(--base); --vt-edge: max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter))); }
+.vt-frame { position: relative; height: calc(100svh - var(--header-h)); min-height: 35rem; overflow: hidden; isolation: isolate; }
+.vt-stage { position: absolute; inset: 0; --scene-bg: #0b0f13; }
+.vt-stage canvas { cursor: grab; outline: none; }
+.vt-hero.is-dragging .vt-stage canvas { cursor: grabbing; }
+.vt-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--orange); }
+.vt-vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(9, 12, 15, 0.78) 0%, rgba(9, 12, 15, 0.25) 22%, transparent 38%),
+    linear-gradient(0deg, rgba(9, 12, 15, 0.86) 0%, rgba(9, 12, 15, 0.3) 18%, transparent 32%),
+    radial-gradient(130% 100% at 50% 50%, transparent 60%, rgba(9, 12, 15, 0.5) 100%);
+}
+.vt-hero[data-current='photo'] .vt-vignette { opacity: 0.55; }
+/* robot's eye with the real recording on screen: a neutral scrim dims the 3D view around it */
+.vt-vignette::after { content: ''; position: absolute; inset: 0; background: rgba(9, 12, 15, 0.78); opacity: 0; transition: opacity 0.6s; }
+.vt-hero.is-cam .vt-vignette::after { opacity: 1; }
+
+/* headline: over the stage on wide screens, above it on phones */
+.vt-head { position: absolute; z-index: 4; top: calc(var(--header-h) + clamp(1rem, 3vh, 2rem)); left: var(--vt-edge); transform-origin: top left; max-width: min(36rem, 46vw); pointer-events: none; transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+.vt-head .eyebrow { margin-bottom: 0.5rem; }
+.vt-title { font-family: var(--font-display); font-size: clamp(2.1rem, 4.2vw, 3.6rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0; text-wrap: balance; }
+.vt-lead { margin: 0.75rem 0 0; color: var(--text-secondary); font-size: clamp(0.95rem, 1.2vw, 1.08rem); max-width: 30em; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+.vt-hero.is-intro .vt-head { opacity: 0.0; transform: translateY(-8px); }
+/* the intro's first beat keeps the title on screen (small), so a first-time visitor knows where they are */
+.vt-hero.is-intro[data-intro-step='0'] .vt-head { opacity: 0.92; transform: scale(0.8); }
+/* ... but without the lead: over the bright roof truss of the hub photo it is unreadable; it returns with the live view */
+.vt-lead { transition: opacity 0.5s var(--ease-out); }
+@media (min-width: 761px) { .vt-hero.is-intro .vt-lead { opacity: 0; } }
+/* over the real photo / the head camera the headline would be a ghost: gone (it stays in the accessibility tree) */
+.vt-hero[data-current='photo'] .vt-head, .vt-hero[data-current='eye'] .vt-head, .vt-hero[data-current='top'] .vt-head { opacity: 0; transform: translateY(-8px); }
+.vt-hero.has-card .vt-head { opacity: 0.5; }
+
+/* chips + credit */
+.vt-tags { position: absolute; z-index: 3; left: var(--vt-edge); bottom: calc(var(--hud-h, 8.5rem) + 0.6rem); display: flex; gap: 0.5rem; flex-wrap: wrap; pointer-events: none; transition: opacity 0.4s; }
+.vt-tags .chip { background: rgba(9, 12, 15, 0.7); backdrop-filter: blur(6px); }
+/* the credit stays in the right column (two lines), clear of the robot's feet in the station / aisle frames */
+.vt-credit { position: absolute; z-index: 3; right: var(--vt-edge); bottom: calc(var(--hud-h, 8.5rem) + 0.6rem); max-width: min(30rem, 34vw); margin: 0; padding: 0.3rem 0.6rem; border-radius: 6px; background: rgba(9, 12, 15, 0.74); font-size: 0.64rem; line-height: 1.45; letter-spacing: 0.06em; color: var(--text-secondary); pointer-events: none; text-align: right; text-wrap: balance; }
+html.is-presenting .vt-credit { font-size: 0.72rem; }
+.vt-hero.is-intro .vt-tags { opacity: 0; }
+
+/* compact locator */
+.vt-mini { position: absolute; z-index: 4; top: clamp(1rem, 3vh, 2rem); right: var(--vt-edge); margin: 0; width: clamp(11.25rem, 17vw, 18rem); padding: 0.45rem 0.45rem 0.35rem; border-radius: 10px; background: rgba(9, 12, 15, 0.62); border: 1px solid rgba(255, 255, 255, 0.07); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+.vt-mini canvas { display: block; width: 100%; aspect-ratio: 1.54; }
+.vt-mini figcaption { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.25rem; }
+.vt-hero.is-live .vt-mini { opacity: 1; }
+/* robot's eye: the real head-camera recording takes the centre, the map steps aside */
+.vt-hero.is-live[data-current='eye'] .vt-mini { opacity: 0; }
+
+/* hotspots */
+.vt-hotspots { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.vt-hs {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0.45rem; padding: 0; margin: -11px 0 0 -11px;
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary);
+  opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; will-change: transform; pointer-events: none;
+}
+.vt-hs.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s; }
+.vt-hs.is-on.is-under:not(.is-open) { opacity: 0; pointer-events: none; }
+.vt-hs.is-under:not(.is-open) .vt-hs__label { display: none; }
+.vt-hs__dot { position: relative; flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; background: rgba(9, 12, 15, 0.55); border: 1.5px solid var(--orange); display: grid; place-items: center; transition: transform 0.2s var(--ease-out), background 0.2s; }
+.vt-hs__dot::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--orange); }
+.vt-hs__dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid var(--orange); opacity: 0; animation: vt-ping 2.4s var(--ease-out) infinite; }
+.vt-hs__label { padding: 0.22rem 0.5rem; border-radius: 5px; background: rgba(9, 12, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); white-space: nowrap; opacity: 0.85; transition: opacity 0.25s, transform 0.25s var(--ease-out), border-color 0.25s; }
+.vt-hs:hover .vt-hs__label, .vt-hs.is-open .vt-hs__label { border-color: rgba(255, 103, 0, 0.6); }
+.vt-hs:hover .vt-hs__label, .vt-hs:focus-visible .vt-hs__label, .vt-hs.is-open .vt-hs__label { opacity: 1; }
+.vt-hs:hover .vt-hs__dot, .vt-hs.is-open .vt-hs__dot { transform: scale(1.15); background: var(--orange); }
+.vt-hs:hover .vt-hs__dot::before, .vt-hs.is-open .vt-hs__dot::before { background: var(--on-orange); }
+.vt-hs.is-open .vt-hs__dot::before { background: #fff; }
+.vt-hs:focus-visible { outline: none; }
+.vt-hs:focus-visible .vt-hs__dot { outline: 2px solid #fff; outline-offset: 3px; }
+.vt-hs[data-hs='pano'] .vt-hs__dot, .vt-hs[data-hs='station'] .vt-hs__dot { border-color: var(--teal); }
+.vt-hs[data-hs='pano'] .vt-hs__dot::before, .vt-hs[data-hs='station'] .vt-hs__dot::before { background: var(--teal); }
+.vt-hs[data-hs='pano'] .vt-hs__dot::after, .vt-hs[data-hs='station'] .vt-hs__dot::after { border-color: var(--teal); }
+.vt-hero.is-dragging .vt-hs { pointer-events: none; }
+/* top view: neighbouring tour capture spots on the blueprint (labels only, not interactive) */
+.vt-pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0.4rem; margin: -6px 0 0 -6px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s; will-change: transform; pointer-events: none; }
+.vt-pin.is-on { opacity: 1; visibility: visible; transition: opacity 0.5s; }
+.vt-pin i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(169, 179, 187, 0.8); background: rgba(9, 12, 15, 0.6); }
+.vt-pin span { padding: 0.18rem 0.45rem; border-radius: 5px; background: rgba(9, 12, 15, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); }
+html.is-presenting .vt-pin { font-size: 0.7rem; }
+@keyframes vt-ping { 0% { transform: scale(0.6); opacity: 0.8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+
+/* info card */
+.vt-card {
+  position: absolute; z-index: 5; right: var(--vt-edge); top: calc(clamp(1rem, 3vh, 2rem) + clamp(11.25rem, 17vw, 18rem) / 1.54 + 3.2rem); width: min(24rem, calc(100% - 2 * var(--gutter)));
+  padding: 1.05rem 1.15rem 1.1rem; border-radius: 12px; font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 0; color: var(--text-secondary);
+  background: rgba(9, 12, 15, 0.82); border-color: rgba(255, 103, 0, 0.28); box-shadow: var(--shadow-large);
+  animation: vt-card-in 0.4s var(--ease-out);
+}
+.vt-card[hidden] { display: none; }
+.vt-card__eyebrow { margin: 0 0 0.35rem; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
+.vt-card__title { margin: 0 2rem 0.5rem 0; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.2; color: var(--text-primary); letter-spacing: -0.01em; }
+.vt-card__text { margin: 0 0 0.75rem; line-height: 1.55; }
+.vt-card__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.vt-card__cta { margin-top: 0.85rem; }
+.vt-card__close { position: absolute; top: 0.55rem; right: 0.6rem; width: 1.875rem; height: 1.875rem; border-radius: 50%; font-size: 1.2rem; line-height: 1; color: var(--text-muted); display: grid; place-items: center; }
+.vt-card__close:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+@keyframes vt-card-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* intro */
+.vt-intro { position: absolute; inset: 0; z-index: 6; pointer-events: none; display: grid; align-content: end; justify-items: center; padding: 0 var(--gutter) calc(var(--hud-h, 8.5rem) + 2.2rem); }
+.vt-intro[hidden] { display: none; }
+.vt-intro__steps { list-style: none; margin: 0 0 0.9rem; padding: 0; display: flex; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.vt-intro__steps li { padding: 0.28rem 0.6rem; border-radius: 999px; color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(9, 12, 15, 0.55); transition: color 0.4s, border-color 0.4s, background 0.4s; }
+.vt-intro__steps li.is-done { color: var(--text-secondary); }
+.vt-intro__steps li.is-active { color: #fff; border-color: var(--orange); background: rgba(255, 103, 0, 0.22); }
+/* solid neutral backing (inner span): the captions sit over the brightest part of the 360° photo (washed-out
+   projectors). The paragraph always reserves two lines, so the step chips above it never move */
+.vt-intro__caption { margin: 0; max-width: 34ch; min-height: calc(2.4em + 1.1rem); display: flex; align-items: flex-end; justify-content: center; text-align: center; font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; color: #fff; text-wrap: balance; opacity: 0; transform: translateY(10px); }
+.vt-intro__caption > span { display: block; padding: 0.5rem 1rem 0.6rem; border-radius: 12px; background: rgba(9, 12, 15, 0.62); }
+html.is-presenting .vt-intro__steps { font-size: 0.7rem; }
+.vt-intro__caption.is-in { animation: vt-cap-in 0.8s var(--ease-out) forwards; }
+@keyframes vt-cap-in { to { opacity: 1; transform: none; } }
+/* the last beat's payoff is the robot itself: caption and step chips clear the frame for the final ~1.8 s of the
+   glide, so the G1 is never seen behind a caption strip (the intro does not run under reduced motion) */
+@keyframes vt-cap-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .vt-hero[data-intro-step='2'] .vt-intro__caption.is-in { animation: vt-cap-in 0.8s var(--ease-out) forwards, vt-cap-out 0.5s 3.4s forwards; }
+  .vt-hero[data-intro-step='2'] .vt-intro__steps { animation: vt-cap-out 0.5s 3.4s forwards; }
+}
+@keyframes vt-tour-in { from { opacity: 0; transform: translateY(6px); } }
+.vt-intro__skip { position: absolute; right: var(--vt-edge); bottom: calc(var(--hud-h, 8.5rem) + 0.6rem); pointer-events: auto; background: rgba(9, 12, 15, 0.7); }
+.vt-intro__skip kbd { font-family: var(--font-mono); font-size: 0.62rem; padding: 0.05rem 0.3rem; border-radius: 3px; border: 1px solid var(--border); color: var(--text-muted); margin-left: 0.35rem; }
+.vt-hero.is-intro .vt-credit { opacity: 0; }
+
+/* bottom HUD */
+.vt-hud {
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; padding: 0.9rem var(--vt-edge) max(1.1rem, env(safe-area-inset-bottom));
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; flex-wrap: wrap;
+  transition: opacity 0.5s, transform 0.5s var(--ease-out);
+}
+.vt-hero:not(.is-ready) .vt-hud, .vt-hero.is-intro .vt-hud { opacity: 0.0; transform: translateY(12px); pointer-events: none; }
+.vt-views { display: grid; gap: 0.5rem; min-width: 0; }
+.vt-hint { margin: 0; font-size: 0.68rem; letter-spacing: 0.05em; color: var(--text-muted); }
+html.is-presenting .vt-hint, html.is-presenting .vt-caption, html.is-presenting .vt-hs__label { font-size: 0.78rem; }
+html.is-presenting .vt-hint { color: var(--text-secondary); }
+.vt-hint [data-view-hint] { color: var(--text-secondary); }
+.vt-console {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto auto; grid-template-areas: 'mode mode play tour intro full' 'look look cap cap cap cap'; align-items: center; gap: 0.5rem;
+  width: 28rem; max-width: 100%; padding: 0.5rem; border-radius: 14px; background: rgba(9, 12, 15, 0.66); border: 1px solid rgba(255, 103, 0, 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.vt-console > .vt-seg:not(.vt-seg--look) { grid-area: mode; justify-self: start; }
+.vt-console > .vt-play { grid-area: play; justify-self: start; }
+.vt-console > [data-replay-intro] { grid-area: intro; }
+.vt-console > [data-tour] { grid-area: tour; }
+.vt-icon[aria-pressed='true'] { color: var(--on-orange); background: var(--orange); border-color: var(--orange); }
+
+/* guided tour caption: top centre (the headline steps aside while it runs) */
+.vt-hero.is-touring .vt-head { opacity: 0; transform: translateY(-8px); }
+.vt-tourcap { position: absolute; z-index: 6; top: clamp(1rem, 3vh, 2rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(40rem, 50vw); display: grid; justify-items: center; gap: 0.45rem; padding: 0.7rem 1.1rem 0.75rem; border-radius: 12px; background: rgba(9, 12, 15, 0.78); border: 1px solid rgba(255, 103, 0, 0.3); text-align: center; animation: vt-card-in 0.4s var(--ease-out); }
+.vt-tourcap[hidden] { display: none; }
+.vt-tourcap__step { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); }
+.vt-tourcap__text { margin: 0; font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.4rem); line-height: 1.25; letter-spacing: -0.015em; color: var(--text-primary); text-wrap: balance; }
+.vt-tourcap__text.is-in { animation: vt-tour-in 0.6s var(--ease-out) both; }
+.vt-tourcap__cta { margin-top: 0.15rem; animation: vt-tour-in 0.6s var(--ease-out) both; }
+.vt-tourcap__cta[hidden] { display: none; }
+.vt-tourcap__stop { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 0.15rem 0.4rem; border-radius: 5px; }
+.vt-tourcap__stop:hover { color: var(--text-primary); }
+.vt-tourcap__stop kbd { font-family: var(--font-mono); font-size: 0.58rem; padding: 0.02rem 0.28rem; border-radius: 3px; border: 1px solid var(--border); margin-left: 0.3rem; }
+.vt-console > [data-fullscreen] { grid-area: full; }
+.vt-console > .vt-seg--look { grid-area: look; justify-self: start; }
+.vt-console > .vt-caption { grid-area: cap; justify-self: end; text-align: right; }
+
+.vt-seg { display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 10px; background: rgba(9, 12, 15, 0.66); border: 1px solid var(--border-subtle); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.vt-seg button { padding: 0.45rem 0.7rem; border-radius: 7px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em; color: var(--text-secondary); white-space: nowrap; transition: background 0.2s, color 0.2s; display: inline-flex; align-items: center; gap: 0.45rem; }
+.vt-seg button:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+.vt-seg button[aria-pressed='true'] { background: var(--orange); color: var(--on-orange); }
+.vt-seg button i { font-style: normal; font-size: 0.6rem; width: 1.3em; height: 1.3em; border-radius: 3px; display: inline-grid; place-items: center; border: 1px solid currentColor; opacity: 0.55; }
+.vt-seg--views { padding: 4px; border-radius: 12px; }
+.vt-seg--views .vt-s { display: none; }
+.vt-seg--views button { padding: 0.6rem 0.85rem; font-size: 0.74rem; }
+.vt-console .vt-seg { background: rgba(0, 0, 0, 0.3); backdrop-filter: none; }
+
+.vt-play { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--orange); color: var(--on-orange); display: grid; place-items: center; transition: transform 0.2s var(--ease-out), box-shadow 0.3s, background 0.2s; }
+.vt-play:hover { background: var(--orange-400); box-shadow: 0 0 0 6px var(--orange-bg); transform: scale(1.05); }
+.vt-play svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.vt-play .i-play, .vt-play.is-paused .i-pause { display: none; }
+.vt-play.is-paused .i-play { display: block; }
+.vt-caption { margin: 0; min-width: 0; font-size: 0.62rem; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.vt-caption > span { display: none; }
+.vt-caption[data-state='idle'] .vt-caption__idle, .vt-caption[data-state='replay'] .vt-caption__replay, .vt-caption[data-state='loading'] .vt-caption__loading, .vt-caption[data-state='error'] .vt-caption__error { display: inline; }
+.vt-caption__idle { color: var(--warning); }
+.vt-caption__replay { color: var(--teal); }
+.vt-caption__t, .vt-caption__replay > span[lang] { white-space: nowrap; }
+/* SI unit stays a lowercase s */
+.vt-caption__t { text-transform: none; }
+/* replay: the arms move through the labels, so only the dots stay (labels on hover / focus / open) */
+.vt-hero.is-replay .vt-hs:not(.is-open):not(:hover):not(:focus-visible) .vt-hs__label { opacity: 0; }
+/* ... and the dots that would ride on the moving hands and pelvis like tracking markers go too (head + station stay) */
+.vt-hero.is-replay .vt-hs[data-hs='hands']:not(.is-open), .vt-hero.is-replay .vt-hs[data-hs='body']:not(.is-open) { opacity: 0; pointer-events: none; }
+.vt-caption__error { color: var(--error); }
+.vt-icon { flex: none; width: 2.375rem; height: 2.375rem; border-radius: 9px; display: grid; place-items: center; color: var(--text-secondary); border: 1px solid var(--border-subtle); background: rgba(0, 0, 0, 0.3); transition: color 0.2s, border-color 0.2s; }
+.vt-icon:hover { color: var(--text-primary); border-color: var(--border); }
+.vt-icon svg { width: 1.125rem; height: 1.125rem; }
+
+/* photo slider */
+.vt-photo {
+  position: absolute; z-index: 5; left: var(--vt-edge); bottom: calc(var(--hud-h, 8.5rem) + 0.6rem); width: min(35rem, calc(100% - 2 * var(--gutter)));
+  padding: 0.75rem 0.9rem; border-radius: 12px; display: grid; gap: 0.6rem; background: rgba(9, 12, 15, 0.74); animation: vt-card-in 0.4s var(--ease-out);
+}
+.vt-photo[hidden] { display: none; }
+.vt-photo__row { display: flex; align-items: center; gap: 0.7rem; }
+.vt-photo__row--meta { align-items: flex-start; justify-content: space-between; }
+.vt-photo__end { flex: none; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); padding: 0.3rem 0.45rem; border-radius: 5px; }
+.vt-photo__end:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+.vt-photo__slider { flex: 1; display: flex; }
+.vt-photo__slider input { --p: 100%; width: 100%; height: 28px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.vt-photo__slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--orange) var(--p), rgba(255, 255, 255, 0.14) var(--p)); }
+.vt-photo__slider input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--orange) var(--p), rgba(255, 255, 255, 0.14) var(--p)); }
+.vt-photo__slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 0 0 5px rgba(255, 103, 0, 0.2); }
+.vt-photo__slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 0 0 5px rgba(255, 103, 0, 0.2); }
+.vt-photo__slider input:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
+.vt-photo__pct { flex: none; width: 3.2em; text-align: right; font-size: 0.75rem; color: var(--text-primary); }
+.vt-photo__note { margin: 0; font-family: var(--font-body); font-size: 0.8rem; line-height: 1.45; letter-spacing: 0; color: var(--text-secondary); max-width: 42ch; }
+.vt-photo__note b { color: var(--warning); font-weight: 500; }
+.vt-toggle { flex: none; display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); padding: 0.35rem 0.6rem; border-radius: 999px; border: 1px solid var(--border-subtle); }
+.vt-toggle__dot { width: 1.625rem; height: 0.875rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); position: relative; transition: background 0.2s; }
+.vt-toggle__dot::after { content: ''; position: absolute; top: 0.125rem; left: 0.125rem; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--text-secondary); transition: transform 0.2s var(--ease-out), background 0.2s; }
+.vt-toggle[aria-pressed='true'] { color: var(--text-primary); }
+.vt-toggle[aria-pressed='true'] .vt-toggle__dot { background: var(--orange); }
+.vt-toggle[aria-pressed='true'] .vt-toggle__dot::after { transform: translateX(0.75rem); background: #fff; }
+/* photo vs 3D: the chip would collide with the photo bar (whose note says what is modelled); the ZeMA credit and the
+   partner-approval note stay on screen */
+.vt-hero[data-current='photo'] .vt-tags { opacity: 0.0; }
+/* tablet portrait / small windows: the bar ends before the credit column, so the partner-approval note stays legible */
+@media (min-width: 761px) and (max-width: 999px) {
+  .vt-photo { width: min(35rem, calc(100% - 2 * var(--vt-edge) - min(30rem, 34vw) - 1rem)); }
+}
+
+/* robot's-eye viewfinder */
+.vt-eyecam { position: absolute; inset: clamp(5.5rem, 12vh, 7rem) clamp(1.5rem, 6vw, 6rem) calc(var(--hud-h, 8.5rem) + 3rem); z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+.vt-hero[data-current='eye'] .vt-eyecam { opacity: 1; }
+.vt-eyecam__c { position: absolute; width: 2.125rem; height: 2.125rem; border: 0 solid rgba(255, 255, 255, 0.75); }
+.vt-eyecam__c--tl { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
+.vt-eyecam__c--tr { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
+.vt-eyecam__c--bl { left: 0; bottom: 0; border-left-width: 2px; border-bottom-width: 2px; }
+.vt-eyecam__c--br { right: 0; bottom: 0; border-right-width: 2px; border-bottom-width: 2px; }
+.vt-eyecam__label { position: absolute; left: 0; bottom: -1.9rem; margin: 0; font-size: 0.64rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 6px #000; display: flex; align-items: center; gap: 0.5rem; }
+.vt-eyecam__rec { width: 8px; height: 8px; border-radius: 50%; background: var(--error); animation: anim-blink 1.6s steps(2) infinite; }
+@keyframes anim-blink { 50% { opacity: 0.2; } }
+.vt-hero[data-current='eye'] .vt-tags, .vt-hero[data-current='eye'] .vt-credit { opacity: 0; }
+
+/* real head-camera recording (replay mode: small, bottom left; robot's eye: large, inside the viewfinder) */
+.vt-headcam { position: absolute; z-index: 3; left: var(--vt-edge); bottom: calc(var(--hud-h, 8.5rem) + 2.9rem); width: clamp(13rem, 16vw, 19rem); margin: 0; padding: 0.4rem; border-radius: 10px; background: rgba(9, 12, 15, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); animation: vt-card-in 0.4s var(--ease-out); }
+.vt-headcam[hidden], .vt-hero[data-current='photo'] .vt-headcam { display: none; }
+.vt-headcam .vt-eyecam__c { width: 0.9rem; height: 0.9rem; border-color: var(--orange); z-index: 1; }
+.vt-headcam .vt-eyecam__c--tl { left: -1px; top: -1px; }
+.vt-headcam .vt-eyecam__c--tr { right: -1px; top: -1px; left: auto; }
+.vt-headcam .vt-eyecam__c--bl { left: -1px; bottom: -1px; top: auto; }
+.vt-headcam .vt-eyecam__c--br { right: -1px; bottom: -1px; left: auto; top: auto; }
+.vt-headcam__media { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #000; }
+.vt-headcam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vt-headcam__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; white-space: nowrap; gap: 0.4rem; }
+.vt-headcam__play svg { width: 1em; height: 1em; }
+.vt-headcam.is-idle .vt-headcam__play { display: inline-flex; }
+.vt-headcam.is-idle video { opacity: 0.55; }
+.vt-headcam__cap { display: flex; align-items: center; gap: 0.3rem 0.5rem; flex-wrap: wrap; margin: 0.45rem 0.1rem 0.05rem; font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+.vt-headcam__cap .chip { font-size: 0.6rem; }
+/* small replay card (13rem at its narrowest): each honesty chip fits on its own row with a tighter tracking; should a
+   font still run wide, the chip wraps inside the card instead of overflowing it */
+.vt-hero:not([data-current='eye']) .vt-headcam__cap { row-gap: 0.2rem; }
+.vt-hero:not([data-current='eye']) .vt-headcam__cap .chip { max-width: 100%; padding: 0.14rem 0.4rem; letter-spacing: 0; white-space: normal; }
+/* short screens: the episode line goes (the video's label names it), so the bottom-anchored card stays clear of the lead */
+@media (max-height: 800px) { .vt-hero:not([data-current='eye']) .vt-headcam__meta { display: none; } }
+/* robot's eye: the real recording large and centred inside the viewfinder (16:9 crop of the 4:3 stream); its height
+   is what is left of the frame between the viewfinder's top inset, the HUD and the card's own caption */
+.vt-hero[data-current='eye'] .vt-headcam {
+  left: 0; right: 0; margin-inline: auto; top: calc(clamp(5.5rem, 12vh, 7rem) + 1.1rem); bottom: auto; padding: 0.5rem;
+  width: min(calc(100% - 2 * clamp(1.5rem, 6vw, 6rem) - 4rem), calc((100svh - var(--header-h) - clamp(5.5rem, 12vh, 7rem) - var(--hud-h, 8.5rem) - 8.3rem) * 16 / 9));
+  animation: vt-cam-in 0.7s var(--ease-out);
+}
+.vt-hero[data-current='eye'] .vt-headcam__media { aspect-ratio: 16 / 9; }
+/* guided tour: its two-line caption sits top centre, so the recording starts 3rem lower (and 3rem shorter) */
+@media (min-width: 761px) {
+  .vt-hero.is-touring[data-current='eye'] .vt-headcam {
+    top: calc(clamp(5.5rem, 12vh, 7rem) + 4.1rem);
+    width: min(calc(100% - 2 * clamp(1.5rem, 6vw, 6rem) - 4rem), calc((100svh - var(--header-h) - clamp(5.5rem, 12vh, 7rem) - var(--hud-h, 8.5rem) - 11.3rem) * 16 / 9));
+  }
+}
+.vt-hero[data-current='eye'] .vt-headcam__cap { font-size: 0.7rem; }
+@keyframes vt-cam-in { from { opacity: 0; transform: scale(0.94); } }
+
+/* photo | 3D: one solid orange line, hard stop (the photo is cut in the shader at the same x) */
+.vt-wipe { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; display: none; }
+.vt-wipe.is-on { display: block; animation: vt-fade-in 0.3s var(--ease-out); }
+.vt-wipe__line { position: absolute; inset: 0; transform: translateX(calc(var(--wipe, 1) * 100%)); will-change: transform; }
+.vt-wipe__line::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--orange); }
+.vt-wipe__handle { position: absolute; top: 40%; left: 0; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border-radius: 50%; background: var(--orange); color: var(--on-orange); display: grid; place-items: center; pointer-events: auto; cursor: ew-resize; touch-action: none; transition: transform 0.2s var(--ease-out); }
+.vt-wipe__handle:hover, .vt-hero.is-wiping .vt-wipe__handle { transform: scale(1.08); }
+.vt-wipe__handle svg { width: 1.25rem; height: 1.25rem; }
+.vt-wipe__tag { position: absolute; top: calc(40% + 2rem); padding: 0.25rem 0.55rem; border-radius: 5px; background: rgba(9, 12, 15, 0.8); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); white-space: nowrap; }
+.vt-wipe__tag--l { right: calc(100% + 0.7rem); }
+.vt-wipe__tag--r { left: 0.7rem; }
+@keyframes vt-fade-in { from { opacity: 0; } }
+
+/* fullscreen / pseudo fullscreen */
+.vt-hero.is-full, .vt-hero:fullscreen { padding-top: 0; background: #000; }
+.vt-hero:fullscreen .vt-frame, .vt-hero.is-pseudo-full .vt-frame { height: 100%; max-height: none; min-height: 0; }
+.vt-hero:fullscreen .vt-head, .vt-hero.is-pseudo-full .vt-head { top: clamp(1rem, 3vh, 2rem); }
+.vt-hero.is-pseudo-full { position: fixed; inset: 0; z-index: 200; padding-top: 0; height: 100dvh; }
+.vt-hero:fullscreen .vt-stage canvas, .vt-hero.is-pseudo-full .vt-stage canvas { touch-action: none; }
+.vt-hero:fullscreen [data-fullscreen], .vt-hero.is-pseudo-full [data-fullscreen] { color: var(--orange); border-color: var(--orange); }
+/* real fullscreen also sets aria-pressed (orange fill): the icon must not be orange on orange */
+.vt-hero:fullscreen [data-fullscreen][aria-pressed='true'], .vt-hero.is-pseudo-full [data-fullscreen][aria-pressed='true'] { color: var(--on-orange); }
+
+/* fallback (no WebGL2) */
+.vt-fallback-note { display: none; }
+.vt-hero.is-fallback .vt-fallback-note { display: block; position: absolute; z-index: 3; left: var(--gutter); bottom: 1rem; margin: 0; font-size: 0.66rem; letter-spacing: 0.06em; color: var(--text-secondary); padding: 0.35rem 0.6rem; border-radius: 6px; background: rgba(9, 12, 15, 0.75); }
+.vt-locator.is-fallback .vt-legend > span:not(.chip) { display: none; }
+.vt-hero.is-fallback .vt-hud, .vt-hero.is-fallback .vt-mini, .vt-hero.is-fallback .vt-tags { display: none; }
+.vt-hero.is-fallback .vt-frame { max-height: 47.5rem; }
+.vt-hero.is-fallback .vt-credit { bottom: 1rem; }
+@media (max-width: 760px) { .vt-hero.is-fallback .vt-fallback-note { position: static; order: 4; margin: 0.6rem var(--gutter) 0; } }
+
+/* ───────── where it stands ───────── */
+.vt-where__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.vt-where__text h2 { margin: 0 0 1rem; }
+.vt-facts { margin: 1.5rem 0 1.75rem; display: grid; gap: 0; border-top: 1px solid var(--border-subtle); }
+.vt-facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border-subtle); }
+.vt-facts dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.15rem; }
+.vt-facts dd { margin: 0; color: var(--text-primary); font-size: 0.95rem; }
+html.is-presenting .vt-facts { margin: 1rem 0 1.25rem; }
+html.is-presenting .vt-facts > div { padding: 0.5rem 0; }
+.vt-locator { margin: 0; padding: 0.75rem; }
+.vt-locator__canvas { position: relative; aspect-ratio: 1.54; border-radius: 8px; overflow: hidden; background: #0d1318; }
+.vt-locator__canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vt-locator__fallback { width: 100%; height: 100%; object-fit: cover; }
+.vt-locator.is-fallback canvas { display: none; }
+.vt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; padding: 0.75rem 0.25rem 0.1rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+.vt-legend > span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.vt-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+.vt-legend__pin { background: var(--orange); border: 1.5px solid #fff; }
+.vt-legend__near { border: 1.5px solid var(--teal); background: rgba(45, 212, 191, 0.35); }
+.vt-legend__cap { border: 1.5px solid rgba(169, 179, 187, 0.6); }
+.vt-legend i.vt-legend__cone { width: 14px; height: 14px; border-radius: 0; background: var(--teal); opacity: 0.8; clip-path: polygon(0 50%, 100% 8%, 100% 92%); }
+.vt-legend .chip { margin-left: auto; }
+
+/* ───────── photo vs reconstruction ───────── */
+.vt-compare__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.vt-compare h2 { margin: 0 0 1rem; }
+.vt-compare__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+.vt-compare__fig { margin: 0; }
+/* before / after: the photo is clipped with a hard stop at the line (no crossfade) */
+.vt-ba__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b0f13; --p: 50%; }
+.vt-ba__pics, .vt-ba__pics img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vt-ba__pics img { object-fit: cover; display: block; }
+.vt-ba__top { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+/* the line rides on a full-width layer moved with a transform (no layout work, no layout shift) */
+.vt-ba__line { position: absolute; inset: 0; transform: translateX(var(--p)); pointer-events: none; will-change: transform; }
+.vt-ba__line::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--orange); }
+.vt-ba__knob { position: absolute; top: 50%; left: 0; width: 2.6rem; height: 2.6rem; transform: translate(-50%, -50%); border-radius: 50%; background: var(--orange); color: var(--on-orange); display: grid; place-items: center; transition: transform 0.2s var(--ease-out); }
+.vt-ba__knob svg { width: 1.2rem; height: 1.2rem; }
+.vt-ba__frame:hover .vt-ba__knob { transform: translate(-50%, -50%) scale(1.08); }
+.vt-ba__tag { position: absolute; top: 0.7rem; padding: 0.25rem 0.55rem; border-radius: 5px; background: rgba(9, 12, 15, 0.8); font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); pointer-events: none; white-space: nowrap; }
+.vt-ba__tag--l { left: 0.7rem; }
+.vt-ba__tag--r { right: 0.7rem; }
+/* a tag never sits over the other half: it fades while its own half is too narrow to hold it */
+.vt-ba__tag { transition: opacity 0.2s; }
+.vt-ba__frame.is-l-narrow .vt-ba__tag--l, .vt-ba__frame.is-r-narrow .vt-ba__tag--r { opacity: 0; }
+.vt-ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; -webkit-appearance: none; background: transparent; touch-action: pan-y; }
+.vt-ba__range::-webkit-slider-thumb { -webkit-appearance: none; width: 3rem; height: 100vh; }
+.vt-ba__frame:has(.vt-ba__range:focus-visible) { outline: 2px solid var(--orange); outline-offset: -2px; }
+.vt-compare__fig .caption { line-height: 1.5; }
+/* presenter stop: the before / after figure is the point of the slide, so it gets the larger column */
+@media (min-width: 901px) {
+  html.is-presenting .vt-compare__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  /* keeps the next section's image out of the bottom edge of this stop */
+  html.is-presenting .vt-compare { padding-bottom: calc(clamp(3rem, 7vw, 5rem) + 10vh); }
+}
+/* projector widths: the figure gets even more room (below 1280 px the text column would be too narrow for its chips) */
+@media (min-width: 1280px) {
+  html.is-presenting .vt-compare__grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); column-gap: clamp(2rem, 4vw, 3.25rem); }
+}
+
+/* ───────── how it was made ───────── */
+.vt-pipe { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; counter-reset: none; position: relative; }
+.vt-pipe::before { content: ''; position: absolute; left: 1.2rem; right: 1.2rem; top: 1.45rem; height: 1px; background: var(--border); }
+.vt-pipe__step { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 0 0.15rem; }
+.vt-pipe__no { width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); color: var(--orange); font-size: 0.78rem; position: relative; z-index: 1; }
+.vt-pipe__step:last-child .vt-pipe__no { border-color: var(--teal); color: var(--teal); }
+.vt-pipe__step h3 { margin: 0.4rem 0 0; font-size: 1.02rem; letter-spacing: -0.01em; }
+.vt-pipe__step p { margin: 0; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; flex: 1; }
+.vt-pipe__step .chip { align-self: flex-start; }
+.vt-how__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
+.vt-how__top .section__head { margin-bottom: 0; }
+.vt-how__fig { margin: 0; }
+.vt-how__fig img { display: block; aspect-ratio: 16 / 9; height: auto; }
+.vt-how__add { margin-top: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding: 1rem 1.25rem; }
+.vt-how__add p { margin: 0; color: var(--text-secondary); max-width: 80ch; }
+.vt-how__add b { color: var(--text-primary); font-weight: 500; }
+.vt-limits { margin-top: 2.5rem; padding: 1.4rem 1.5rem; border-radius: var(--radius-card); border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent); background: color-mix(in srgb, var(--warning) 4%, transparent); }
+.vt-limits h3 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--warning); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+.vt-limits ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; }
+.vt-limits li { position: relative; padding-left: 1.1rem; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.55; }
+.vt-limits li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
+.vt-limits b { color: var(--text-primary); font-weight: 500; }
+html.is-presenting .vt-limits li { font-size: 1rem; }
+/* presenter stop "Good to know": the box sits mid-frame with the "added by hand" card above it; the extra space
+   keeps the pipeline chips above and the next section below out of that frame (set before first paint) */
+html.is-presenting .vt-how__add { margin-top: calc(2rem + 12vh); }
+html.is-presenting .vt-how { padding-bottom: calc(var(--section-y) + 8vh); }
+
+/* ───────── next ───────── */
+.vt-next__title { margin: 0 0 0.6rem; font-size: var(--fs-h2); }
+.vt-next__lead { margin: 0 0 1.5rem; max-width: 62ch; }
+.vt-next__lead b { color: var(--text-primary); font-weight: 500; }
+.vt-next__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.vt-nextcard { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.25rem; }
+.vt-nextcard__media { position: relative; margin: -0.5rem -0.5rem 0.6rem; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--surface-elevated); }
+.vt-nextcard__media video, .vt-nextcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vt-nextcard__media .chip { position: absolute; left: 0.5rem; bottom: 0.5rem; background: rgba(9, 12, 15, 0.82); }
+.vt-nextcard h3 { margin: 0; font-size: 1.15rem; }
+.vt-nextcard p { margin: 0; }
+.vt-note { margin: 2rem 0 0; max-width: 110ch; line-height: 1.6; }
+
+/* ───────── responsive ───────── */
+@media (max-width: 1180px) {
+  .vt-pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.75rem; }
+  .vt-pipe::before { display: none; }
+}
+@media (max-width: 1080px) and (min-width: 761px) {
+  .vt-seg--views button { padding: 0.55rem 0.6rem; font-size: 0.7rem; }
+  .vt-seg--views button i { display: none; }
+  .vt-hint__drag { display: none; }
+}
+
+@media (max-width: 900px) {
+  .vt-where__grid, .vt-compare__grid, .vt-how__top { grid-template-columns: 1fr; }
+  .vt-limits ul { grid-template-columns: 1fr; }
+  .vt-next__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  /* phone: headline above the stage, view chips over its bottom edge, robot controls below it */
+  .vt-hero { padding-top: calc(var(--header-h) + 0.75rem); }
+  .vt-head { position: static; max-width: none; padding: 0 var(--gutter) 0.8rem; pointer-events: auto; }
+  .vt-hero[data-current] .vt-head { opacity: 1; transform: none; }
+  .vt-title { font-size: clamp(1.9rem, 8.6vw, 2.5rem); }
+  .vt-lead { font-size: 0.92rem; margin-top: 0.45rem; }
+  .vt-frame { --stage-h: max(380px, min(60svh, 540px)); height: auto; min-height: 0; max-height: none; overflow: visible; display: flex; flex-direction: column; }
+  .vt-stage { position: relative; inset: auto; height: var(--stage-h); flex: none; }
+  .vt-vignette, .vt-hotspots { bottom: auto; height: var(--stage-h); }
+  .vt-vignette { background: linear-gradient(0deg, rgba(9, 12, 15, 0.7) 0%, transparent 22%), linear-gradient(180deg, rgba(9, 12, 15, 0.45) 0%, transparent 14%); }
+  .vt-tags { top: 0.6rem; bottom: auto; left: 0.6rem; right: 0.6rem; }
+  .vt-tags .chip { white-space: normal; }
+  .vt-mini { display: none; }
+  .vt-credit { position: static; order: 5; max-width: none; text-align: left; padding: 0.75rem var(--gutter) 0; font-size: 0.6rem; background: none; border-radius: 0; color: var(--text-muted); }
+  .vt-hud { position: static; order: 3; display: block; padding: 0.7rem var(--gutter) 0; }
+  .vt-views { display: block; position: absolute; left: 0; right: 0; top: calc(var(--stage-h) - 3.25rem); padding: 0 0.6rem; z-index: 4; }
+  .vt-seg--views { display: flex; overflow-x: auto; scrollbar-width: none; max-width: 100%; width: max-content; margin: 0 auto; }
+  .vt-seg--views .vt-l { display: none; }
+  .vt-seg--views .vt-s { display: inline; }
+  .vt-seg--views::-webkit-scrollbar { display: none; }
+  .vt-seg--views button { padding: 0.55rem 0.65rem; font-size: 0.7rem; }
+  .vt-seg--views button i { display: none; }
+  .vt-hint { display: none; }
+  .vt-console { width: auto; gap: 0.45rem; padding: 0.45rem; }
+  .vt-card { left: 0.6rem; right: 0.6rem; width: auto; bottom: auto; top: calc(var(--stage-h) - 3.8rem); transform: translateY(-100%); max-height: calc(var(--stage-h) - 4.8rem); overflow: auto; font-size: 0.84rem; padding: 0.85rem 0.95rem; }
+  .vt-photo { position: static; order: 2; transform: none; width: auto; margin: 0.6rem var(--gutter) 0; }
+  .vt-photo__row--meta { flex-direction: column; gap: 0.5rem; }
+  .vt-intro { bottom: auto; height: var(--stage-h); align-content: end; padding: 0 1rem 3.4rem; }
+  .vt-intro__skip { bottom: 0.7rem; right: 0.7rem; }
+  .vt-intro__steps { font-size: 0.55rem; }
+  .vt-intro__caption { font-size: 1.1rem; }
+  /* phone: the HUD fades only; a transform would make it the containing block of the absolutely placed view
+     chips, which then jump while it transitions (layout shift at the end of the intro) */
+  .vt-hero:not(.is-ready) .vt-hud, .vt-hero.is-intro .vt-hud { transform: none; }
+  .vt-eyecam { inset: 3.4rem 1rem auto; height: calc(var(--stage-h) - 9.4rem); }
+  .vt-eyecam__label { font-size: 0.55rem; display: block; bottom: -1.6rem; }
+  .vt-eyecam__rec { display: inline-block; margin-right: 0.4rem; }
+  .vt-hs__label { font-size: 0.6rem; padding: 0.15rem 0.35rem; }
+  .vt-hs:not([data-hs='station']):not([data-hs='pano']):not(.is-open) .vt-hs__label { display: none; }
+  .vt-hs[data-hs='lidar'] { display: none; }
+  .vt-console > [data-tour], .vt-tourcap { display: none; }
+  .vt-console { grid-template-columns: auto auto minmax(0, 1fr) auto auto; grid-template-areas: 'mode mode play intro full' 'look look cap cap cap'; }
+  .vt-headcam { left: auto; right: 0.6rem; top: 3.1rem; bottom: auto; width: 44%; padding: 0.3rem; }
+  /* phone: the recording shows in the robot's-eye view only (full width there), never over an open card */
+  .vt-hero:not([data-current='eye']) .vt-headcam, .vt-hero:has(.vt-card:not([hidden])) .vt-headcam { display: none; }
+  .vt-hero[data-current='eye'] .vt-headcam { left: 1rem; right: 1rem; top: 3.4rem; width: auto; margin: 0; padding: 0.3rem; }
+  .vt-headcam__cap, .vt-hero[data-current='eye'] .vt-headcam__cap { font-size: 0.55rem; margin-top: 0.3rem; }
+  .vt-headcam__meta { display: none; }
+  .vt-headcam__play { font-size: 0.68rem; padding: 0.4rem 0.6rem; white-space: normal; text-align: center; width: max-content; max-width: 90%; }
+  .vt-wipe { bottom: auto; height: var(--stage-h); }
+  .vt-pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vt-facts > div { grid-template-columns: 6rem 1fr; }
+  .vt-legend .chip { margin-left: 0; }
+  /* compare tags: small enough that each half holds its own tag at the resting line */
+  .vt-ba__tag { top: 0.5rem; padding: 0.2rem 0.4rem; font-size: 0.56rem; letter-spacing: 0.06em; }
+  .vt-ba__tag--l { left: 0.5rem; }
+  .vt-ba__tag--r { right: 0.5rem; }
+  .vt-ba__knob { width: 2.1rem; height: 2.1rem; }
+  .vt-hero.is-pseudo-full { overflow: auto; }
+  .vt-hero.is-pseudo-full .vt-head { display: none; }
+  .vt-hero.is-pseudo-full .vt-frame { --stage-h: 72dvh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-hs__dot::after, .vt-eyecam__rec { animation: none; }
+  .vt-card, .vt-photo, .vt-headcam, .vt-hero[data-current='eye'] .vt-headcam, .vt-wipe.is-on, .vt-tourcap, .vt-tourcap__text.is-in, .vt-tourcap__cta { animation: none; }
+  .vt-vignette::after { transition: none; }
+  .vt-intro__caption.is-in { animation: none; opacity: 1; transform: none; }
+}
+
+/* next cards: solid hover border (no gradient border) */
+.vt-nextcard.glow-card::before { background: var(--orange); }

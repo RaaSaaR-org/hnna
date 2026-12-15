@@ -1,0 +1,50 @@
+/* Presenter mode (present.ts toggles html.is-presenting: key P or ?present). Big screen / projector only:
+   bigger type, less chrome, sections closer together. Nothing here applies outside presenter mode. */
+
+/* ~115 % type, capped by the viewport height so pinned / 100svh sections still fit (1440×900 -> 18.4px,
+   1920×1080 -> 22.1px, 2560×1440 -> 27.6px). Below 1280px wide (narrow windows, phones) the size stays as is. */
+html.is-presenting { font-size: max(var(--root-fs), min(calc(var(--root-fs) * 1.15), 2.05vh)); --section-y: clamp(4rem, 8vw, 6.5rem); }
+@media (max-width: 1279px) { html.is-presenting { font-size: var(--root-fs); } }
+/* with the bigger type the header CTA no longer fits next to the nav below 1440px */
+@media (max-width: 1439px) { html.is-presenting .site-header__cta { display: none; } }
+
+/* chrome the audience does not need (pages can opt elements in with data-present-hide) */
+html.is-presenting .scroll-cue,
+html.is-presenting .share--float,
+html.is-presenting [data-present-hide] { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+
+/* hide the mouse cursor after 2.5 s without movement */
+html.is-presenting.is-pointer-idle,
+html.is-presenting.is-pointer-idle * { cursor: none !important; }
+
+/* presenter-only content (e.g. a closing "thank you" frame): absent outside presenter mode, so it is no stop there */
+html:not(.is-presenting) [data-present-only] { display: none !important; }
+
+/* Progress rail along the top edge: one hard-stop segment per stop (present.ts renders them). Done segments are a
+   darker solid orange, the segment in progress is bright orange and fills while the page travels; the rest are
+   neutral. Solid fills only. It replaces the header's 2px scroll line, which would sit right under it. */
+.present-rail { position: fixed; inset: 0 0 auto 0; z-index: 111; height: max(3px, 0.14rem); display: flex; gap: 2px; pointer-events: none; }
+.present-rail i { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--border-subtle); }
+.present-rail i::after { content: ''; position: absolute; inset: 0; background: var(--orange-600); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
+.present-rail i.is-on::after { background: var(--orange); }
+@media (min-width: 761px) { html.is-presenting .scroll-progress { display: none; } }
+html.is-immersive .present-rail { opacity: 0; }
+
+/* status pill, top centre: shows for 3 s after presenter mode is switched on (then .is-compact: invisible, but
+   still read by screen readers as role=status). Below the header and its menus (z-index under the header). */
+.present-indicator {
+  position: fixed; left: 50%; top: calc(var(--header-h) + 0.5rem); z-index: 99; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.55em; padding: 0.32rem 0.8rem; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  color: var(--text-secondary); background: rgba(9, 12, 15, 0.72); border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none;
+  opacity: 0.9; transition: top 0.4s var(--ease-out), opacity 0.6s;
+}
+.present-indicator::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+.present-indicator__n { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.present-indicator kbd { font: inherit; color: var(--text-primary); border: 1px solid var(--border); border-radius: 4px; padding: 0 0.32em; }
+.present-indicator.is-compact { opacity: 0; }
+html:has(.site-header.is-hidden) .present-indicator { top: 0.8rem; }
+html.is-immersive .present-indicator,
+html:has(.site-nav__group.is-open, .site-header.nav-open) .present-indicator { opacity: 0; }
+@media (max-width: 760px) { .present-indicator, .present-rail { display: none; } }
