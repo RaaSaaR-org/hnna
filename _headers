@@ -1,0 +1,48 @@
+# HTTP headers for Cloudflare Pages / Netlify (copied to the root of dist/).
+# Other hosts ignore this file: set the same headers there (see site/README.md, "Deploying").
+# Paths are relative to the deployed site root. Each Cache-Control rule matches a disjoint set of paths:
+# Cloudflare Pages joins the values of a header set by several matching rules with a comma.
+
+# Every response
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# HTML pages: always revalidate, so a new deploy shows at once
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/404.html
+  Cache-Control: no-cache
+/use-cases/*
+  Cache-Control: no-cache
+/virtual-tour/*
+  Cache-Control: no-cache
+
+# Vite output: file names carry a content hash
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Public files keep their names (no hash): one week. Rename a file, or add ?v=2 where it is referenced, when it changes.
+/models/*
+  Cache-Control: public, max-age=604800
+/media/*
+  Cache-Control: public, max-age=604800
+/data/*
+  Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=604800
+/og/*
+  Cache-Control: public, max-age=604800
+/brand/*
+  Cache-Control: public, max-age=604800
+
+# Content types: explicit, because a generic static host may send application/octet-stream for .glb
+# (then not compressed), and the licence notices should open as text in the browser, not download
+/*.glb
+  Content-Type: model/gltf-binary
+/*.mp4
+  Content-Type: video/mp4
+/licenses/*
+  Content-Type: text/plain; charset=utf-8

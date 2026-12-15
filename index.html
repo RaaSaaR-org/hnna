@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA</title>
+    <meta name="description" content="A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab." />
+    <meta name="hnna:title-de" content="Humans Need Not Apply? Ein kognitiver Roboter in Menschengestalt bei echter Fabrikarbeit · HNNA" />
+    <meta name="hnna:description-de" content="Ein Unitree G1, offene VLA-Modelle, zwei echte Fabrikaufgaben: was ein kognitiver Roboter in Menschengestalt heute schon kann, gemessen. Von EmAI, ZeMA und East Side Fab." />
+    <meta name="hnna:og-image" content="og/home.jpg" />
+    <meta name="hnna:og-alt" content="Unitree G1 with Dex3 hands reaching for an apple at ZeMA Saarbrücken" />
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#090C0F" />
+<meta name="color-scheme" content="dark" />
+<meta name="site-root" content="./" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;types:hnna-page}html:active-view-transition-type(hnna-page) main *{view-transition-name:none!important}html:active-view-transition-type(hnna-page) .site-header{view-transition-name:hnna-header}html:active-view-transition-type(hnna-page) .present-rail{view-transition-name:hnna-rail}html:active-view-transition-type(hnna-page)::view-transition{background:#090c0f}html:active-view-transition-type(hnna-page)::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:.5s cubic-bezier(.65,0,.35,1) both hnna-vt-out}html:active-view-transition-type(hnna-page)::view-transition-new(root){mix-blend-mode:normal;animation:.5s cubic-bezier(.2,.7,.2,1) .12s both hnna-vt-in}@keyframes hnna-vt-out{to{transform:translateY(-100%)}}@keyframes hnna-vt-in{0%{opacity:0;transform:translateY(2rem)}}}</style>
+<script>
+  /* Language (?lang= > localStorage > browser language > EN) + js flag before first paint: no EN/DE flash.
+     A ?lang= link is remembered, so the language survives clicks to other pages. */
+  ;(function () {
+    var d = document.documentElement, l = null, q = null
+    try {
+      q = new URLSearchParams(location.search).get('lang')
+      if (q === 'de' || q === 'en') localStorage.setItem('hnna-lang', q)
+      l = q || localStorage.getItem('hnna-lang')
+    } catch (e) {}
+    if (l !== 'de' && l !== 'en') l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en'
+    d.lang = l
+    d.dataset.lang = l
+    d.dataset.titleEn = document.title
+    var td = "Humans Need Not Apply? Ein kognitiver Roboter in Menschengestalt bei echter Fabrikarbeit · HNNA"
+    if (l === 'de' && td) document.title = td
+    d.classList.add('js')
+    /* Presenter mode (src/shared/present.ts): ?present switches it on for this tab, ?present=0 off. */
+    try {
+      var p = new URLSearchParams(location.search).get('present')
+      if (p !== null) p === '0' || p === 'false' ? sessionStorage.removeItem('hnna-present') : sessionStorage.setItem('hnna-present', '1')
+      if (sessionStorage.getItem('hnna-present') === '1') d.classList.add('is-presenting')
+    } catch (e) {}
+  })()
+</script>
+<link rel="canonical" href="https://hnna.emai.dev/" />
+<link rel="alternate" hreflang="en" href="https://hnna.emai.dev/" />
+<link rel="alternate" hreflang="de" href="https://hnna.emai.dev/?lang=de" />
+<link rel="alternate" hreflang="x-default" href="https://hnna.emai.dev/" />
+<link rel="icon" type="image/svg+xml" href="./brand/emai-icon-v2.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="./brand/emai-icon-32-v2.png" />
+<link rel="apple-touch-icon" href="./brand/emai-apple-touch-v2.png" />
+<link rel="preload" href="./fonts/SpaceGrotesk-Medium.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+<script>;(function(){try{var r='./',q={},m=matchMedia('(max-width: 760px), (pointer: coarse)').matches?'models/g1-dex3.glb':'models/g1-dex3-hd.glb';[m,'models/g1-rig.json'].forEach(function(p){var f=fetch(new URL(r+p,location.href).href,{priority:'low'});f.catch(function(){});q[p]=f});window.__hnnaPrefetch=q}catch(e){}})()</script>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="HNNA · Humans Need Not Apply · EmAI" />
+<meta property="og:title" content="Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA" />
+<meta property="og:description" content="A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab." />
+<meta property="og:url" content="https://hnna.emai.dev/" />
+<meta property="og:image" content="https://hnna.emai.dev/og/home.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Unitree G1 with Dex3 hands reaching for an apple at ZeMA Saarbrücken" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA" />
+<meta name="twitter:description" content="A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab." />
+<meta name="twitter:image" content="https://hnna.emai.dev/og/home.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.emai.dev/#org","name":"EmAI","url":"https://www.emai.dev/en","logo":"https://hnna.emai.dev/brand/emai-apple-touch-v2.png","email":"info@EmAI.dev"},{"@type":"WebPage","@id":"https://hnna.emai.dev/#page","url":"https://hnna.emai.dev/","name":"Humans Need Not Apply? A cognitive robot in humanoid form on real factory work · HNNA","description":"A Unitree G1, open VLA models, two real factory tasks: what a cognitive robot in humanoid form already does today, measured. By EmAI, ZeMA and East Side Fab.","inLanguage":["en","de"],"image":"https://hnna.emai.dev/og/home.jpg","isPartOf":{"@type":"WebSite","name":"HNNA · Humans Need Not Apply","url":"https://hnna.emai.dev/"},"publisher":{"@id":"https://www.emai.dev/#org"},"about":{"@type":"Project","name":"HNNA · Humans Need Not Apply","url":"https://eastsidefab.de/projekt/humansneednotapply/","sponsor":{"@type":"Organization","name":"East Side Fab e.V.","url":"https://eastsidefab.de/"},"contributor":[{"@type":"Organization","name":"ZeMA gGmbH","url":"https://www.zema.de/"},{"@id":"https://www.emai.dev/#org"}]}}]}</script>
+
+    <script type="module" crossorigin src="./assets/home-V4l8k_i1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/motion-tC3qjMt3.js">
+    <link rel="modulepreload" crossorigin href="./assets/shared-vHn_v8aM.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-uBIymjUX.js">
+    <link rel="stylesheet" crossorigin href="./assets/shared-Bwb5Wds8.css">
+    <link rel="stylesheet" crossorigin href="./assets/home-DT-SRWCi.css">
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="brand" href="./" aria-label="HNNA home" data-aria-de="HNNA Startseite">
+      <span class="brand__mark" aria-hidden="true"><img src="./brand/emai-icon-v2.svg" alt="" width="28" height="28" /></span>
+      <span class="brand__text">
+        <span class="brand__name">HNNA</span>
+        <span class="brand__sub">Humans Need Not Apply</span>
+      </span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-aria-de="Hauptnavigation" data-site-nav>
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="./#project" data-nav="home"><span lang="en">Project</span><span lang="de">Projekt</span></a></li>
+        <li class="site-nav__group">
+          <button class="site-nav__link site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-use-cases" data-nav-dropdown>
+            <span lang="en">Use cases</span><span lang="de">Use Cases</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <ul class="site-nav__menu" id="site-nav-use-cases">
+            <li><a class="site-nav__item" href="./use-cases/thyssenkrupp-sheet-metal/" data-nav="thyssenkrupp-sheet-metal"><span class="site-nav__code">UC-01</span><span class="site-nav__label"><span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span><small>thyssenkrupp Automotive Body Solutions</small></span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></a></li><li><a class="site-nav__item" href="./use-cases/villeroy-boch-ceramics/" data-nav="villeroy-boch-ceramics"><span class="site-nav__code">UC-02</span><span class="site-nav__label"><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span><small>Villeroy & Boch · <span lang="en">decision on 10 Dec</span><span lang="de">Entscheidung am 10.12.</span></small></span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></a></li>
+          </ul>
+        </li>
+        <li><a class="site-nav__link" href="./virtual-tour/" data-nav="virtual-tour"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li>
+        <li><a class="site-nav__link" href="./#results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a></li>
+        <li><a class="site-nav__link" href="./#learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a></li>
+        <li><a class="site-nav__link" href="./#future"><span lang="en">What’s next</span><span lang="de">Ausblick</span></a></li>
+        <li><a class="site-nav__link" href="./#partners"><span lang="en">Partners</span><span lang="de">Partner</span></a></li>
+        <li class="site-nav__extra"><a class="btn btn--primary" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-aria-de="Sprache">
+        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator"><span lang="en">Talk to us</span><span lang="de">Kontakt</span></a>
+      <button class="nav-burger" type="button" aria-label="Menu" data-aria-de="Menü" aria-expanded="false" aria-controls="site-nav" data-nav-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+</header>
+
+    <main id="main">
+
+      <section class="hero home-hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__bg" id="hero-3d"></div>
+        <div class="home-hero__scan" aria-hidden="true"></div>
+
+        <div class="container hero__content home-hero__content">
+          <p class="eyebrow" data-reveal="fade">// East Side Fab · ZeMA · EmAI · <span lang="en">June – December 2026</span><span lang="de">Juni – Dezember 2026</span></p>
+          <h1 class="display home-hero__title" id="hero-title" data-split>Humans Need <br><span class="text-orange">Not</span> Apply?</h1>
+          <p class="lead home-hero__lead" data-reveal="blur" data-reveal-delay="0.25">
+            <span lang="en">Six months. One Unitree G1 with Dex3 hands. Open AI models only. We tested how far a cognitive robot in humanoid form already gets with real industrial work, and measured every attempt. <span class="hl">In the lab: yes. In series production: not yet.</span></span>
+            <span lang="de">Sechs Monate. Ein Unitree G1 mit Dex3-Händen. Nur offene KI-Modelle. Wir haben getestet, wie weit ein kognitiver Roboter in Menschengestalt bei echter Industriearbeit schon kommt, und jeden Versuch gemessen. <span class="hl">Im Labor: ja. Im Serienbetrieb: noch nicht.</span></span>
+          </p>
+          <div class="btn-row" data-reveal="up" data-reveal-delay="0.4">
+            <a class="btn btn--primary" href="#approach" data-magnetic><span class="btn__label-mono">01</span> <span lang="en">See how it learns</span><span lang="de">So lernt er</span></a>
+            <a class="btn btn--secondary" href="#results" data-magnetic><span class="btn__label-mono"><span lang="en">87&nbsp;% sim · 09.09.</span><span lang="de">87&nbsp;% Sim. · 09.09.</span></span> <span lang="en">The results</span><span lang="de">Die Ergebnisse</span></a>
+          </div>
+          <div class="hero__meta" data-reveal="fade" data-reveal-delay="0.6">
+            <span class="chip chip--measured"><span lang="en">Real robot model · 43 joints</span><span lang="de">Echtes Robotermodell · 43 Gelenke</span></span>
+            <span class="chip chip--plain">Unitree G1 EDU + Dex3-1</span>
+            <span class="chip chip--plain">ZeMA Saarbrücken</span>
+          </div>
+        </div>
+
+        <div class="home-hud" aria-label="3D controls" data-aria-de="3D-Steuerung">
+          <div class="hud-panel home-hud__tele" aria-hidden="true">
+            <div class="home-hud__row"><b>G1 · <span lang="en">TELEMETRY</span><span lang="de">TELEMETRIE</span></b><span class="home-hud__live"><i></i><span lang="en">MODEL</span><span lang="de">MODELL</span></span></div>
+            <div class="hud-line"></div>
+            <div class="home-hud__row"><span>waist_yaw</span><b data-tele="waist"><span lang="en">+0.000</span><span lang="de">+0,000</span></b></div>
+            <div class="home-hud__row"><span>r_shoulder_pitch</span><b data-tele="rsp"><span lang="en">+0.000</span><span lang="de">+0,000</span></b></div>
+            <div class="home-hud__row"><span>r_elbow</span><b data-tele="rel"><span lang="en">+0.000</span><span lang="de">+0,000</span></b></div>
+            <div class="home-hud__bar"><span>L · Dex3</span><i><em data-tele="lg"></em></i></div>
+            <div class="home-hud__bar"><span>R · Dex3</span><i><em data-tele="rg"></em></i></div>
+            <div class="hud-line"></div>
+            <div class="home-hud__row home-hud__fine"><span lang="en">real kinematics · illustrative motion</span><span lang="de">echte Kinematik · illustrative Bewegung</span></div>
+          </div>
+          <div class="home-hud__tools" role="group" aria-label="View" data-aria-de="Ansicht">
+            <button type="button" class="home-tool" data-hero="ai" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span lang="en">AI view</span><span lang="de">KI-Sicht</span></button>
+            <button type="button" class="home-tool" data-hero="orbit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg><span lang="en">Drag to orbit</span><span lang="de">Drehen</span></button>
+            <button type="button" class="home-tool" data-hero="wave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 9V6a2 2 0 0 1 4 0v8a7 7 0 0 1-12.6 4.2L3.5 14a2 2 0 0 1 3.2-2.4L7 12"/></svg><span lang="en">Say hi</span><span lang="de">Hallo</span></button>
+          </div>
+        </div>
+        <div class="home-xray" aria-hidden="true">
+          <svg class="home-xray__lines" data-xray-lines></svg>
+          <div class="home-xray__labels" data-xray-labels></div>
+          <div class="home-xray__head">
+            <p class="eyebrow">// <span lang="en">AI view</span><span lang="de">KI-Sicht</span> · X-ray</p>
+            <p class="home-xray__title"><span lang="en">What the G1 senses, and what a model moves.</span><span lang="de">Was der G1 wahrnimmt und was ein Modell bewegt.</span></p>
+            <p class="home-xray__sub"><span lang="en">Real kinematics, sensor positions from the robot model. Motion is illustrative.</span><span lang="de">Echte Kinematik, Sensorpositionen aus dem Robotermodell. Die Bewegung ist illustrativ.</span></p>
+          </div>
+        </div>
+        <div class="home-hero__ai-legend" aria-hidden="true">
+          <span><i class="dot dot--orange"></i><span lang="en">head-camera view</span><span lang="de">Blickfeld der Kopfkamera</span></span>
+          <span><i class="dot dot--teal"></i><span lang="en">LiDAR pulse</span><span lang="de">LiDAR-Puls</span></span>
+          <span class="chip chip--concept"><span lang="en">visualisation</span><span lang="de">Visualisierung</span></span>
+          <span class="home-hero__ai-key"><kbd>X</kbd> / <kbd>Esc</kbd> <span lang="en">to leave</span><span lang="de">zum Verlassen</span></span>
+        </div>
+        <a class="scroll-cue" href="#update">Scroll</a>
+      </section>
+
+      <section class="home-update" id="update" aria-labelledby="update-title" data-present-center=".container">
+        <div class="container">
+          <div class="home-update__head" data-reveal="fade">
+            <p class="home-update__stamp"><i aria-hidden="true"></i><span id="update-title"><span lang="en">Update · 9 Dec 2026</span><span lang="de">Update · 09.12.2026</span></span></p>
+            <p class="home-update__since"><span lang="en">What we achieved since October</span><span lang="de">Was wir seit Oktober erreicht haben</span></p>
+          </div>
+          <ol class="home-update__grid" data-reveal-stagger="0.07">
+            <li class="home-update__item home-update__item--pair">
+              <div class="home-update__pair">
+                <span><b class="home-update__big">33<small>/39</small></b><em><span lang="en">one position</span><span lang="de">eine Position</span></em></span>
+                <span><b class="home-update__big">26<small>/50</small></b><em><span lang="en">nine positions</span><span lang="de">neun Positionen</span></em></span>
+              </div>
+              <p><span lang="en">grasps with our own training: at one apple position on par with NVIDIA's reference, across nine positions re-measured in November.</span><span lang="de">Griffe mit unserem eigenen Training: an einer Apfelposition gleichauf mit NVIDIAs Referenz, über neun Positionen im November neu gemessen.</span></p>
+              <span class="chip chip--orange"><span lang="en">simulation</span><span lang="de">Simulation</span></span>
+            </li>
+            <li class="home-update__item">
+              <b class="home-update__big">40</b>
+              <p><span lang="en">trained models with final weights; about 537 of 5,000 GPU-hours used.</span><span lang="de">trainierte Modelle mit finalen Gewichten; rund 537 von 5.000 GPU-Stunden genutzt.</span></p>
+              <span class="chip chip--measured"><span lang="en">as of 23.10.2026</span><span lang="de">Stand 23.10.2026</span></span>
+            </li>
+            <li class="home-update__item">
+              <b class="home-update__big home-update__big--word"><span lang="en">Wrist cameras</span><span lang="de">Handgelenk&shy;kameras</span></b>
+              <p><span lang="en">and a Jetson Thor backpack on the G1. ZeMA recorded a new sheet-metal dataset and trained a model on it.</span><span lang="de">und ein Jetson-Thor-Rucksack am G1. ZeMA hat einen neuen Blech-Datensatz aufgenommen und darauf ein Modell trainiert.</span></p>
+              <span class="chip chip--plain"><span lang="en">November 2026</span><span lang="de">November 2026</span></span>
+            </li>
+            <li class="home-update__item">
+              <b class="home-update__big">25.11.</b>
+              <p><span lang="en">Closing presentation at FabConnection #3, East Side Fab, Saarbrücken, with the G1 live on stage, teleoperated.</span><span lang="de">Abschlusspräsentation auf der FabConnection #3, East Side Fab, Saarbrücken, mit dem G1 live auf der Bühne, ferngesteuert.</span></p>
+              <span class="chip chip--plain"><span lang="en">on stage · teleoperated</span><span lang="de">Bühne · ferngesteuert</span></span>
+            </li>
+          </ol>
+          <p class="home-update__real" data-reveal="up">
+            <span class="chip chip--concept"><span lang="en">real G1 · trials running</span><span lang="de">echter G1 · Versuche laufen</span></span>
+            <span><span lang="en">The next stage has begun: first autonomous trials on the real G1 are running and being evaluated. A real-robot success rate comes with task, model, number of trials and date. <strong>Every success rate on this site comes from simulation.</strong></span><span lang="de">Die nächste Etappe hat begonnen: Erste autonome Versuche am echten G1 laufen und werden ausgewertet. Eine Erfolgsquote am echten Roboter kommt mit Aufgabe, Modell, Fallzahl und Datum. <strong>Alle Erfolgsquoten auf dieser Seite stammen aus der Simulation.</strong></span></span>
+          </p>
+        </div>
+      </section>
+
+      <section class="section home-project" id="project" data-present-center=".home-project__intro">
+        <div class="orb orb--orange" style="width:520px;height:520px;left:-180px;top:10%" aria-hidden="true"></div>
+        <div class="container">
+          <div class="split split--wide-left home-project__intro">
+            <div>
+              <p class="eyebrow" data-reveal="fade">// 01 · <span lang="en">The project</span><span lang="de">Das Projekt</span></p>
+              <h2 data-split><span lang="en">A provocative title. A measured answer.</span><span lang="de">Ein provokanter Titel. Eine gemessene Antwort.</span></h2>
+              <p class="lead" data-reveal="up">
+                <span lang="en">HNNA is a six-month <strong>East Side Fab</strong> innovation project, led by EmAI and carried out with <strong>ZeMA</strong> in Saarbrücken. It asks one plain question: can a cognitive robot in humanoid form, running only freely available Vision-Language-Action (VLA) models, already do useful industrial work?</span>
+                <span lang="de">HNNA ist ein sechsmonatiges Innovationsprojekt der <strong>East Side Fab</strong>, geleitet von EmAI und umgesetzt mit dem <strong>ZeMA</strong> in Saarbrücken. Es stellt eine einfache Frage: Kann ein kognitiver Roboter in Menschengestalt, nur mit frei verfügbaren Vision-Language-Action-Modellen (VLA), schon nützliche Industriearbeit leisten?</span>
+              </p>
+              <p class="text-secondary" data-reveal="up">
+                <span lang="en">The title is a provocation. Our position is the opposite: robots should take the simple, repetitive and straining tasks that factories can no longer staff, and work alongside the people who stay. So instead of a showreel, we built a test bench and counted every attempt, not just the best one.</span>
+                <span lang="de">Der Titel ist eine Provokation. Unsere Haltung ist das Gegenteil: Roboter sollen die einfachen, monotonen und belastenden Aufgaben übernehmen, für die Fabriken kein Personal mehr finden, und mit den Menschen arbeiten, die bleiben. Statt eines Showreels haben wir deshalb einen Prüfstand gebaut und jeden Versuch gezählt, nicht nur den besten.</span>
+              </p>
+              <blockquote class="home-quote" data-reveal="left">
+                <p><span lang="en">“We're not building our own model. We're testing whether the freely available open models already hold up today.”</span><span lang="de">„Wir entwickeln kein eigenes Modell. Wir prüfen, ob die frei verfügbaren, offenen Modelle heute schon tragen.“</span></p>
+                <cite><span lang="en">HNNA progress report M1</span><span lang="de">HNNA-Fortschrittsbericht M1</span></cite>
+              </blockquote>
+            </div>
+            <figure class="home-team" data-tilt>
+              <div class="home-team__frame brackets"><span class="brackets__tl"></span>
+                <img src="./media/img/team-esf.jpg" alt="The HNNA project team at a project meeting in a bright workshop hall" width="819" height="1024" loading="lazy" data-parallax-img />
+                <div class="home-team__tag"><span class="chip chip--measured"><span lang="en">Real people</span><span lang="de">Echte Menschen</span></span></div>
+              </div>
+              <figcaption class="caption"><span lang="en">Project meeting at ZeMA · Photo: East Side Fab</span><span lang="de">Projekttreffen im ZeMA · Foto: East Side Fab</span> · <a href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">emai.dev/news</a></figcaption>
+            </figure>
+          </div>
+
+          <div class="home-facts" data-reveal-stagger="0.06" data-present-stop data-present-center data-present-span=".home-marquee">
+            <div class="home-fact"><span class="stat__value" data-count-to="6" data-count-duration="0.9">6</span><span class="stat__label"><span lang="en">months, June – December 2026</span><span lang="de">Monate, Juni – Dezember 2026</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="43" data-count-duration="0.9">43</span><span class="stat__label"><span lang="en">actuated joints incl. two Dex3 hands</span><span lang="de">Gelenke inkl. zwei Dex3-Händen</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="10" data-count-duration="0.9">10</span><span class="stat__label"><span lang="en">open model variants from 5 families, one benchmark (data as of 09.09.)</span><span lang="de">offene Modellvarianten aus 5 Familien, ein Benchmark (Stand 09.09.)</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="40" data-count-duration="0.9">40</span><span class="stat__label"><span lang="en">trained models with final weights (by 23 Oct)</span><span lang="de">trainierte Modelle mit finalen Gewichten (bis 23.10.)</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="510" data-count-duration="0.9">510</span><span class="stat__label"><span lang="en">real teleoperated episodes on the G1</span><span lang="de">echte teleoperierte Episoden am G1</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="5000" data-count-duration="0.9"><span lang="en">5,000</span><span lang="de">5.000</span></span><span class="stat__label"><span lang="en">GPU-hours granted, 537 used (by 23 Oct)</span><span lang="de">GPU-Stunden bewilligt, 537 genutzt (bis 23.10.)</span></span></div>
+            <div class="home-fact"><span class="stat__value" data-count-to="2" data-count-duration="0.9">2</span><span class="stat__label"><span lang="en">real industrial use cases</span><span lang="de">echte Industrie-Use-Cases</span></span></div>
+          </div>
+        </div>
+        <div class="marquee home-marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Unitree G1 EDU</span><span>Dex3-1</span><span>Meta Quest 3</span><span>GR00T N1.7</span><span>π0.5</span><span>LingBot-VLA 2.0</span><span>UnifoLM-VLA-0</span><span>Isaac Sim</span><span>MuJoCo</span><span>IsaacLab-Arena</span><span>Discoverer+</span><span>RTX 5090</span><span>Livox MID-360</span><span>RealSense D435i</span><span>Jetson Thor</span>
+            <span>Unitree G1 EDU</span><span>Dex3-1</span><span>Meta Quest 3</span><span>GR00T N1.7</span><span>π0.5</span><span>LingBot-VLA 2.0</span><span>UnifoLM-VLA-0</span><span>Isaac Sim</span><span>MuJoCo</span><span>IsaacLab-Arena</span><span>Discoverer+</span><span>RTX 5090</span><span>Livox MID-360</span><span>RealSense D435i</span><span>Jetson Thor</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface home-challenge" id="challenge">
+        <div class="bg-dots home-challenge__dots" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 02 · <span lang="en">The challenge</span><span lang="de">Die Herausforderung</span></p>
+            <h2 data-split><span lang="en">Too many variants to program. Too few people to staff.</span><span lang="de">Zu viele Varianten zum Programmieren. Zu wenige Menschen.</span></h2>
+          </div>
+          <div class="grid grid--4 home-challenge__grid" data-reveal-stagger="0.08">
+            <article class="card glow-card brackets home-spot" data-tilt><span class="brackets__tl"></span>
+              <span class="home-challenge__num">01</span>
+              <h3><span lang="en">The labour gap</span><span lang="de">Die Personallücke</span></h3>
+              <p class="text-secondary small"><span lang="en">Germany's industrial Mittelstand is short of workers for simple but essential tasks, under pressure from labour costs, demographics and global competition.</span><span lang="de">Dem industriellen Mittelstand fehlen Menschen für einfache, aber unverzichtbare Aufgaben, unter dem Druck von Lohnnebenkosten, Demografie und globalem Wettbewerb.</span></p>
+            </article>
+            <article class="card glow-card brackets home-spot" data-tilt><span class="brackets__tl"></span>
+              <span class="home-challenge__num">02</span>
+              <h3><span lang="en">Small lots, many variants</span><span lang="de">Kleine Lose, viele Varianten</span></h3>
+              <p class="text-secondary small"><span lang="en">“If you program a cell for one part, you reprogram it for every variant.” So these tasks stay manual, and wear out backs, shoulders and concentration.</span><span lang="de">„Wer eine Anlage auf ein Teil programmiert, muss sie bei jeder neuen Variante neu programmieren.“ Also bleiben diese Aufgaben manuell und belasten Rücken, Schultern und Konzentration.</span></p>
+            </article>
+            <article class="card glow-card brackets home-spot" data-tilt><span class="brackets__tl"></span>
+              <span class="home-challenge__num">03</span>
+              <h3><span lang="en">Closed stacks</span><span lang="de">Geschlossene Systeme</span></h3>
+              <p class="text-secondary small"><span lang="en">Pilots with cognitive robots in humanoid form and VLAs run almost only at large corporations in the US and China, on single-vendor stacks. For SMEs the lock-in risk is high.</span><span lang="de">Piloten mit kognitiven Robotern in Menschengestalt und VLAs laufen fast nur bei Großkonzernen in den USA und China, auf Ein-Hersteller-Systemen. Für KMU ist das Lock-in-Risiko hoch.</span></p>
+            </article>
+            <article class="card glow-card brackets home-spot" data-tilt><span class="brackets__tl"></span>
+              <span class="home-challenge__num">04</span>
+              <h3><span lang="en">From lab to factory</span><span lang="de">Vom Labor in die Fabrik</span></h3>
+              <p class="text-secondary small"><span lang="en">Nearly all published VLA results come from tidy lab scenes, not from shiny sheet metal, cycle times and tolerances. So that is where we went.</span><span lang="de">Fast alle veröffentlichten VLA-Ergebnisse stammen aus aufgeräumten Laborszenen, nicht von glänzendem Blech, Taktzeiten und Toleranzen. Genau dorthin sind wir gegangen.</span></p>
+            </article>
+          </div>
+          <blockquote class="home-bigquote" data-reveal="blur" data-present-stop data-present-center>
+            <p><span lang="en">“An SME that ties its production to a closed vendor stack trades a staffing problem for a <span class="text-orange">dependency</span>.”</span><span lang="de">„Ein Mittelständler, der seine Fertigung an einen geschlossenen Anbieterstack bindet, tauscht ein Personalproblem gegen eine <span class="text-orange">Abhängigkeit</span>.“</span></p>
+            <cite>HNNA · M1</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section home-approach" id="approach" data-present-center=".section__head">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 03 · <span lang="en">The approach</span><span lang="de">Der Ansatz</span></p>
+            <h2 data-split><span lang="en">Show it. Learn it. Measure it.</span><span lang="de">Vormachen. Lernen. Messen.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Nobody programs the skill. A person demonstrates, an open model learns from the recordings, and a calibrated digital twin measures what it can really do. <span class="home-hint">Scroll through the pipeline.</span></span><span lang="de">Niemand programmiert die Fähigkeit. Ein Mensch macht vor, ein offenes Modell lernt aus den Aufnahmen, und ein kalibrierter digitaler Zwilling misst, was es wirklich kann. <span class="home-hint">Scrollen Sie durch die Pipeline.</span></span></p>
+          </div>
+
+          <div class="scrolly home-scrolly">
+            <div class="scrolly__steps home-steps">
+              <article class="home-step" id="step-demonstrate" data-step="0" data-present-stop data-present-offset="-0.06">
+                <div class="home-step__card glass">
+                  <p class="home-step__k">01 / 05 · <span lang="en">Demonstrate</span><span lang="de">Vormachen</span></p>
+                  <h3><span lang="en">A person shows the task in VR.</span><span lang="de">Ein Mensch zeigt die Aufgabe in VR.</span></h3>
+                  <p class="text-secondary home-step__body" tabindex="-1"><span lang="en">Teleoperation with a Meta Quest 3, with its own safety logic and joint limits. The G1 mirrors every move, and every move is recorded.</span><span lang="de">Teleoperation mit Meta Quest 3, mit eigener Sicherheitslogik und Gelenkgrenzen. Der G1 spiegelt jede Bewegung, und jede Bewegung wird aufgezeichnet.</span></p>
+                  <button type="button" class="home-step__more" aria-expanded="false" hidden><span lang="en">More</span><span lang="de">Mehr</span></button>
+                  <div class="home-step__stats">
+                    <div><b data-count-to="260" data-count-duration="0.9">260</b><small><span lang="en">apple-to-plate episodes</span><span lang="de">Apfel-Episoden</span></small></div>
+                    <div><b data-count-to="250" data-count-duration="0.9">250</b><small><span lang="en">sheet-metal episodes</span><span lang="de">Blech-Episoden</span></small></div>
+                  </div>
+                  <figure class="home-step__media"><img src="./media/img/vr-teleoperation-zema.jpg" alt="VR teleoperation of the G1 at ZeMA" width="720" height="400" loading="lazy" /><figcaption class="caption"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span> <span lang="en">VR teleoperation at ZeMA</span><span lang="de">VR-Teleoperation im ZeMA</span></figcaption></figure>
+                </div>
+              </article>
+              <article class="home-step" id="step-record" data-step="1" data-present-stop data-present-offset="-0.1">
+                <div class="home-step__card glass">
+                  <p class="home-step__k">02 / 05 · <span lang="en">Record</span><span lang="de">Aufzeichnen</span></p>
+                  <h3><span lang="en">Every demonstration becomes data.</span><span lang="de">Jede Demonstration wird zu Daten.</span></h3>
+                  <p class="text-secondary home-step__body" tabindex="-1"><span lang="en">43 joint channels plus the head-camera stream, frame by frame. What the model learns to output: a 28-dimensional action, 2 × 7 arm joints and 2 × 7 finger joints. Legs and torso stay with the native balance controller.</span><span lang="de">43 Gelenkkanäle plus der Kopfkamera-Stream, Bild für Bild. Was das Modell ausgeben lernt: eine 28-dimensionale Aktion, 2 × 7 Arm- und 2 × 7 Fingergelenke. Beine und Rumpf bleiben beim nativen Balance-Regler.</span></p>
+                  <button type="button" class="home-step__more" aria-expanded="false" hidden><span lang="en">More</span><span lang="de">Mehr</span></button>
+                  <div class="home-step__stats">
+                    <div><b data-count-to="43" data-count-duration="0.9">43</b><small><span lang="en">joint channels</span><span lang="de">Gelenkkanäle</span></small></div>
+                    <div><b data-count-to="28" data-count-duration="0.9">28</b><small><span lang="en">action dimensions</span><span lang="de">Aktionsdimensionen</span></small></div>
+                  </div>
+                  <p class="caption"><span class="chip chip--measured"><span lang="en">measured</span><span lang="de">gemessen</span></span> <span lang="en">The waterfall plots the real joint values of the replay.</span><span lang="de">Der Wasserfall zeigt die echten Gelenkwerte des Replays.</span></p>
+                </div>
+              </article>
+              <article class="home-step" id="step-learn" data-step="2" data-present-stop data-present-offset="-0.1">
+                <div class="home-step__card glass">
+                  <p class="home-step__k">03 / 05 · <span lang="en">Learn</span><span lang="de">Lernen</span></p>
+                  <h3><span lang="en">Open models, trained on an EU supercomputer.</span><span lang="de">Offene Modelle, trainiert auf einem EU-Supercomputer.</span></h3>
+                  <p class="text-secondary home-step__body" tabindex="-1"><span lang="en">A VLA takes camera images and a sentence like “move the apple to the plate” and outputs motor actions. We fine-tuned open models on <strong>Discoverer+</strong> (EuroHPC AI Factory, Sofia, 8 × H200 per node). Inference runs next to the robot on an RTX 5090: the G1's onboard computer manages only 2.9 – 4.6 decisions per second.</span><span lang="de">Ein VLA nimmt Kamerabilder und einen Satz wie „lege den Apfel auf den Teller“ und gibt Motoraktionen aus. Wir haben offene Modelle auf <strong>Discoverer+</strong> nachtrainiert (EuroHPC AI Factory, Sofia, 8 × H200 pro Knoten). Die Inferenz läuft neben dem Roboter auf einer RTX 5090: Der Bordrechner des G1 schafft nur 2,9 – 4,6 Entscheidungen pro Sekunde.</span></p>
+                  <button type="button" class="home-step__more" aria-expanded="false" hidden><span lang="en">More</span><span lang="de">Mehr</span></button>
+                  <div class="home-step__stats">
+                    <div><b data-count-to="40" data-count-duration="0.9">40</b><small><span lang="en">trained models (by 23 Oct)</span><span lang="de">trainierte Modelle (bis 23.10.)</span></small></div>
+                    <div><b data-count-to="537" data-count-duration="0.9">537</b><small><span lang="en">of 5,000 GPU-hours used</span><span lang="de">von 5.000 GPU-Stunden genutzt</span></small></div>
+                  </div>
+                  <ul class="home-models" aria-label="Model families" data-aria-de="Modellfamilien">
+                    <li>GR00T N1.7 <small>NVIDIA</small></li><li>π0.5 <small>Physical Intelligence</small></li><li>LingBot-VLA 2.0 <small>Ant Group</small></li><li>UnifoLM-VLA-0 <small>Unitree</small></li><li>SmolVLA <small>Hugging Face · <span lang="en">not tested</span><span lang="de">nicht getestet</span></small></li>
+                  </ul>
+                  <p class="caption"><span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span> <span lang="en">Network sketch. The 28 output bars show real action targets from the recording.</span><span lang="de">Netz-Skizze. Die 28 Ausgabebalken zeigen echte Aktionsziele aus der Aufnahme.</span></p>
+                </div>
+              </article>
+              <article class="home-step" id="step-twin" data-step="3" data-present-stop data-present-offset="-0.1">
+                <div class="home-step__card glass">
+                  <p class="home-step__k">04 / 05 · <span lang="en">Digital twin</span><span lang="de">Digitaler Zwilling</span></p>
+                  <h3><span lang="en">Same protocol for every model, in its own room.</span><span lang="de">Ein Protokoll für jedes Modell, im eigenen Raum.</span></h3>
+                  <p class="text-secondary home-step__body" tabindex="-1"><span lang="en">The G1 scanned its lab with LiDAR, about 42,000 points. In the calibrated twin, every model runs the same pre-registered protocol. Calibration came first: the reference model went from <strong>0 to 14 of 20</strong> grasps only once table height, objects, camera and arm compliance matched reality.</span><span lang="de">Der G1 hat sein Labor per LiDAR gescannt, rund 42.000 Punkte. Im kalibrierten Zwilling läuft jedes Modell nach demselben, vorab festgelegten Protokoll. Zuerst kam die Kalibrierung: Das Referenzmodell stieg erst von <strong>0 auf 14 von 20</strong> Griffen, als Tischhöhe, Objekte, Kamera und Armnachgiebigkeit der Realität entsprachen.</span></p>
+                  <button type="button" class="home-step__more" aria-expanded="false" hidden><span lang="en">More</span><span lang="de">Mehr</span></button>
+                  <div class="home-step__stats">
+                    <div><b data-count-to="500" data-count-duration="0.9">500</b><small><span lang="en">episodes, one protocol</span><span lang="de">Episoden, ein Protokoll</span></small></div>
+                    <div><b data-count-to="9" data-count-duration="0.9">9</b><small><span lang="en">apple positions</span><span lang="de">Apfelpositionen</span></small></div>
+                  </div>
+                  <p class="caption"><span class="chip chip--concept"><span lang="en">concept</span><span lang="de">Konzept</span></span> <span lang="en">Point cloud drawn for illustration, not the real scan.</span><span lang="de">Punktwolke zur Illustration, nicht der echte Scan.</span></p>
+                </div>
+              </article>
+              <article class="home-step" id="step-real" data-step="4" data-present-stop data-present-offset="-0.1">
+                <div class="home-step__card glass">
+                  <p class="home-step__k">05 / 05 · <span lang="en">Real robot</span><span lang="de">Echter Roboter</span></p>
+                  <h3><span lang="en">Back to the real G1 at ZeMA.</span><span lang="de">Zurück zum echten G1 im ZeMA.</span></h3>
+                  <p class="text-secondary home-step__body" tabindex="-1"><span lang="en">Live sensing, VR teleoperation and data recording already run on the real G1 at ZeMA. The next stage has begun: first autonomous trials on the real robot are running and being evaluated. A real-robot success rate comes with its task, model, number of trials and date. <strong>Every success rate on this site comes from simulation.</strong></span><span lang="de">Live-Sensorik, VR-Teleoperation und Datenaufnahme laufen bereits am echten G1 im ZeMA. Die nächste Etappe hat begonnen: Erste autonome Versuche am echten Roboter laufen und werden ausgewertet. Eine Erfolgsquote am echten Roboter kommt mit Aufgabe, Modell, Fallzahl und Datum. <strong>Alle Erfolgsquoten auf dieser Seite stammen aus der Simulation.</strong></span></p>
+                  <button type="button" class="home-step__more" aria-expanded="false" hidden><span lang="en">More</span><span lang="de">Mehr</span></button>
+                  <p class="caption"><span class="chip chip--measured">Replay</span> NVIDIA GR00T-N1.7-AppleToPlate ep 0 · <span lang="en">real G1 teleop recording</span><span lang="de">echte G1-Teleop-Aufnahme</span> · CC BY 4.0</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="scrolly__visual home-pipe" id="pipe-3d" aria-label="3D pipeline" data-aria-de="3D-Pipeline">
+              <ol class="home-pipe-nav" aria-label="Pipeline steps" data-aria-de="Pipeline-Schritte">
+                <li><a class="home-pipe-nav__a is-active" href="#step-demonstrate" data-pipe-nav="0"><b>01</b><span lang="en">Demonstrate</span><span lang="de">Vormachen</span></a></li>
+                <li><a class="home-pipe-nav__a" href="#step-record" data-pipe-nav="1"><b>02</b><span lang="en">Record</span><span lang="de">Aufzeichnen</span></a></li>
+                <li><a class="home-pipe-nav__a" href="#step-learn" data-pipe-nav="2"><b>03</b><span lang="en">Learn</span><span lang="de">Lernen</span></a></li>
+                <li><a class="home-pipe-nav__a" href="#step-twin" data-pipe-nav="3"><b>04</b><span lang="en">Twin</span><span lang="de">Zwilling</span></a></li>
+                <li><a class="home-pipe-nav__a" href="#step-real" data-pipe-nav="4"><b>05</b><span lang="en">Real robot</span><span lang="de">Echter Roboter</span></a></li>
+              </ol>
+              <canvas class="home-pipe__overlay home-pipe__net" aria-hidden="true"></canvas>
+              <div class="stage3d__hud home-pipe__hud">
+                <div class="home-pipe__top">
+                  <span class="hud-panel home-pipe__step"><b data-pipe-step>01 / 05</b> <span data-pipe-label>DEMONSTRATE</span></span>
+                  <span class="hud-panel home-pipe__time" aria-hidden="true">t = <b data-pipe-t><span lang="en">0.00</span><span lang="de">0,00</span></b> s · <span data-pipe-phase>reach</span></span>
+                </div>
+                <div class="home-pipe__wf hud-panel" aria-hidden="true">
+                  <div class="home-pipe__wf-head"><b>43 CH · 30 Hz</b><span><span lang="en">legs · waist · arms · hands</span><span lang="de">Beine · Taille · Arme · Hände</span></span></div>
+                  <canvas class="home-pipe__waterfall"></canvas>
+                </div>
+                <figure class="home-pipe__cam" aria-hidden="true">
+                  <video muted playsinline loop preload="none" poster="./data/episode-000000.jpg" data-pipe-video></video>
+                  <figcaption><i></i><span lang="en">HEAD CAM</span><span lang="de">KOPFKAMERA</span> · D435i</figcaption>
+                </figure>
+                <div class="home-pipe__bottom">
+                  <div class="hud-panel home-pipe__grip" aria-hidden="true">
+                    <span>L · Dex3 <span lang="en">closure</span><span lang="de">Schluss</span></span>
+                    <i><em data-pipe-grip></em></i>
+                  </div>
+                  <button type="button" class="home-tool home-pipe__play" data-pipe-play aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span lang="en">Pause</span><span lang="de">Pause</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-compare" data-reveal="up" data-present-stop data-present-center>
+            <div class="home-compare__text">
+              <p class="eyebrow">// <span lang="en">Real vs. twin</span><span lang="de">Echt vs. Zwilling</span></p>
+              <h3><span lang="en">Drag the seam. Spot the difference.</span><span lang="de">Ziehen Sie die Naht. Finden Sie den Unterschied.</span></h3>
+              <p class="text-secondary small"><span lang="en">Left: a real frame from the dataset (episode 0). Right: the robot camera in the calibrated simulation scene, objects matched 1:1. This comparison drove the calibration.</span><span lang="de">Links: ein echtes Bild aus dem Datensatz (Episode 0). Rechts: die Roboterkamera in der kalibrierten Simulationsszene, Objekte 1:1. Dieser Vergleich hat die Kalibrierung gesteuert.</span></p>
+              <div class="home-seg" role="tablist" aria-label="Moment" data-aria-de="Zeitpunkt">
+                <button type="button" role="tab" aria-selected="true" data-compare="start">Start</button>
+                <button type="button" role="tab" aria-selected="false" data-compare="grasp"><span lang="en">Grasp</span><span lang="de">Griff</span></button>
+              </div>
+            </div>
+            <div class="home-compare__stage brackets" data-compare-stage style="--pos:50%"><span class="brackets__tl"></span>
+              <img class="home-compare__img" src="./media/home/real-start.jpg" alt="Real head-camera frame" width="636" height="470" data-compare-real />
+              <div class="home-compare__top"><img class="home-compare__img" src="./media/home/sim-start.jpg" alt="Simulated head-camera frame" width="636" height="470" data-compare-sim /></div>
+              <img src="./media/home/real-grasp.jpg" alt="" hidden /><img src="./media/home/sim-grasp.jpg" alt="" hidden />
+              <span class="home-compare__lbl home-compare__lbl--l"><span class="chip chip--measured"><span lang="en">real</span><span lang="de">echt</span></span></span>
+              <span class="home-compare__lbl home-compare__lbl--r"><span class="chip chip--orange">sim · <span lang="en">calibrated scene</span><span lang="de">kalibrierte Szene</span></span></span>
+              <div class="home-compare__handle" aria-hidden="true"><span></span></div>
+              <input class="home-compare__range" type="range" min="0" max="100" value="50" aria-label="Compare real and simulation" data-aria-de="Echt und Simulation vergleichen" data-compare-range />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface home-results" id="results">
+        <div class="bg-scanlines home-results__lines" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 04 · <span lang="en">Results in numbers</span><span lang="de">Ergebnisse in Zahlen</span></p>
+            <h2 data-split><span lang="en">Open models can grasp. Not reliably enough for the factory. <span class="text-orange">Yet.</span></span><span lang="de">Offene Modelle können greifen. Nicht verlässlich genug für die Fabrik. <span class="text-orange">Noch.</span></span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">The benchmark is deliberately simple: move the apple to the plate. Reliable here first, then on sheet metal and ceramics.</span><span lang="de">Der Benchmark ist bewusst einfach: Apfel auf den Teller. Erst hier verlässlich, dann bei Blech und Keramik.</span></p>
+            <p data-reveal="fade"><span class="chip chip--measured"><span lang="en">apple benchmark · simulation</span><span lang="de">Apfel-Benchmark · Simulation</span></span></p>
+          </div>
+
+          <div class="home-funnel" data-funnel>
+            <div class="home-funnel__col">
+              <span class="home-funnel__big" data-count-to="10" data-count-duration="0.9">10</span>
+              <span class="stat__label"><span lang="en">open model variants from 5 families, one protocol</span><span lang="de">offene Modellvarianten aus 5 Familien, ein Protokoll</span></span>
+            </div>
+            <div class="home-funnel__dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            </div>
+            <div class="home-funnel__col">
+              <span class="home-funnel__big text-orange" data-count-to="3" data-count-duration="0.9">3</span>
+              <span class="stat__label"><span lang="en">grasp, all from the GR00T family</span><span lang="de">greifen, alle aus der GR00T-&#8288;Familie</span></span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="home-moment" data-moment data-present-stops="0.1,0.3,0.5,0.7,0.9" aria-label="Results in five steps" data-aria-de="Ergebnisse in fünf Schritten">
+          <div class="home-moment__stage">
+            <div class="home-moment__grid container">
+              <div class="home-moment__beats">
+                <article class="home-beat" data-beat="0">
+                  <p class="home-beat__k">01 · <span lang="en">The reference</span><span lang="de">Die Referenz</span></p>
+                  <p class="home-beat__num"><b>34</b><small>/39</small></p>
+                  <h3 class="home-beat__head"><span lang="en">successful grasps for NVIDIA's open reference model in our calibrated simulation.</span><span lang="de">erfolgreiche Griffe für NVIDIAs offenes Referenzmodell in unserer kalibrierten Simulation.</span></h3>
+                  <p class="home-beat__note"><span lang="en">87&nbsp;% · 95&nbsp;% CI 73 – 94&nbsp;% · hand closed, apple lifted ≥ 3&nbsp;cm, ends ≤ 10&nbsp;cm from the plate</span><span lang="de">87&nbsp;% · 95 %-KI 73 – 94&nbsp;% · Hand zu, Apfel ≥ 3&nbsp;cm angehoben, Ende ≤ 10&nbsp;cm vom Teller</span></p>
+                  <p class="home-beat__chips"><span class="chip chip--orange"><span lang="en">simulation · data as of 09.09.2026</span><span lang="de">Simulation · Stand 09.09.2026</span></span></p>
+                </article>
+                <article class="home-beat" data-beat="1">
+                  <p class="home-beat__k">02 · <span lang="en">Move the table</span><span lang="de">Tisch verschieben</span></p>
+                  <p class="home-beat__num"><span class="home-beat__from">34 →</span><b class="text-orange">22</b><small>/39</small></p>
+                  <h3 class="home-beat__head"><span lang="en">after we raised the table 4&nbsp;cm and added one lamp.</span><span lang="de">nachdem wir den Tisch 4&nbsp;cm angehoben und eine Lampe ergänzt hatten.</span></h3>
+                  <p class="home-beat__note"><span lang="en">56&nbsp;%, minus 35&nbsp;%. Our own September fine-tune fell from 24 to 8 of 39.</span><span lang="de">56&nbsp;%, minus 35&nbsp;%. Unser eigenes Fine-Tuning vom September fiel von 24 auf 8 von 39.</span></p>
+                  <p class="home-beat__chips"><span class="chip chip--orange"><span lang="en">simulation · data as of 09.09.2026</span><span lang="de">Simulation · Stand 09.09.2026</span></span></p>
+                </article>
+                <article class="home-beat" data-beat="2">
+                  <p class="home-beat__k">03 · <span lang="en">Our own training</span><span lang="de">Unser eigenes Training</span></p>
+                  <p class="home-beat__num"><span class="home-beat__from">24 →</span><b class="text-teal">33</b><small>/39</small></p>
+                  <h3 class="home-beat__head"><span lang="en">at one apple position: our fine-tune caught up once we trained with NVIDIA's action step width.</span><span lang="de">an einer Apfelposition: Unser Fine-Tuning holte auf, seit wir mit NVIDIAs Schrittweite der Aktionen trainieren.</span></h3>
+                  <p class="home-beat__note"><span lang="en">19 Oct, repeated with the same result. Same test as the reference.</span><span lang="de">19.10., mit gleichem Ergebnis wiederholt. Gleicher Test wie bei der Referenz.</span></p>
+                  <p class="home-beat__chips"><span class="chip chip--orange"><span lang="en">simulation · one apple position · 19.10.2026</span><span lang="de">Simulation · eine Apfelposition · 19.10.2026</span></span></p>
+                </article>
+                <article class="home-beat" data-beat="3">
+                  <p class="home-beat__k">04 · <span lang="en">Nine positions</span><span lang="de">Neun Positionen</span></p>
+                  <p class="home-beat__num"><b class="text-teal">26</b><small>/50</small></p>
+                  <h3 class="home-beat__head"><span lang="en">across nine apple positions, re-measured in November. 52&nbsp;%.</span><span lang="de">über neun Apfelpositionen, im November neu gemessen. 52&nbsp;%.</span></h3>
+                  <p class="home-beat__note"><span lang="en">The same recipe with another random seed: 19 of 50. At n = 50, the uncertainty is about ± 14 points.</span><span lang="de">Dasselbe Rezept mit anderem Zufallsstart: 19 von 50. Bei n = 50 liegt die Unsicherheit bei etwa ± 14 Punkten.</span></p>
+                  <p class="home-beat__chips"><span class="chip chip--orange"><span lang="en">simulation · nine apple positions · Nov 2026</span><span lang="de">Simulation · neun Apfelpositionen · Nov. 2026</span></span></p>
+                </article>
+                <article class="home-beat" data-beat="4">
+                  <p class="home-beat__k">05 · <span lang="en">The goal</span><span lang="de">Das Ziel</span></p>
+                  <p class="home-beat__num"><b>&gt;99</b><small> %</small></p>
+                  <h3 class="home-beat__head"><span lang="en">is what series production needs. Open models today: about 50 – 87&nbsp;% in simulation, depending on the protocol.</span><span lang="de">braucht der Serienbetrieb. Offene Modelle heute: etwa 50 – 87&nbsp;% in der Simulation, je nach Protokoll.</span></h3>
+                  <p class="home-beat__yet"><span lang="en">Not reliable enough for the factory. <b>Yet.</b></span><span lang="de">Nicht verlässlich genug für die Fabrik. <b>Noch.</b></span></p>
+                  <p class="home-beat__chips"><span class="chip chip--orange"><span lang="en">simulation · all protocols</span><span lang="de">Simulation · alle Protokolle</span></span></p>
+                </article>
+              </div>
+              <div class="home-moment__viz" aria-hidden="true">
+                <div class="home-moment__dots" data-moment-dots></div>
+                <div class="home-moment__hundred" data-moment-hundred></div>
+                <p class="home-moment__legend" data-moment-legend></p>
+              </div>
+            </div>
+            <ol class="home-moment__pips"><li><button type="button"><span class="sr-only"><span lang="en">Step 1</span><span lang="de">Schritt 1</span></span></button></li><li><button type="button"><span class="sr-only"><span lang="en">Step 2</span><span lang="de">Schritt 2</span></span></button></li><li><button type="button"><span class="sr-only"><span lang="en">Step 3</span><span lang="de">Schritt 3</span></span></button></li><li><button type="button"><span class="sr-only"><span lang="en">Step 4</span><span lang="de">Schritt 4</span></span></button></li><li><button type="button"><span class="sr-only"><span lang="en">Step 5</span><span lang="de">Schritt 5</span></span></button></li></ol>
+          </div>
+        </div>
+
+        <div class="container">
+          <p class="eyebrow home-bench__eyebrow" data-present-stop data-present-offset="-0.08">// <span lang="en">Explore the 39 trials yourself</span><span lang="de">Die 39 Versuche selbst erkunden</span></p>
+          <div class="home-bench card card--elevated brackets"><span class="brackets__tl"></span>
+            <div class="home-bench__head">
+              <div>
+                <h3><span lang="en">34 of 39 valid grasps in simulation. Then we raised the table 4&nbsp;cm.</span><span lang="de">34 von 39 gültigen Griffen in der Simulation. Dann haben wir den Tisch 4&nbsp;cm angehoben.</span></h3>
+                <p class="text-secondary small"><span lang="en">Each dot is one trial. A “valid grasp” means: hand closed <b>and</b> apple lifted at least 3&nbsp;cm <b>and</b> final position within 10&nbsp;cm of the plate.</span><span lang="de">Jeder Punkt ist ein Versuch. Ein „gültiger Griff“ heißt: Hand geschlossen <b>und</b> Apfel mindestens 3&nbsp;cm angehoben <b>und</b> Endposition höchstens 10&nbsp;cm vom Teller.</span></p>
+                <p class="home-bench__asof"><span class="chip chip--orange"><span lang="en">simulation · data as of 09.09.2026</span><span lang="de">Simulation · Stand 09.09.2026</span></span></p>
+              </div>
+              <div class="home-seg home-seg--lg" role="tablist" aria-label="Scene" data-aria-de="Szene">
+                <button type="button" role="tab" aria-selected="true" data-scene="v16"><b><span lang="en">Calibrated scene</span><span lang="de">Kalibrierte Szene</span></b><small><span lang="en">1:1 to the real lab</span><span lang="de">1:1 zum echten Labor</span></small></button>
+                <button type="button" role="tab" aria-selected="false" data-scene="s01"><b><span lang="en">Changed scene</span><span lang="de">Veränderte Szene</span></b><small><span lang="en">table +4&nbsp;cm, +1 lamp</span><span lang="de">Tisch +4&nbsp;cm, +1 Lampe</span></small></button>
+              </div>
+            </div>
+            <div class="home-bench__rows">
+              <div class="home-bench__row" data-model="ref">
+                <div class="home-bench__label"><b>GR00T N1.7 ApplePnP</b><small><span lang="en">NVIDIA reference, best open model</span><span lang="de">NVIDIA-Referenz, bestes offenes Modell</span></small></div>
+                <div class="home-waffle" data-waffle aria-hidden="true"></div>
+                <div class="home-bench__score"><b data-score>34/39</b><span data-pct>87&nbsp;%</span></div>
+              </div>
+              <div class="home-bench__row" data-model="own">
+                <div class="home-bench__label"><b><span lang="en">Own fine-tune</span><span lang="de">Eigenes Fine-Tuning</span></b><small><span lang="en">HNNA team · September 2026</span><span lang="de">HNNA-Team · September 2026</span></small></div>
+                <div class="home-waffle" data-waffle aria-hidden="true"></div>
+                <div class="home-bench__score"><b data-score>24/39</b><span data-pct>62&nbsp;%</span></div>
+              </div>
+            </div>
+            <div class="home-gap" aria-label="Reliability gap" data-aria-de="Zuverlässigkeitslücke">
+              <div class="home-gap__track">
+                <span class="home-gap__bar" data-gap-bar style="--w:87%"></span>
+                <span class="home-gap__mark" style="--x:99%"><b>&gt;99&nbsp;%</b><small><span lang="en">what industry expects</span><span lang="de">Erwartung der Industrie</span></small></span>
+              </div>
+              <p class="small text-muted" data-gap-note><span lang="en">The best open model reaches 87&nbsp;% (95&nbsp;% CI 73 – 94&nbsp;%). Industry expects more than 99&nbsp;%.</span><span lang="de">Das beste offene Modell erreicht 87&nbsp;% (95 %-KI 73 – 94&nbsp;%). Die Industrie erwartet über 99&nbsp;%.</span></p>
+              <p class="home-bench__since"><span class="chip chip--orange"><span lang="en">simulation · since 19.10.</span><span lang="de">Simulation · seit 19.10.</span></span> <span><span lang="en">Our own training today: <b>33/39</b> at one apple position, <b>26/50</b> across nine positions.</span><span lang="de">Unser eigenes Training heute: <b>33/39</b> an einer Apfelposition, <b>26/50</b> über neun Positionen.</span></span></p>
+            </div>
+          </div>
+          <div class="home-share-inline"><span class="small text-muted"><span lang="en">Worth sharing?</span><span lang="de">Teilenswert?</span></span><div data-share data-share-compact></div></div>
+
+          <div class="home-6cm" data-present-stop data-present-center>
+            <div class="home-6cm__text">
+              <p class="eyebrow">// <span lang="en">The last 6&nbsp;cm</span><span lang="de">Die letzten 6&nbsp;cm</span></p>
+              <h3 class="home-6cm__title"><span class="text-orange" data-count-to="6" data-count-duration="0.9">6</span> cm</h3>
+              <p class="text-secondary"><span lang="en">Seeing the apple works. Planning works. When the hand gets within 6&nbsp;cm of the apple, the lift succeeds in 43&nbsp;% of trials; otherwise in 2&nbsp;%. The last few centimetres decide, and that is exactly where we work next.</span><span lang="de">Den Apfel sehen: klappt. Planen: klappt. Kommt die Hand auf 6&nbsp;cm an den Apfel heran, gelingt das Anheben in 43&nbsp;% der Versuche, sonst in 2&nbsp;%. Die letzten Zentimeter entscheiden, und genau dort setzen wir als Nächstes an.</span></p>
+              <p class="small text-muted home-6cm__n"><span class="chip chip--orange"><span lang="en">simulation</span><span lang="de">Simulation</span></span> <span>500 <span lang="en">trials</span><span lang="de">Versuche</span> · p = <span lang="en">3.7</span><span lang="de">3,7</span> × 10⁻³³</span></p>
+            </div>
+            <div class="home-6cm__fields">
+              <div class="home-field" data-field="210" data-hits="91">
+                <div class="home-field__head"><b>≤ 6&nbsp;cm</b><span><b class="text-teal">91</b> / 210 <span lang="en">lifted</span><span lang="de">angehoben</span> · 43&nbsp;%</span></div>
+                <div class="home-field__dots" aria-hidden="true"></div>
+              </div>
+              <div class="home-field" data-field="290" data-hits="6">
+                <div class="home-field__head"><b>&gt; 6&nbsp;cm</b><span><b class="text-orange">6</b> / 290 <span lang="en">lifted</span><span lang="de">angehoben</span> · 2&nbsp;%</span></div>
+                <div class="home-field__dots" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid--3 home-numbers" data-reveal-stagger="0.07" data-present-stop data-present-center data-present-span=".home-numbers + .home-bigquote">
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">19 · 17</span><span class="stat__label"><span lang="en">grasps of 39 in simulation: the same model, measured twice, unchanged. Repeat every run.</span><span lang="de">Griffe von 39 in der Simulation: dasselbe Modell, zweimal unverändert gemessen. Jeden Lauf wiederholen.</span></span></div></div>
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">0 · 0 · 18 · 11 · 1</span><span class="stat__label"><span lang="en">of 39 in simulation: five plausible fixes, each pre-registered. None helped, which narrowed the search.</span><span lang="de">von 39 in der Simulation: fünf plausible Verbesserungen, jede vorab registriert. Keine half, und das grenzte die Suche ein.</span></span></div></div>
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">17 → 1</span><span class="stat__label"><span lang="en">of 39 in simulation: a single video re-encode in the data conversion broke the reference model. Found, fixed in October and verified on 804 files; the grasp re-test is still to come.</span><span lang="de">von 39 in der Simulation: ein einziges Video-Neukodieren bei der Datenkonvertierung brach das Referenzmodell. Gefunden, im Oktober behoben und an 804 Dateien geprüft; der Greiftest dazu kommt noch.</span></span></div></div>
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">1<small>/40</small></span><span class="stat__label"><span lang="en">grasps in simulation for UnifoLM with 8.9 billion parameters. Size does not predict skill.</span><span lang="de">Griffe in der Simulation für UnifoLM mit 8,9 Mrd. Parametern. Größe sagt nichts über Können.</span></span></div></div>
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value">≤ 4<small> %</small></span><span class="stat__label"><span lang="en">in simulation for every model trained with our 260 own ZeMA episodes. The sim is tuned to NVIDIA's scene, so our data gets its real test on the real G1.</span><span lang="de">in der Simulation für jedes Modell mit unseren 260 eigenen ZeMA-Episoden. Die Simulation ist auf NVIDIAs Szene abgestimmt; die eigentliche Bewährungsprobe für unsere Daten ist der echte G1.</span></span></div></div>
+            <div class="card glow-card home-spot"><div class="stat"><span class="stat__value"><span data-count-to="43" data-count-duration="0.9">43</span> · <span class="text-muted" data-count-to="22" data-count-duration="0.9">22</span></span><span class="stat__label"><span lang="en">confirmed findings, and retracted ones (as of 25.09.). About 30 pre-registered test series in September alone.</span><span lang="de">bestätigte und zurückgezogene Befunde (Stand 25.09.). Rund 30 vorab registrierte Testreihen allein im September.</span></span></div></div>
+          </div>
+          <blockquote class="home-bigquote" data-reveal="blur">
+            <p><span lang="en">“In the lab, yes. In series production, <span class="text-orange">not yet</span>.”</span><span lang="de">„Im Labor ja. Im Serienbetrieb <span class="text-orange">noch nicht</span>.“</span></p>
+            <cite><span lang="en">HNNA interim report (as of 25.09.2026)</span><span lang="de">HNNA-Zwischenbericht (Stand 25.09.2026)</span></cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section home-uc" id="use-cases" data-present-center=".section__head">
+        <div class="orb orb--teal" style="width:480px;height:480px;right:-160px;top:20%" aria-hidden="true"></div>
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 05 · <span lang="en">Industry use cases</span><span lang="de">Industrie-Use-Cases</span></p>
+            <h2 data-split><span lang="en">Two real factory tasks. Two clear next steps.</span><span lang="de">Zwei echte Fabrikaufgaben. Zwei klare nächste Schritte.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Our application partners brought real parts to ZeMA. One task is recorded and trained. The other shows exactly what's missing: touch and the right tool.</span><span lang="de">Unsere Anwendungspartner haben echte Teile ins ZeMA gebracht. Eine Aufgabe ist aufgezeichnet und trainiert. Die andere zeigt genau, was noch fehlt: Tastsinn und das richtige Werkzeug.</span></p>
+          </div>
+
+          <div class="home-uc__grid" data-present-stop data-present-center>
+            <a class="home-uccard glow-card home-spot" href="use-cases/thyssenkrupp-sheet-metal/" data-tilt>
+              <div class="home-uccard__art home-ucart home-ucart--uc01" data-ucart="uc01" aria-hidden="true">
+                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="./media/home/uc01-loop.jpg"></video>
+                <svg class="home-ucart__fx" viewBox="0 0 1280 704" preserveAspectRatio="none" focusable="false">
+                  <defs><pattern id="home-uc-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#ff6700" fill-opacity=".1"/><rect width="3.5" height="12" fill="#ff6700" fill-opacity=".55"/></pattern></defs>
+                  <path class="home-ucart__blind" data-uc="blind" d=""/>
+                  <path class="home-ucart__ray" data-uc="ray" d=""/>
+                  <circle class="home-ucart__cam" data-uc="cam" r="7"/>
+                  <g class="home-ucart__drop" data-uc="drop"><circle r="34"/><circle class="home-ucart__dot" r="5"/></g>
+                  <rect class="home-ucart__frame" x="860" y="380" width="384" height="288" rx="4"/>
+                </svg>
+                <span class="home-ucart__tag home-ucart__tag--cam" data-uc="camtag"><span lang="en">Head camera</span><span lang="de">Kopfkamera</span></span>
+                <span class="home-ucart__tag home-ucart__tag--blind" data-uc="blindtag"><span lang="en">Blind spot</span><span lang="de">Toter Winkel</span></span>
+                <div class="home-ucart__panel">
+                  <p class="home-ucart__big"><b>30</b><small>/44</small></p>
+                  <p class="home-ucart__txt"><span lang="en">audited episodes: drop not seen</span><span lang="de">geprüfte Episoden: Ablage nicht gesehen</span></p>
+                  <p class="home-ucart__fix"><span lang="en">Since Nov: wrist cameras</span><span lang="de">Seit Nov.: Handkameras</span></p>
+                </div>
+                <p class="home-ucart__inlbl"><i></i><span lang="en">Head camera · real video</span><span lang="de">Kopfkamera · echtes Video</span></p>
+                <span class="home-ucart__callout"><span lang="en">↑ Drop: out of view</span><span lang="de">↑ Ablage: außer Sicht</span></span>
+                <p class="home-ucart__cap"><span lang="en">Episode 236 · real joint data · plate reconstructed</span><span lang="de">Episode 236 · echte Gelenkdaten · Blech rekonstruiert</span></p>
+                <span class="chip chip--measured home-uccard__concept"><span lang="en">3D replay · real episode</span><span lang="de">3D-Replay · echte Episode</span></span>
+              </div>
+              <div class="home-uccard__body">
+                <div class="home-uccard__meta"><span class="btn__label-mono text-orange">UC-01</span><span class="chip chip--measured"><span lang="en">250 real demos · trained</span><span lang="de">250 echte Demos · trainiert</span></span></div>
+                <h3><span lang="en">Sheet-metal pick &amp; place</span><span lang="de">Blechteile Pick &amp; Place</span></h3>
+                <p class="home-uccard__partner">thyssenkrupp Automotive Body Solutions</p>
+                <p class="text-secondary small"><span lang="en">The first real industrial part on the G1 + Dex3 at ZeMA: 250 teleoperated demos of “put the metal plates into the gray box”, 200 kept after the audit, GR00T N1.7 trained in 43 minutes. The audit found a blind spot: in 30 of 44 episodes the head camera could not see into the crate. So in November the G1 got wrist cameras, and ZeMA recorded a new dataset and trained a new model on it. Next: the test on the real G1.</span><span lang="de">Das erste echte Industrieteil am G1 + Dex3 im ZeMA: 250 teleoperierte Demos von „lege die Bleche in die graue Kiste“, 200 nach dem Audit behalten, GR00T N1.7 in 43 Minuten trainiert. Das Audit fand einen toten Winkel: In 30 von 44 Episoden sah die Kopfkamera nicht in die Kiste. Deshalb bekam der G1 im November Handgelenkkameras, und ZeMA hat einen neuen Datensatz aufgenommen und darauf ein neues Modell trainiert. Als Nächstes: der Test am echten G1.</span></p>
+                <dl class="home-uccard__kpis">
+                  <div><dt><span lang="en">clean episodes</span><span lang="de">saubere Episoden</span></dt><dd>200<small>/250</small></dd></div>
+                  <div><dt><span lang="en">frames</span><span lang="de">Bilder</span></dt><dd><span lang="en">86,214</span><span lang="de">86.214</span></dd></div>
+                  <div><dt><span lang="en">training</span><span lang="de">Training</span></dt><dd>43<small> min</small></dd></div>
+                  <div><dt>loss</dt><dd><span lang="en">1.19</span><span lang="de">1,19</span><small>→</small><span lang="en">0.04</span><span lang="de">0,04</span></dd></div>
+                </dl>
+                <p class="home-uccard__advice"><span lang="en">Interim-report advice: a cobot with a suction gripper first; a VLA pilot where parts vary strongly.</span><span lang="de">Empfehlung des Zwischenberichts: zuerst ein Cobot mit Sauggreifer; ein VLA-Pilot dort, wo Teile stark wechseln.</span></p>
+                <span class="home-uccard__cta"><span lang="en">Explore UC-01 in 3D</span><span lang="de">UC-01 in 3D erkunden</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </a>
+
+            <a class="home-uccard glow-card home-spot" href="use-cases/villeroy-boch-ceramics/" data-tilt>
+              <div class="home-uccard__art home-ucart home-ucart--uc02" data-ucart="uc02" aria-hidden="true">
+                <video class="home-ucart__video" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" width="1280" height="704" poster="./media/home/uc02-loop.jpg"></video>
+                <svg class="home-ucart__fx" viewBox="0 0 1280 704" preserveAspectRatio="none" focusable="false">
+                  <polygon class="home-ucart__target" data-uc="target" points=""/>
+                  <rect class="home-ucart__frame" x="860" y="380" width="384" height="288" rx="4"/>
+                  <polygon class="home-ucart__target home-ucart__target--zoom" data-uc="ltarget" points=""/>
+                  <polygon class="home-ucart__placed" data-uc="placed" points=""/>
+                </svg>
+                <span class="home-ucart__tag home-ucart__tag--target" data-uc="targettag"><span lang="en">Target</span><span lang="de">Ziel</span></span>
+                <div class="home-ucart__panel">
+                  <div class="home-ucart__row"><p class="home-ucart__big"><b>0</b><small>/33</small></p><span class="home-ucart__dots" data-uc="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                  <p class="home-ucart__txt"><span lang="en">tactile sensors in the model</span><span lang="de">Tastsensoren im Modell</span></p>
+                  <p class="home-ucart__fix home-ucart__felt"><span lang="en">felt, not used yet</span><span lang="de">gespürt, noch nicht genutzt</span></p>
+                </div>
+                <p class="home-ucart__inlbl"><i></i><span lang="en">Zoom · decor spot</span><span lang="de">Zoom · Dekorstelle</span></p>
+                <span class="home-ucart__callout"><span lang="en">Missed by several mm</span><span lang="de">Um mehrere mm verfehlt</span></span>
+                <p class="home-ucart__cap"><span lang="en">Touch test · IK-posed G1 + Dex3 · miss illustrative</span><span lang="de">Touch-Test · G1 + Dex3 per IK gestellt · Fehlversuch illustrativ</span></p>
+                <span class="chip chip--concept home-uccard__concept"><span lang="en">concept · 3D illustration</span><span lang="de">Konzept · 3D-Illustration</span></span>
+              </div>
+              <div class="home-uccard__body">
+                <div class="home-uccard__meta"><span class="btn__label-mono text-orange">UC-02</span><span class="chip chip--orange"><span lang="en">Next step: touch</span><span lang="de">Nächster Schritt: Tastsinn</span></span></div>
+                <h3><span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></h3>
+                <p class="home-uccard__partner">Villeroy &amp; Boch</p>
+                <p class="text-secondary small"><span lang="en">Refocused twice, now a sticker on a washbasin at ZeMA. Still active, and we know exactly what's missing: precise placement needs more than the three-finger Dex3 offers today, and its tactile sensors are not in the model yet. Wrist cameras are already on the G1, still to be tried on this task. Next: a tool or an adapted task, on the agenda with Villeroy &amp; Boch at the final jour fixe on 10 December.</span><span lang="de">Zweimal neu ausgerichtet, jetzt ein Aufkleber auf einem Waschbecken im ZeMA. Weiter aktiv, und wir wissen genau, was fehlt: Für präzises Platzieren reicht die Dreifinger-Dex3 heute noch nicht, und ihre Tastsensoren sind noch nicht im Modell. Handgelenkkameras sind schon am G1, an dieser Aufgabe noch zu erproben. Als Nächstes: ein Werkzeug oder eine angepasste Aufgabe; das steht mit Villeroy &amp; Boch auf der Tagesordnung des finalen Jour fixe am 10. Dezember.</span></p>
+                <dl class="home-uccard__kpis">
+                  <div><dt><span lang="en">fingers</span><span lang="de">Finger</span></dt><dd>3</dd></div>
+                  <div><dt><span lang="en">tactile sensors / hand</span><span lang="de">Tastsensoren / Hand</span></dt><dd>33</dd></div>
+                  <div><dt><span lang="en">in the model</span><span lang="de">im Modell</span></dt><dd>0</dd></div>
+                  <div><dt><span lang="en">rescopes</span><span lang="de">Neuzuschnitte</span></dt><dd>2</dd></div>
+                </dl>
+                <p class="home-uccard__advice"><span lang="en">Ways forward: adapt the tool, adapt the task, or bring touch into the model (tactile VLA + RL).</span><span lang="de">Wege nach vorn: Werkzeug anpassen, Aufgabe anpassen oder Tastsinn ins Modell bringen (taktiles VLA + RL).</span></p>
+                <span class="home-uccard__cta"><span lang="en">Explore UC-02 in 3D</span><span lang="de">UC-02 in 3D erkunden</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </a>
+          </div>
+
+          <div class="home-demo" data-reveal="up" data-present-stop data-present-center>
+            <div class="home-demo__head">
+              <p class="eyebrow">// <span lang="en">The demonstrator</span><span lang="de">Der Demonstrator</span></p>
+              <h3><span lang="en">One robot, three stations at ZeMA.</span><span lang="de">Ein Roboter, drei Stationen im ZeMA.</span></h3>
+              <p class="text-secondary small"><span lang="en">So partners can see how it works in the real world. Status as of 9 December 2026.</span><span lang="de">Damit Partner sehen, wie es in der echten Welt funktioniert. Stand 9. Dezember 2026.</span></p>
+            </div>
+            <div class="home-demo__grid">
+              <article class="home-station">
+                <img class="home-station__art" src="./media/home/station-apple.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <p class="home-station__k"><span lang="en">Reference task</span><span lang="de">Referenzaufgabe</span></p>
+                <h4><span lang="en">Apple to plate</span><span lang="de">Apfel auf Teller</span></h4>
+                <ul class="home-station__status">
+                  <li class="is-done"><span lang="en">Data</span><span lang="de">Daten</span><b><span lang="en">260 own episodes</span><span lang="de">260 eigene Episoden</span></b></li>
+                  <li class="is-done"><span lang="en">Trained</span><span lang="de">Trainiert</span><b><span lang="en">30 apple models</span><span lang="de">30 Apfel-Modelle</span></b></li>
+                  <li class="is-open"><span lang="en">Autonomous on the G1</span><span lang="de">Autonom am G1</span><b><span lang="en">next milestone</span><span lang="de">nächster Meilenstein</span></b></li>
+                </ul>
+              </article>
+              <article class="home-station">
+                <img class="home-station__art" src="./media/home/station-uc01.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <p class="home-station__k">UC-01 · thyssenkrupp</p>
+                <h4><span lang="en">Sheet metal into the crate</span><span lang="de">Blech in die Kiste</span></h4>
+                <ul class="home-station__status">
+                  <li class="is-done"><span lang="en">Data</span><span lang="de">Daten</span><b><span lang="en">250 + new wrist-camera set</span><span lang="de">250 + neuer Handkamera-Satz</span></b></li>
+                  <li class="is-done"><span lang="en">Trained</span><span lang="de">Trainiert</span><b><span lang="en">Run A, Run B, ZeMA model (Nov)</span><span lang="de">Lauf A, Lauf B, ZeMA-Modell (Nov.)</span></b></li>
+                  <li class="is-open"><span lang="en">Autonomous on the G1</span><span lang="de">Autonom am G1</span><b><span lang="en">next milestone</span><span lang="de">nächster Meilenstein</span></b></li>
+                </ul>
+              </article>
+              <article class="home-station">
+                <img class="home-station__art" src="./media/home/station-uc02.jpg" width="920" height="258" alt="" loading="lazy" decoding="async">
+                <p class="home-station__k">UC-02 · Villeroy &amp; Boch</p>
+                <h4><span lang="en">Sticker onto a washbasin</span><span lang="de">Aufkleber aufs Waschbecken</span></h4>
+                <ul class="home-station__status">
+                  <li class="is-open"><span lang="en">Tool or adapted task</span><span lang="de">Werkzeug oder angepasste Aufgabe</span><b><span lang="en">on the agenda 10.12.</span><span lang="de">auf der Agenda am 10.12.</span></b></li>
+                  <li class="is-none"><span lang="en">Data</span><span lang="de">Daten</span><b><span lang="en">follows the decision</span><span lang="de">folgt nach der Entscheidung</span></b></li>
+                  <li class="is-none"><span lang="en">Autonomous on the G1</span><span lang="de">Autonom am G1</span><b>–</b></li>
+                </ul>
+              </article>
+            </div>
+            <div class="home-demo__flow">
+              <p><span class="chip chip--measured"><span lang="en">running</span><span lang="de">läuft</span></span> <span lang="en">Quest 3 teleoperation of the real G1 through our platform since 17.10.: the robot moves only under an active control lease, with a dead-man switch and an E-stop latch.</span><span lang="de">Quest-3-Teleoperation des echten G1 über unsere Plattform seit 17.10.: Der Roboter bewegt sich nur unter einer aktiven Steuerfreigabe, mit Totmannschalter und Not-Halt-Sperre.</span></p>
+              <p><span class="chip chip--concept"><span lang="en">planned</span><span lang="de">geplant</span></span> <span lang="en">Visitor flow: task by tablet or voice, the G1 runs a learned model, live 3D view, success counted.</span><span lang="de">Besucherablauf: Auftrag per Tablet oder Sprache, der G1 führt ein gelerntes Modell aus, Live-3D-Ansicht, Erfolg wird gezählt.</span></p>
+            </div>
+          </div>
+
+          <div class="home-decide" data-reveal="up" data-present-stop data-present-center>
+            <div class="home-decide__head">
+              <p class="eyebrow">// <span lang="en">Which robot brain for which task</span><span lang="de">Welches Robotergehirn für welche Aufgabe</span></p>
+              <h3><span lang="en">The best answer is sometimes: not a robot in humanoid form.</span><span lang="de">Die beste Antwort ist manchmal: kein Roboter in Menschengestalt.</span></h3>
+            </div>
+            <ul class="home-decide__list" data-reveal-stagger="0.05">
+              <li><span><span lang="en">Process never changes</span><span lang="de">Ablauf ändert sich nie</span></span><b><span lang="en">Cobot or fixed automation</span><span lang="de">Cobot oder feste Automation</span></b></li>
+              <li><span><span lang="en">Flat sheet parts (UC-01)</span><span lang="de">Flache Blechteile (UC-01)</span></span><b><span lang="en">Cobot with suction first; VLA as a pilot for strongly varying parts</span><span lang="de">Zuerst Cobot mit Sauger; VLA als Pilot bei stark wechselnden Teilen</span></b></li>
+              <li><span><span lang="en">Machine loading with changing parts</span><span lang="de">Maschinenbeschickung mit wechselnden Teilen</span></span><b><span lang="en">VLA with a human fallback</span><span lang="de">VLA mit menschlicher Rückfallebene</span></b></li>
+              <li><span><span lang="en">Delicate ceramics (UC-02)</span><span lang="de">Empfindliche Keramik (UC-02)</span></span><b><span lang="en">VLA pilot once cycle times, variants and forces are known</span><span lang="de">VLA-Pilot, sobald Taktzeiten, Varianten und Kräfte vorliegen</span></b></li>
+              <li><span><span lang="en">New tasks without demonstrations</span><span lang="de">Neue Aufgaben ohne Demonstrationen</span></span><b><span lang="en">World-action models, R&amp;D for now</span><span lang="de">World-Action-Modelle, vorerst F&amp;E</span></b></li>
+              <li><span><span lang="en">Walking and balance</span><span lang="de">Gehen und Balance</span></span><b><span lang="en">Reinforcement learning, from the vendor</span><span lang="de">Reinforcement Learning, vom Hersteller</span></b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-v2" id="new-data" data-present-center=".section__head">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 06 · Video2World · Video2Data</p>
+            <h2 data-split><span lang="en">Two new ways to get training data.</span><span lang="de">Zwei neue Wege zu Trainingsdaten.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Every task needs 80 – 150 demonstrations, recorded by teleoperation. So we started turning ordinary video into robot material. The goal: training data with far less teleoperation. Both paths are research today, headed for the robot.</span><span lang="de">Jede Aufgabe braucht 80 – 150 Demonstrationen, aufgenommen per Teleoperation. Also verwandeln wir gewöhnliche Videos in Material für den Roboter. Das Ziel: Trainingsdaten mit deutlich weniger Teleoperation. Beide Wege sind heute Forschung, mit Kurs auf den Roboter.</span></p>
+          </div>
+
+          <a class="home-tour" href="virtual-tour/" data-reveal="up" data-present-stop data-present-center data-present-span=".home-tour__cap">
+            <div class="home-tour__media">
+              <video data-autoplay muted playsinline loop preload="none" poster="./media/home/twin-station.jpg" src="./media/home/twin-station.mp4" aria-hidden="true" tabindex="-1"></video>
+            </div>
+            <div class="home-tour__shade" aria-hidden="true"></div>
+            <div class="home-tour__body">
+              <p class="home-tour__k"><span class="chip chip--illustrative"><span lang="en">reconstruction</span><span lang="de">Rekonstruktion</span></span> <span>Video2World · ZeMA <span lang="en">Halle 10</span><span lang="de">Halle 10</span></span></p>
+              <h3 class="home-tour__title"><span lang="en">Visit the robot.</span><span lang="de">Besuchen Sie den Roboter.</span></h3>
+              <p class="home-tour__text"><span lang="en">From ZeMA's public 360° tour we rebuilt the hall where the G1 learned, as a 3D world in the browser and as an Isaac Sim scene with the G1. Look at the G1 at its station and slide between the real photo and the reconstruction: see it online before you visit.</span><span lang="de">Aus dem öffentlichen 360°-Rundgang des ZeMA haben wir die Halle nachgebaut, in der der G1 gelernt hat: als 3D-Welt im Browser und als Isaac-Sim-Szene mit dem G1. Sehen Sie sich den G1 an seiner Station an und blenden Sie zwischen echtem Foto und Rekonstruktion: online, bevor Sie ihn besuchen.</span></p>
+              <span class="btn btn--primary home-tour__btn"><span lang="en">Visit the robot online</span><span lang="de">Roboter online besuchen</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <ul class="home-tour__facts" aria-label="Facts" data-aria-de="Fakten">
+              <li><b>26</b><span lang="en">360° panoramas as input</span><span lang="de">360°-Panoramen als Basis</span></li>
+              <li><b>11</b><span lang="en">Halle 10 panoramas registered in the hall frame</span><span lang="de">Panoramen der Halle 10 im Hallenmodell registriert</span></li>
+              <li><b>53/53</b><span lang="en">collision parts checked in Isaac Sim</span><span lang="de">Kollisionsteile in Isaac Sim geprüft</span></li>
+            </ul>
+          </a>
+          <p class="caption home-tour__cap"><span lang="en">Flight into the reconstructed hall to the G1 station, screen capture of the browser twin (built 25.10.2026). Panoramas © ZeMA (rundgang.zema.de), reconstruction by EmAI, shown subject to partner approval. The panoramas show an earlier state of the hall; geometry away from the G1 station is coarser. The twin is made for looking around, not for validating grasps.</span><span lang="de">Flug durch die rekonstruierte Halle zur G1-Station, Bildschirmaufnahme des Browser-Zwillings (gebaut am 25.10.2026). Panoramen © ZeMA (rundgang.zema.de), Rekonstruktion von EmAI, gezeigt vorbehaltlich der Freigabe der Partner. Die Panoramen zeigen einen früheren Stand der Halle; die Geometrie abseits der G1-Station ist gröber. Der Zwilling ist zum Umschauen gemacht, nicht zum Validieren von Griffen.</span></p>
+
+          <div class="home-v2d" data-reveal="up" data-present-stop data-present-center>
+            <div class="home-v2d__text">
+              <p class="eyebrow">// Video2Data · <span lang="en">the hand</span><span lang="de">die Hand</span></p>
+              <p class="home-v2d__big"><b data-count-to="193" data-count-duration="0.9">193</b><small>/193</small></p>
+              <h3><span lang="en">frames of a 6.5-second phone video, each turned into an estimated 3D hand.</span><span lang="de">Bilder eines 6,5-Sekunden-Handyvideos, jedes zu einer geschätzten 3D-Hand verarbeitet.</span></h3>
+              <p class="text-secondary"><span lang="en">The video shows a person doing the thyssenkrupp sheet-metal move. Next steps toward the robot: the sheet's motion, the contacts and the transfer to the three-finger Dex3.</span><span lang="de">Das Video zeigt einen Menschen bei der Blech-Bewegung von thyssenkrupp. Die nächsten Schritte zum Roboter: die Bewegung des Blechs, die Kontakte und die Übertragung auf die Dreifinger-Dex3.</span></p>
+              <ol class="home-v2d__flow">
+                <li><span lang="en">phone video</span><span lang="de">Handyvideo</span></li>
+                <li><span lang="en">hand detection</span><span lang="de">Handerkennung</span><small>WiLoR</small></li>
+                <li><span lang="en">masks</span><span lang="de">Masken</span><small>SAM2</small></li>
+                <li><span lang="en">3D hand</span><span lang="de">3D-Hand</span><small>HaMeR</small></li>
+                <li class="is-open"><span lang="en">robot</span><span lang="de">Roboter</span><small><span lang="en">next</span><span lang="de">als Nächstes</span></small></li>
+              </ol>
+            </div>
+            <figure class="home-v2d__media">
+              <div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/home/v2d-handpose.jpg" src="./media/home/v2d-handpose.mp4"></video></div>
+              <figcaption class="caption"><span class="chip chip--concept"><span lang="en">estimate</span><span lang="de">Schätzung</span></span> <span lang="en">The estimated 3D hand from three angles, 193 frames. The person in the source video is not shown.</span><span lang="de">Die geschätzte 3D-Hand aus drei Blickwinkeln, 193 Bilder. Die Person im Ausgangsvideo wird nicht gezeigt.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface home-time" id="timeline" data-present-center=".section__head">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 07 · <span lang="en">Timeline &amp; milestones</span><span lang="de">Zeitplan &amp; Meilensteine</span></p>
+            <h2 data-split><span lang="en">From kick-off to closing presentation.</span><span lang="de">Vom Kick-off zur Abschlusspräsentation.</span></h2>
+          </div>
+          <div class="home-time__bar" aria-hidden="true" data-present-stop data-present-center data-present-span=".home-phases" data-present-pad="2.2"><span class="home-time__fill"></span><span class="home-time__now"><span lang="en">status · 9 Dec</span><span lang="de">Stand · 9. Dez.</span></span></div>
+          <ol class="home-phases" data-time>
+          <li class="home-phase">
+            <p class="home-phase__k"><b><span lang="en">Jan – Jul</span><span lang="de">Jan. – Juli</span></b><span><span lang="en">Set up</span><span lang="de">Aufbauen</span></span></p>
+            <ol class="home-phase__list">
+              <li class="home-ms"><time datetime="2026-01-27">27.01.</time><h4><span lang="en">First kick-off</span><span lang="de">Erstes Kick-off</span></h4><p><span lang="en">thyssenkrupp and ESF meet; ZeMA becomes the test field.</span><span lang="de">thyssenkrupp und ESF treffen sich; ZeMA wird Testfeld.</span></p></li>
+              <li class="home-ms"><time datetime="2026-06-08">08.06.</time><h4><span lang="en">Consortium kick-off</span><span lang="de">Konsortial-Kick-off</span></h4><p><span lang="en">10 participants at the ESF Open Space.</span><span lang="de">10 Teilnehmende im ESF Open Space.</span></p></li>
+              <li class="home-ms"><time datetime="2026-07-11">11.–12.07.</time><h4><span lang="en">DreamGen</span><span lang="de">DreamGen</span></h4><p><span lang="en">A world model dreams 50 synthetic robot videos.</span><span lang="de">Ein Weltmodell träumt 50 synthetische Roboter-Videos.</span></p></li>
+              <li class="home-ms home-ms--key"><time datetime="2026-07-17">17.–18.07.</time><h4><span lang="en">Robot Day at ZeMA</span><span lang="de">Robot Day im ZeMA</span></h4><p><span lang="en">First live data: LiDAR, 29 body motors at 1,042 Hz.</span><span lang="de">Erste Live-Daten: LiDAR, 29 Körpermotoren mit 1.042 Hz.</span></p></li>
+              <li class="home-ms"><time datetime="2026-07-23">23.07.</time><h4><span lang="en">UC-02 rescoped</span><span lang="de">UC-02 neu zugeschnitten</span></h4><p><span lang="en">From air-leak detection to decorating ceramics.</span><span lang="de">Von Leckortung zur Keramik-Dekoration.</span></p></li>
+              <li class="home-ms"><time datetime="2026-07-30">30.07.</time><h4><span lang="en">Discoverer+ live</span><span lang="de">Discoverer+ live</span></h4><p><span lang="en">5,000 GPU-hours on the EU supercomputer.</span><span lang="de">5.000 GPU-Stunden am EU-Supercomputer.</span></p></li>
+            </ol>
+          </li>
+          <li class="home-phase">
+            <p class="home-phase__k"><b><span lang="en">Aug – Sep</span><span lang="de">Aug. – Sep.</span></b><span><span lang="en">Measure</span><span lang="de">Messen</span></span></p>
+            <ol class="home-phase__list">
+              <li class="home-ms"><time datetime="2026-08-10">10.08.</time><h4><span lang="en">Agent mode</span><span lang="de">Agentenmodus</span></h4><p><span lang="en">Sentence → plan → G1 movement, in simulation.</span><span lang="de">Satz → Plan → G1-Bewegung, in der Simulation.</span></p></li>
+              <li class="home-ms home-ms--key"><time datetime="2026-08-30">30.08.</time><h4><span lang="en">Ten models, one protocol</span><span lang="de">Zehn Modelle, ein Protokoll</span></h4><p><span lang="en">500 episodes, 9 apple positions; all 4 pre-registered predictions came true.</span><span lang="de">500 Episoden, 9 Apfelpositionen; alle 4 vorab registrierten Vorhersagen trafen ein.</span></p></li>
+              <li class="home-ms"><time datetime="2026-09-03">03.09.</time><h4><span lang="en">Partners’ parts at ZeMA</span><span lang="de">Partnerteile im ZeMA</span></h4><p><span lang="en">Own 260-episode dataset enters training.</span><span lang="de">Eigener 260-Episoden-Datensatz geht ins Training.</span></p></li>
+              <li class="home-ms"><time datetime="2026-09-08">08.–09.09.</time><h4><span lang="en">Two silent bugs found</span><span lang="de">Zwei stille Fehler gefunden</span></h4><p><span lang="en">56&nbsp;% of trials ended too early; 546 re-measured.</span><span lang="de">56&nbsp;% der Versuche endeten zu früh; 546 neu gemessen.</span></p></li>
+              <li class="home-ms"><time datetime="2026-09-12">12.–15.09.</time><h4><span lang="en">Sheet metal trained</span><span lang="de">Blech trainiert</span></h4><p><span lang="en">Audited to 200 episodes, GR00T Run A in 43 minutes.</span><span lang="de">Auf 200 Episoden geprüft, GR00T Lauf A in 43 Minuten.</span></p></li>
+            </ol>
+          </li>
+          <li class="home-phase">
+            <p class="home-phase__k"><b><span lang="en">Oct</span><span lang="de">Okt.</span></b><span><span lang="en">Fix and extend</span><span lang="de">Beheben und erweitern</span></span></p>
+            <ol class="home-phase__list">
+              <li class="home-ms home-ms--key"><time datetime="2026-10-01">01.10.</time><h4><span lang="en">MS1 confirmed</span><span lang="de">MS1 bestätigt</span></h4><p><span lang="en">Half-time report: architecture in place, integration running.</span><span lang="de">Halbzeitbericht: Architektur steht, Integration läuft.</span></p></li>
+              <li class="home-ms"><time datetime="2026-10-15">15.10.</time><h4><span lang="en">Data-prep fix</span><span lang="de">Datenaufbereitung behoben</span></h4><p><span lang="en">Videos copied byte for byte, verified on 804 files.</span><span lang="de">Videos byte-genau kopiert, an 804 Dateien geprüft.</span></p></li>
+              <li class="home-ms"><time datetime="2026-10-17">17.10.</time><h4><span lang="en">Quest 3 drives the real G1</span><span lang="de">Quest 3 steuert den echten G1</span></h4><p><span lang="en">Through our platform, with dead-man switch and E-stop latch.</span><span lang="de">Über unsere Plattform, mit Totmannschalter und Not-Halt-Sperre.</span></p></li>
+              <li class="home-ms"><time datetime="2026-10-19">19.10.</time><h4><span lang="en">33 of 39 in simulation</span><span lang="de">33 von 39 in der Simulation</span></h4><p><span lang="en">Own fine-tune catches up at one apple position. Across nine positions (re-measured in November): 26 of 50.</span><span lang="de">Eigenes Training holt an einer Apfelposition auf. Über neun Positionen (Neumessung im November): 26 von 50.</span></p></li>
+              <li class="home-ms"><time datetime="2026-10-25">25.10.</time><h4><span lang="en">Halle 10 twin online</span><span lang="de">Zwilling der Halle 10 online</span></h4><p><span lang="en">Video2World: the ZeMA hall rebuilt in 3D.</span><span lang="de">Video2World: die ZeMA-Halle in 3D nachgebaut.</span></p></li>
+            </ol>
+          </li>
+          <li class="home-phase home-phase--now">
+            <p class="home-phase__k"><b><span lang="en">Nov – Dec</span><span lang="de">Nov. – Dez.</span></b><span><span lang="en">Show</span><span lang="de">Zeigen</span></span></p>
+            <ol class="home-phase__list">
+              <li class="home-ms"><time datetime="2026-11-12">12.11.</time><h4><span lang="en">Wrist cameras + Jetson Thor</span><span lang="de">Handkameras + Jetson Thor</span></h4><p><span lang="en">New sheet-metal dataset recorded at ZeMA.</span><span lang="de">Neuer Blech-Datensatz im ZeMA aufgenommen.</span></p></li>
+              <li class="home-ms home-ms--key"><time datetime="2026-11-25">25.11.</time><h4><span lang="en">Closing presentation</span><span lang="de">Abschlusspräsentation</span></h4><p><span lang="en">FabConnection #3 at East Side Fab. The G1 walked and waved live on stage, teleoperated from a colleague’s phone.</span><span lang="de">FabConnection #3 in der East Side Fab. Der G1 lief und winkte live auf der Bühne, ferngesteuert über das Handy eines Kollegen.</span></p></li>
+              <li class="home-ms home-ms--now"><time datetime="2026-12-09">09.12.</time><h4><span lang="en">Status of this page</span><span lang="de">Stand dieser Seite</span></h4><p><span lang="en">As of 9 December 2026.</span><span lang="de">Stand 9. Dezember 2026.</span></p></li>
+              <li class="home-ms home-ms--plan"><time datetime="2026-12-10">10.12.</time><h4><span lang="en">Final jour fixe</span><span lang="de">Finaler Jour fixe</span></h4><p><span lang="en">On the agenda: demonstrator, UC-02 path, next tests on the real G1.</span><span lang="de">Auf der Agenda: Demonstrator, UC-02-Weg, nächste Tests am echten G1.</span></p></li>
+              <li class="home-ms home-ms--plan home-ms--key"><time datetime="2026-12"><span lang="en">End Dec</span><span lang="de">Ende Dez.</span></time><h4><span lang="en">MS2</span><span lang="de">MS2</span></h4><p><span lang="en">Demonstrator at ZeMA, final report.</span><span lang="de">Demonstrator im ZeMA, Abschlussbericht.</span></p></li>
+            </ol>
+          </li>
+          </ol>
+          <p class="small text-muted home-time__hint"><span class="home-time__key home-time__key--done"></span><span lang="en">done</span><span lang="de">erledigt</span> <span class="home-time__key home-time__key--now"></span><span lang="en">status</span><span lang="de">Stand</span> <span class="home-time__key home-time__key--plan"></span><span lang="en">planned</span><span lang="de">geplant</span> <span>· <span lang="en">All dates 2026.</span><span lang="de">Alle Daten 2026.</span></span></p>
+        </div>
+      </section>
+
+      <section class="section home-learn" id="learnings" data-present-center=".section__head" data-present-span=".home-flips">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 08 · <span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></p>
+            <h2 data-split><span lang="en">What six months of measuring taught us.</span><span lang="de">Was uns sechs Monate Messen gelehrt haben.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Tap a card to flip it. Each number is a lesson you can reuse.</span><span lang="de">Tippen Sie auf eine Karte. Jede Zahl ist eine Lektion zum Mitnehmen.</span></p>
+          </div>
+          <div class="home-flips" data-reveal-stagger="0.06">
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>0 → 14<small>/20</small></b><span><span lang="en">Calibrate first</span><span lang="de">Erst kalibrieren</span><small class="home-flip__take"><span lang="en">or you measure the simulation, not the model</span><span lang="de">sonst misst man die Simulation, nicht das Modell</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">Calibrate the simulation against reality first, or you measure the simulation, not the model. Calibration took the reference from 0 to 14 of 20 grasps in simulation.</span><span lang="de">Erst die Simulation gegen die Realität kalibrieren, sonst misst man die Simulation, nicht das Modell. Die Kalibrierung brachte die Referenz in der Simulation von 0 auf 14 von 20 Griffen.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>6<small> cm</small></b><span><span lang="en">Precision is the lever</span><span lang="de">Präzision ist der Hebel</span><small class="home-flip__take"><span lang="en">recognition and planning already work</span><span lang="de">Erkennen und Planen klappen schon</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">The lever is precision in the last few centimetres; recognition and planning already work.</span><span lang="de">Der Hebel ist Präzision auf den letzten Zentimetern; Erkennen und Planen klappen schon.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>3×</b><span><span lang="en">Offline accuracy misleads</span><span lang="de">Offline-Genauigkeit täuscht</span><small class="home-flip__take"><span lang="en">3× better imitation, still worse grasps</span><span lang="de">3× besser nachgebildet, trotzdem schlechter gegriffen</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">A model can imitate its training data 3× better and still grasp worse. Offline accuracy says nothing about grasp success.</span><span lang="de">Ein Modell kann seine Trainingsdaten 3× besser nachbilden und trotzdem schlechter greifen. Offline-Genauigkeit sagt nichts über den Greiferfolg.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>17 → 1</b><span><span lang="en">Invisible differences</span><span lang="de">Unsichtbare Unterschiede</span><small class="home-flip__take"><span lang="en">one video re-encode, no error message (simulation)</span><span lang="de">ein Video-Neukodieren, keine Fehlermeldung (Simulation)</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">In simulation, one video re-encode took the reference model from 17 to 1 grasp of 39, without a single error message. Invisible train/serve differences cost more than any hyperparameter. Fixed and verified since October; the grasp re-test is still to come.</span><span lang="de">In der Simulation brachte ein einziges Video-Neukodieren das Referenzmodell von 17 auf 1 Griff von 39, ohne eine einzige Fehlermeldung. Unsichtbare Unterschiede zwischen Training und Betrieb kosten mehr als jeder Hyperparameter. Seit Oktober behoben und geprüft; der Greiftest dazu kommt noch.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>80–150</b><span><span lang="en">demos per task</span><span lang="de">Demos pro Aufgabe</span><small class="home-flip__take"><span lang="en">teleoperation time is scarce, not compute</span><span lang="de">knapp ist Teleoperationszeit, nicht Rechenleistung</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">Every task needs its own fine-tune on 80 – 150 demonstrations. The scarce resource is human teleoperation time, not compute. A model that needs 50 instead of 150 demos is worth more to an SME than five more points of success rate.</span><span lang="de">Jede Aufgabe braucht ein eigenes Fine-Tuning auf 80 – 150 Demonstrationen. Knapp ist menschliche Teleoperationszeit, nicht Rechenleistung. Ein Modell mit 50 statt 150 Demos ist für den Mittelstand mehr wert als fünf Prozentpunkte mehr Erfolg.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b><span lang="en">2.9–4.6</span><span lang="de">2,9–4,6</span><small>/s</small></b><span><span lang="en">Train far, infer near</span><span lang="de">Fern trainieren, nah folgern</span><small class="home-flip__take"><span lang="en">the onboard computer is too slow for a VLA</span><span lang="de">der Bordrechner ist zu langsam für ein VLA</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">Training belongs in the data centre, inference next to the robot. The G1's onboard computer reaches only 2.9 – 4.6 decisions per second, too slow for a VLA.</span><span lang="de">Training gehört ins Rechenzentrum, Inferenz neben den Roboter. Der Bordrechner des G1 schafft nur 2,9 – 4,6 Entscheidungen pro Sekunde, zu langsam für ein VLA.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>56<small> %</small></b><span><span lang="en">When does a run end?</span><span lang="de">Wann endet ein Lauf?</span><small class="home-flip__take"><span lang="en">a wrong stop rule cut trials short</span><span lang="de">eine falsche Abbruchbedingung beendete Versuche zu früh</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">Our costliest mistake, now a checklist question: a wrong termination condition, not a wrong success definition, cut 56&nbsp;% of trials short.</span><span lang="de">Unser teuerster Fehler, heute eine Frage der Checkliste: Eine falsche Abbruchbedingung, keine falsche Erfolgsdefinition, beendete 56&nbsp;% der Versuche zu früh.</span></span>
+            </span></button>
+            <button type="button" class="home-flip home-flip--new" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>7 <small>vs</small> 19</b><span><span lang="en">One run proves nothing</span><span lang="de">Ein Lauf beweist nichts</span><small class="home-flip__take"><span lang="en">same recipe, other seed (simulation): measure in pairs</span><span lang="de">gleiches Rezept, anderer Zufallsstart (Simulation): in Paaren messen</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">7 vs 19 of 39 in simulation: same recipe, different random seed. Seed variance is as large as the effects we look for, so we now measure in pairs and pool the results.</span><span lang="de">7 gegen 19 von 39 in der Simulation: gleiches Rezept, anderer Zufallsstart. Die Streuung ist so groß wie die gesuchten Effekte; deshalb messen wir jetzt in Paaren und fassen zusammen.</span></span>
+            </span></button>
+            <button type="button" class="home-flip home-flip--new" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>4</b><span><span lang="en">Bugs only reality finds</span><span lang="de">Fehler, die nur die Realität findet</span><small class="home-flip__take"><span lang="en">the real robot catches what simulation misses</span><span lang="de">der echte Roboter findet, was die Simulation übersieht</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">4 bugs showed up only on the real robot and the real headset, for example a Dex3 motor stall at grip depth 0.9. The real robot catches what simulation misses.</span><span lang="de">4 Fehler zeigten sich nur am echten Roboter und echten Headset, etwa ein blockierender Dex3-Motor bei Grifftiefe 0,9. Der echte Roboter findet, was die Simulation übersieht.</span></span>
+            </span></button>
+            <button type="button" class="home-flip" aria-pressed="false"><span class="home-flip__in">
+              <span class="home-flip__front"><b>43 · 22</b><span><span lang="en">Show your errors</span><span lang="de">Fehler zeigen</span><small class="home-flip__take"><span lang="en">22 retracted findings are why the 43 hold</span><span lang="de">22 zurückgezogene Befunde machen die 43 belastbar</span></small></span></span>
+              <span class="home-flip__back"><span lang="en">22 retracted findings (as of 25.09.) are not a flaw. They are why the 43 confirmed ones hold. Write the expectation down before the experiment. A test that is always green tests nothing.</span><span lang="de">22 zurückgezogene Befunde (Stand 25.09.) sind kein Makel, sondern der Grund, warum die 43 bestätigten belastbar sind. Erwartung vor dem Experiment aufschreiben. Ein Test, der immer grün ist, testet nichts.</span></span>
+            </span></button>
+          </div>
+
+          <div class="split home-learn__tools" data-present-stop data-present-center>
+            <div class="card card--elevated brackets home-nine"><span class="brackets__tl"></span>
+              <p class="eyebrow">// <span lang="en">Take this to your next vendor meeting</span><span lang="de">Für Ihr nächstes Herstellergespräch</span></p>
+              <h3><span lang="en">Nine questions to ask any robot vendor</span><span lang="de">Neun Fragen an jeden Roboterhersteller</span></h3>
+              <ol class="home-nine__list" data-nine>
+                <li><span lang="en">How is success defined, as a rule?</span><span lang="de">Wie ist Erfolg als Regel definiert?</span></li>
+                <li><span lang="en">How many trials?</span><span lang="de">Wie viele Versuche?</span></li>
+                <li><span lang="en">Can the best run be repeated?</span><span lang="de">Lässt sich der beste Lauf wiederholen?</span></li>
+                <li><span lang="en">What was expected beforehand?</span><span lang="de">Was wurde vorher erwartet?</span></li>
+                <li><span lang="en">How many object poses?</span><span lang="de">Wie viele Objektlagen?</span></li>
+                <li><span lang="en">What is the licence of the weights?</span><span lang="de">Welche Lizenz haben die Gewichte?</span></li>
+                <li><span lang="en">When does a run end?</span><span lang="de">Wann endet ein Lauf?</span></li>
+                <li><span lang="en">Same inputs in operation as in training?</span><span lang="de">Gleiche Eingaben im Betrieb wie im Training?</span></li>
+                <li><span lang="en">What is the result in a second environment?</span><span lang="de">Was ist das Ergebnis in einer zweiten Umgebung?</span></li>
+              </ol>
+              <button type="button" class="btn btn--outline btn--sm" data-copy-nine data-magnetic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label><span lang="en">Copy checklist</span><span lang="de">Checkliste kopieren</span></span></button>
+            </div>
+            <div class="home-pilot">
+              <h3 class="eyebrow home-pilot__title">// <span lang="en">Three steps to a pilot</span><span lang="de">Drei Schritte zum Piloten</span></h3>
+              <ol class="home-pilot__steps">
+                <li data-reveal="right"><b>1</b><div><h4><span lang="en">Validate</span><span lang="de">Validieren</span> <small>· 1 <span lang="en">day</span><span lang="de">Tag</span></small></h4><p class="small text-secondary"><span lang="en">Is it a robot job at all? Cycle times, variants, forces on the table.</span><span lang="de">Ist es überhaupt ein Roboterjob? Taktzeiten, Varianten, Kräfte auf den Tisch.</span></p></div></li>
+                <li data-reveal="right" data-reveal-delay="0.1"><b>2</b><div><h4><span lang="en">Pilot</span><span lang="de">Pilot</span> <small>· 3 – 6 <span lang="en">months</span><span lang="de">Monate</span></small></h4><p class="small text-secondary"><span lang="en">50 – 200 demonstrations, with a human fallback.</span><span lang="de">50 – 200 Demonstrationen, mit menschlicher Rückfallebene.</span></p></div></li>
+                <li data-reveal="right" data-reveal-delay="0.2"><b>3</b><div><h4><span lang="en">Scale</span><span lang="de">Skalieren</span></h4><p class="small text-secondary"><span lang="en">Once the value is proven.</span><span lang="de">Sobald der Nutzen belegt ist.</span></p></div></li>
+              </ol>
+              <div class="home-safety">
+                <span class="chip chip--orange"><span lang="en">Safety</span><span lang="de">Sicherheit</span></span>
+                <p class="small text-secondary"><span lang="en">A VLA may plan motion, but must never own safety functions. The EU Machinery Regulation 2023/1230 applies from 20.01.2027.</span><span lang="de">Ein VLA darf Bewegungen planen, aber nie Sicherheitsfunktionen übernehmen. Die EU-Maschinenverordnung 2023/1230 gilt ab 20.01.2027.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface home-future" id="future" data-present-center=".section__head" data-present-span=".home-stages">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 09 · <span lang="en">What we expect next</span><span lang="de">Was wir als Nächstes erwarten</span></p>
+            <h2 data-split><span lang="en">Not one brain, but the right one for the task.</span><span lang="de">Nicht ein Gehirn, sondern das richtige für die Aufgabe.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Where cognitive robots in industry are heading, in four stages. Select one.</span><span lang="de">Wohin sich kognitive Roboter in der Industrie entwickeln, in vier Stufen. Wählen Sie eine.</span></p>
+          </div>
+
+          <div class="home-stages" data-stages>
+            <div class="home-stages__rail" role="tablist" aria-label="Four stages" data-aria-de="Vier Stufen">
+              <button type="button" role="tab" aria-selected="false" data-stage="0"><b>RL</b><small><span lang="en">fixed tasks</span><span lang="de">feste Aufgaben</span></small></button>
+              <button type="button" role="tab" aria-selected="true" data-stage="1"><b>VLA</b><small><span lang="en">known tasks, variants</span><span lang="de">bekannte Aufgaben, Varianten</span></small></button>
+              <button type="button" role="tab" aria-selected="false" data-stage="2"><b>WAM</b><small><span lang="en">new tasks</span><span lang="de">neue Aufgaben</span></small></button>
+              <button type="button" role="tab" aria-selected="false" data-stage="3"><b>JEPA</b><small><span lang="en">possible next stage</span><span lang="de">mögliche nächste Stufe</span></small></button>
+              <span class="home-stages__glow" aria-hidden="true"></span>
+            </div>
+            <div class="home-stages__panels">
+              <div class="home-stage" role="tabpanel" data-panel="0" hidden>
+                <h3><span lang="en">Reinforcement learning</span><span lang="de">Reinforcement Learning</span> <span class="chip chip--concept"><span lang="en">today</span><span lang="de">heute</span></span></h3>
+                <p class="text-secondary"><span lang="en">For fixed tasks, close to 100&nbsp;% today (literature and vendor practice). Walking and balance are already delivered by the vendor this way. It is the fast body controller at the bottom of the stack.</span><span lang="de">Für feste Aufgaben heute nahe 100&nbsp;% (Literatur und Herstellerpraxis). Gehen und Balance liefert der Hersteller bereits so. Es ist der schnelle Körperregler ganz unten im Stack.</span></p>
+              </div>
+              <div class="home-stage" role="tabpanel" data-panel="1">
+                <h3><span lang="en">Vision-Language-Action</span><span lang="de">Vision-Language-Action</span> <span class="chip chip--orange"><span lang="en">pilot</span><span lang="de">Pilot</span></span></h3>
+                <p class="text-secondary"><span lang="en">For known tasks with variants: roughly 12 – 60&nbsp;% success in published studies (literature, our summary; our own simulation: 52 – 87&nbsp;% on one apple task). Ready for supervised pilots today; unattended series production comes later.</span><span lang="de">Für bekannte Aufgaben mit Varianten: in veröffentlichten Studien grob 12 – 60&nbsp;% Erfolg (Literatur, unsere Zusammenfassung; eigene Simulation: 52 – 87&nbsp;% bei einer Apfelaufgabe). Heute reif für begleitete Piloten; unbeaufsichtigter Serienbetrieb kommt später.</span></p>
+                <ol class="home-stage__years">
+                  <li><b>2026</b><span><span lang="en">lab and supervised pilots</span><span lang="de">Labor und begleitete Piloten</span></span></li>
+                  <li><b>2027–28</b><span><span lang="en">first series stations with narrow tasks</span><span lang="de">erste Serienstationen mit engen Aufgaben</span></span></li>
+                  <li><b>2028+</b><span><span lang="en">broader use, with a fallback</span><span lang="de">breiterer Einsatz, mit Rückfallebene</span></span></li>
+                </ol>
+              </div>
+              <div class="home-stage" role="tabpanel" data-panel="2" hidden>
+                <h3><span lang="en">World-action models</span><span lang="de">World-Action-Modelle</span> <span class="chip chip--concept"><span lang="en">research</span><span lang="de">Forschung</span></span></h3>
+                <p class="text-secondary"><span lang="en">For new tasks without demonstrations. We expect them to become planners over VLAs in 1 – 3 years, first as data generators and simulators. Our own pre-experiment: a world model dreamed 50 synthetic robot videos; whether such data improves a policy is the next question. Three of our 40 trained models are already world-action models. NVIDIA announced GR00T 2, a world-action model, on 9 November; code is announced for December; whether and under which licence the weights will be released is not announced yet. Its numbers are vendor claims, not measured by us.</span><span lang="de">Für neue Aufgaben ohne Demonstrationen. Wir erwarten sie in 1 – 3 Jahren als Planer über VLAs, zuerst als Datengenerator und Simulator. Unser eigener Vorversuch: Ein Weltmodell träumte 50 synthetische Robotervideos; ob solche Daten eine Policy verbessern, ist die nächste Frage. Drei unserer 40 trainierten Modelle sind bereits World-Action-Modelle. NVIDIA hat am 9. November GR00T 2 angekündigt, ein World-Action-Modell; der Code ist für Dezember angekündigt; ob und unter welcher Lizenz die Gewichte erscheinen, ist noch nicht bekannt. Seine Zahlen sind Herstellerangaben, nicht von uns gemessen.</span></p>
+              </div>
+              <div class="home-stage" role="tabpanel" data-panel="3" hidden>
+                <h3>JEPA <span class="chip chip--concept"><span lang="en">outlook</span><span lang="de">Ausblick</span></span></h3>
+                <p class="text-secondary"><span lang="en">Models that predict in an abstract representation instead of pixels. A possible next stage; relevant for industry from 2028 at the earliest.</span><span lang="de">Modelle, die in einer abstrakten Repräsentation statt in Pixeln vorhersagen. Eine mögliche nächste Stufe; für die Industrie frühestens ab 2028 relevant.</span></p>
+              </div>
+              <p class="small text-muted"><span lang="en">The timeline is the project team's estimate.</span><span lang="de">Die Zeitachse ist eine Einschätzung des Projektteams.</span></p>
+            </div>
+          </div>
+
+          <div class="split home-future__split" data-present-stop data-present-center>
+            <div class="home-stack" data-stack role="img" aria-label="Layered robot brain: a language model plans, a VLA moves the hands, an RL controller keeps balance" data-aria-de="Robotergehirn in Schichten: Ein Sprachmodell plant, ein VLA bewegt die Hände, ein RL-Regler hält die Balance">
+              <div class="home-stack__layer home-stack__layer--bot" aria-hidden="true"></div>
+              <div class="home-stack__layer home-stack__layer--mid" aria-hidden="true"></div>
+              <div class="home-stack__layer home-stack__layer--top" aria-hidden="true"></div>
+              <p class="home-stack__tag home-stack__tag--top" aria-hidden="true"><b><span lang="en">Language model</span><span lang="de">Sprachmodell</span></b><span><span lang="en">plans: “put the plates in the box”</span><span lang="de">plant: „lege die Bleche in die Kiste“</span></span></p>
+              <p class="home-stack__tag home-stack__tag--mid" aria-hidden="true"><b>VLA</b><span><span lang="en">moves the hands, a few times per second</span><span lang="de">bewegt die Hände, mehrmals pro Sekunde</span></span></p>
+              <p class="home-stack__tag home-stack__tag--bot" aria-hidden="true"><b><span lang="en">RL body controller</span><span lang="de">RL-Körperregler</span></b><span><span lang="en">keeps balance, fast</span><span lang="de">hält die Balance, schnell</span></span></p>
+              <span class="chip chip--concept home-stack__chip"><span lang="en">concept</span><span lang="de">Konzept</span></span>
+            </div>
+            <div>
+              <h3><span lang="en">Our expectations for cognitive robots in industry</span><span lang="de">Unsere Erwartungen an kognitive Roboter in der Industrie</span></h3>
+              <ul class="home-expect" data-reveal-stagger="0.07">
+                <li><b><span lang="en">Layered brains.</span><span lang="de">Geschichtete Gehirne.</span></b> <span lang="en">A fast RL controller for the body, a VLA for the hands, a language model as planner on top.</span><span lang="de">Ein schneller RL-Regler für den Körper, ein VLA für die Hände, ein Sprachmodell als Planer obendrauf.</span></li>
+                <li><b><span lang="en">Learning from own mistakes.</span><span lang="de">Lernen aus eigenen Fehlern.</span></b> <span lang="en">VLA plus RL is the most promising next lever; published work reports 60&nbsp;% → over 90&nbsp;%.</span><span lang="de">VLA plus RL ist der vielversprechendste nächste Hebel; Veröffentlichungen berichten 60&nbsp;% → über 90&nbsp;%.</span> <span class="chip chip--concept"><span lang="en">literature</span><span lang="de">Literatur</span></span></li>
+                <li><b><span lang="en">Touch in the model.</span><span lang="de">Tastsinn im Modell.</span></b> <span lang="en">Delicate tasks like UC-02 need tactile signals and wrist cameras as inputs, not as extras.</span><span lang="de">Feinfühlige Aufgaben wie UC-02 brauchen Tastsignale und Handgelenkkameras als Eingabe, nicht als Extra.</span></li>
+                <li><b><span lang="en">Fewer demos, not more percent.</span><span lang="de">Weniger Demos statt mehr Prozent.</span></b> <span lang="en">For SMEs, the cost of teaching each task decides adoption.</span><span lang="de">Für KMU entscheiden die Kosten, jede Aufgabe beizubringen, über den Einsatz.</span></li>
+                <li><b><span lang="en">Independent measurement.</span><span lang="de">Unabhängige Messung.</span></b> <span lang="en">We offer our test bench as a service to ESF members who want to check vendor claims.</span><span lang="de">Wir bieten unseren Prüfstand als Service für ESF-Mitglieder an, die Herstellerversprechen prüfen wollen.</span></li>
+                <li><b><span lang="en">EU compute, early.</span><span lang="de">EU-Rechenleistung, früh.</span></b> <span lang="en">The EU AI Factories were the decisive lever for this project.</span><span lang="de">Die EU AI Factories waren der entscheidende Hebel dieses Projekts.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="home-next-wrap" data-present-stop data-present-center>
+            <div class="home-next card brackets"><span class="brackets__tl"></span>
+              <p class="eyebrow">// <span lang="en">What's next</span><span lang="de">Wie es weitergeht</span></p>
+              <ul class="home-next__list">
+                <li class="is-key"><span lang="en">Real G1: first autonomous trials are running and being evaluated. Next up: the new wrist-camera sheet-metal model on the G1, with a fixed sample size. Every rate comes with task, model, number of trials and date.</span><span lang="de">Echter G1: Erste autonome Versuche laufen und werden ausgewertet. Als Nächstes: das neue Blech-Modell mit Handgelenkkameras am G1, mit fester Fallzahl. Jede Quote kommt mit Aufgabe, Modell, Fallzahl und Datum.</span></li>
+                <li><span lang="en">Measure GR00T 2 and other world-action models on the same bench and on the real G1, once code and weights are out</span><span lang="de">GR00T 2 und andere World-Action-Modelle auf demselben Prüfstand und am echten G1 messen, sobald Code und Gewichte da sind</span></li>
+                <li><span lang="en">VLA + RL: let the robot learn from its own mistakes</span><span lang="de">VLA + RL: Der Roboter lernt aus eigenen Fehlern</span></li>
+                <li><span lang="en">UC-02: choose tool or adapted task with Villeroy &amp; Boch (final jour fixe, 10.12.)</span><span lang="de">UC-02: Werkzeug oder angepasste Aufgabe wählen, mit Villeroy &amp; Boch (finaler Jour fixe, 10.12.)</span></li>
+                <li><span lang="en">Hardware measurements on the G1: grip force, repeatability, latency</span><span lang="de">Hardware-Messungen am G1: Greifkraft, Wiederholgenauigkeit, Latenz</span></li>
+                <li><span lang="en">MS2 by the end of December: demonstrator at ZeMA and the final report</span><span lang="de">MS2 bis Ende Dezember: Demonstrator im ZeMA und Abschlussbericht</span></li>
+                <li><span lang="en">New own use case, sorting empty bottles: Isaac Sim scene built, the starting point for a first learned model</span><span lang="de">Neuer eigener Use Case, Leergut sortieren: Isaac-Sim-Szene gebaut, der Startpunkt für ein erstes gelerntes Modell</span></li>
+              </ul>
+            </div>
+            <div class="home-esf card card--elevated">
+              <p class="eyebrow">// <span lang="en">For ESF members</span><span lang="de">Für ESF-Mitglieder</span></p>
+              <h3><span lang="en">What stays available, free or discounted for at least three years</span><span lang="de">Was bleibt, mindestens drei Jahre kostenfrei oder vergünstigt</span></h3>
+              <ul class="home-esf__list">
+                <li><span lang="en">Final report and progress reports M1 – M4</span><span lang="de">Abschlussbericht und Fortschrittsberichte M1 – M4</span></li>
+                <li><span lang="en">The nine-questions checklist, a decision aid, the three-step plan</span><span lang="de">Die Neun-Fragen-Checkliste, eine Entscheidungshilfe, der Drei-Schritte-Plan</span></li>
+                <li><span lang="en">Our datasets in LeRobot format, on request via EmAI and ZeMA</span><span lang="de">Unsere Datensätze im LeRobot-Format, auf Anfrage über EmAI und ZeMA</span></li>
+                <li><span lang="en">Two open-source tools: g1-sensor-toolkit, g1-dex3-data-recording</span><span lang="de">Zwei Open-Source-Werkzeuge: g1-sensor-toolkit, g1-dex3-data-recording</span></li>
+                <li><span lang="en">The test bench as a service, to check vendor claims</span><span lang="de">Der Prüfstand als Service, um Herstellerversprechen zu prüfen</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section home-films" id="films" data-present-center=".section__head" data-present-span=".home-reel">
+        <div class="container">
+          <div class="section__head">
+            <p class="eyebrow" data-reveal="fade">// 10 · <span lang="en">Explainer films</span><span lang="de">Erklärfilme</span></p>
+            <h2 data-split><span lang="en">Thirty seconds each. Clear about what they show.</span><span lang="de">Je dreißig Sekunden. Klar in dem, was sie zeigen.</span></h2>
+            <p class="lead" data-reveal="up"><span lang="en">Five short films made from our robot management system’s simulation footage and telemetry, each labelled on screen with what it shows. <span class="home-hint">Drag or scroll sideways.</span></span><span lang="de">Fünf Kurzfilme aus Simulationsbildern und Telemetrie unseres Robot Management Systems, jeweils mit Einordnung im Bild (Einblendungen auf Englisch). <span class="home-hint">Seitlich ziehen oder scrollen.</span></span></p>
+          </div>
+        </div>
+        <div class="home-reel" data-reel tabindex="0" role="region" aria-label="Explainer films" data-aria-de="Erklärfilme">
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-01-go-to-the-shelf.jpg" src="./media/video/explainer-01-go-to-the-shelf.mp4"></video></div><figcaption><b>01</b> <span lang="en">Go to the shelf</span><span lang="de">Geh zum Regal</span><span class="sr-only"> · <span lang="en">Simulation: one sentence becomes a two-block plan (turn, go to the shelf), and the robot reports what it measured: 0.9975 m walked, not one metre. The base is moved kinematically, no gait policy.</span><span lang="de">Simulation: Ein Satz wird zu einem Plan aus zwei Blöcken (drehen, zum Regal gehen), und der Roboter meldet, was er gemessen hat: 0,9975 m statt einem Meter. Die Basis wird kinematisch bewegt, ohne Lauf-Policy.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-02-how-far-is-that.jpg" src="./media/video/explainer-02-how-far-is-that.mp4"></video></div><figcaption><b>02</b> <span lang="en">How far is that?</span><span lang="de">Wie weit ist das?</span><span class="sr-only"> · <span lang="en">Simulation: the LiDAR measures the distance to the shelf; only readings that agree within ±8° count, and the walk is limited by a 0.45 m clearance. The base is moved kinematically.</span><span lang="de">Simulation: Das LiDAR misst den Abstand zum Regal; nur Messungen, die innerhalb von ±8° übereinstimmen, zählen, und der Gang wird durch 0,45 m Sicherheitsabstand begrenzt. Die Basis wird kinematisch bewegt.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-03-it-was-sure.jpg" src="./media/video/explainer-03-it-was-sure.mp4"></video></div><figcaption><b>03</b> <span lang="en">It was sure</span><span lang="de">Es war sich sicher</span><span class="sr-only"> · <span lang="en">Simulation: the model reported purple crates that were not in the frame; the LiDAR ranged 78 of 100 objects, the model 0. Confidence is not evidence.</span><span lang="de">Simulation: Das Modell meldete lila Kisten, die nicht im Bild waren; das LiDAR vermaß 78 von 100 Objekten, das Modell 0. Zuversicht ist kein Beleg.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-04-nobody-programs-the-skill.jpg" src="./media/video/explainer-04-nobody-programs-the-skill.mp4"></video></div><figcaption><b>04</b> <span lang="en">Nobody programs the skill</span><span lang="de">Niemand programmiert die Fähigkeit</span><span class="sr-only"> · <span lang="en">Simulation, no policy drove this footage: a schematic of what a VLA takes in (one image, joint positions, one sentence) and puts out (8 – 16 actions at 5 Hz). The skill is demonstrated about fifty times, not programmed.</span><span lang="de">Simulation, keine Policy hat diese Aufnahmen gesteuert: Schema dessen, was ein VLA aufnimmt (ein Bild, Gelenkpositionen, ein Satz) und ausgibt (8 – 16 Aktionen mit 5 Hz). Die Fähigkeit wird etwa fünfzigmal vorgemacht, nicht programmiert.</span></span></figcaption></figure>
+          <figure class="home-film"><div class="media-frame media-frame--phone"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/explainer-05-will-it-work-here.jpg" src="./media/video/explainer-05-will-it-work-here.mp4"></video></div><figcaption><b>05</b> <span lang="en">Will it work here?</span><span lang="de">Klappt es hier?</span><span class="sr-only"> · <span lang="en">Simulation: the room is read from the scene geometry, not guessed, and a 360° LiDAR scan checks every ray. It ends with three questions: measured or estimated, what is not simulated, what if it does not know?</span><span lang="de">Simulation: Der Raum wird aus der Szenengeometrie gelesen, nicht geschätzt, und ein 360°-LiDAR-Scan prüft jeden Strahl. Am Ende stehen drei Fragen: gemessen oder geschätzt, was ist nicht simuliert, was, wenn es etwas nicht weiß?</span></span></figcaption></figure>
+        </div>
+        <div class="container">
+          <div class="grid grid--3 home-films__wide">
+            <figure data-reveal="up"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/agent-mode-scan-navigate.jpg" src="./media/video/agent-mode-scan-navigate.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> <span lang="en">Agent mode: scan the room, go to the shelf. Kinematic base, no locomotion policy.</span><span lang="de">Agentenmodus: Raum scannen, zum Regal gehen. Kinematische Basis, keine Lauf-Policy.</span></figcaption></figure>
+            <figure lang="de" data-reveal="up" data-reveal-delay="0.1"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/sim-scene-sweep.jpg" src="./media/video/sim-scene-sweep.mp4"></video></div><figcaption class="caption"><span class="chip chip--orange">sim</span> Szenen-Sweep: Tuch, näherer Apfel, Tisch +5&nbsp;cm, kleinerer Apfel.</figcaption></figure>
+            <figure data-reveal="up" data-reveal-delay="0.2"><div class="media-frame"><video data-autoplay muted playsinline loop preload="none" poster="./media/video/cosmos-var-banana-distractor.jpg" src="./media/video/cosmos-var-banana-distractor.mp4"></video></div><figcaption class="caption"><span class="chip chip--concept"><span lang="en">generated</span><span lang="de">generiert</span></span> <span lang="en">World-model variant that was never recorded. Shown as an example, not scored.</span><span lang="de">Weltmodell-Variante, nie aufgenommen. Als Beispiel gezeigt, nicht bewertet.</span></figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface home-partners" id="partners" data-present-center=".section__head" data-present-span=".home-partners__hero">
+        <div class="container">
+          <div class="section__head section__head--center">
+            <p class="eyebrow" data-reveal="fade">// 11 · <span lang="en">Partners</span><span lang="de">Partner</span></p>
+            <h2 data-split><span lang="en">Built in Saarland, together.</span><span lang="de">Gebaut im Saarland, gemeinsam.</span></h2>
+          </div>
+          <div class="home-partners__hero">
+            <article class="home-partner home-spot" data-tilt data-reveal="left">
+              <div class="home-partner__logo"><img src="./brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member badge" width="96" height="96" /></div>
+              <p class="btn__label-mono text-orange"><span lang="en">Innovation program &amp; funding frame</span><span lang="de">Innovationsprogramm &amp; Förderrahmen</span></p>
+              <h3>East Side Fab e.V.</h3>
+              <p class="text-secondary"><span lang="en">The innovation community in Saarland and the frame of this project: application, kick-off, a jour fixe every two weeks. Results stay available to ESF members free or at a discount for at least three years. The public closing presentation took place on 25.11.2026 at FabConnection #3.</span><span lang="de">Die Innovationsgemeinschaft im Saarland und der Rahmen dieses Projekts: Antrag, Kick-off, Jour fixe alle zwei Wochen. Die Ergebnisse stehen ESF-Mitgliedern mindestens drei Jahre kostenfrei oder vergünstigt zur Verfügung. Die öffentliche Abschlusspräsentation fand am 25.11.2026 auf der FabConnection #3 statt.</span></p>
+              <p class="small text-muted"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+              <a class="home-partner__link" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener"><span lang="en">Project page at ESF</span><span lang="de">Projektseite bei der ESF</span> ↗</a>
+            </article>
+            <article class="home-partner home-spot" data-tilt data-reveal="right">
+              <div class="home-partner__logo home-partner__logo--word" aria-hidden="true">ZeMA</div>
+              <p class="btn__label-mono text-orange"><span lang="en">Implementation &amp; G1 testbed</span><span lang="de">Umsetzung &amp; G1-Testfeld</span></p>
+              <h3>ZeMA gGmbH</h3>
+              <p class="text-secondary"><span lang="en">Zentrum für Mechatronik und Automatisierungstechnik, Saarbrücken. Hosts the G1, the lab and the RTX 5090 workstation, co-leads the work packages from exploration to demonstrator, and co-recorded the VR teleoperation datasets.</span><span lang="de">Zentrum für Mechatronik und Automatisierungstechnik, Saarbrücken. Stellt G1, Labor und RTX-5090-Workstation, leitet die Arbeitspakete von der Exploration bis zum Demonstrator mit und hat die VR-Teleoperationsdatensätze mit aufgezeichnet.</span></p>
+              <div class="home-partner__facts">
+                <span><b>2009</b><small><span lang="en">founded</span><span lang="de">gegründet</span></small></span>
+                <span><b><span lang="en">4,000 m²</span><span lang="de">4.000 m²</span></b><small><span lang="en">testbed, two halls</span><span lang="de">Testfeld, zwei Hallen</span></small></span>
+                <span><b>25+</b><small><span lang="en">robots in the MRK4.0 lab</span><span lang="de">Roboter im MRK4.0-Labor</span></small></span>
+              </div>
+              <a class="home-partner__link" href="https://www.zema.de/" target="_blank" rel="noopener">zema.de ↗</a>
+            </article>
+          </div>
+          <p class="eyebrow home-partners__wall" data-present-only data-present-stop data-present-center data-present-span="#partners .home-bigquote">// <span lang="en">More partners</span><span lang="de">Weitere Partner</span></p>
+          <div class="home-partners__more" data-reveal-stagger="0.06">
+            <div class="home-mini"><span class="partner__emai"><img src="./brand/emai-icon-v2.svg" alt="" width="28" height="28" />Em<b>AI</b></span><small><span lang="en">Project lead: concept, training, evaluation, test bench</span><span lang="de">Projektleitung: Konzept, Training, Evaluation, Prüfstand</span></small></div>
+            <div class="home-mini"><strong>thyssenkrupp Automotive Body Solutions</strong><small><span lang="en">Application partner · UC-01</span><span lang="de">Anwendungspartner · UC-01</span></small></div>
+            <div class="home-mini"><strong>Villeroy &amp; Boch</strong><small><span lang="en">Application partner · UC-02</span><span lang="de">Anwendungspartner · UC-02</span></small></div>
+            <div class="home-mini"><strong>Woll Maschinenbau</strong><small><span lang="en">Consortium partner</span><span lang="de">Konsortialpartner</span></small></div>
+            <div class="home-mini"><strong>EuroHPC JU · Discoverer+</strong><small><span lang="en">5,000 GPU-hours of compute</span><span lang="de">5.000 GPU-Stunden Rechenzeit</span></small></div>
+          </div>
+          <blockquote class="home-bigquote home-bigquote--sm" data-reveal="blur">
+            <p><span lang="en">“Without the EU supercomputer, the project would not have been possible. We thank ZeMA for robot, lab and workstation.”</span><span lang="de">„Ohne den EU-Supercomputer wäre das Projekt nicht machbar gewesen. Dem ZeMA danken wir für Roboter, Labor und Workstation.“</span></p>
+            <cite><span lang="en">HNNA interim report (as of 25.09.2026), acknowledgements</span><span lang="de">HNNA-Zwischenbericht (Stand 25.09.2026), Danksagung</span></cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="home-end" id="contact" aria-labelledby="end-title">
+        <div class="home-end__grid bg-dots" aria-hidden="true"></div>
+        <div class="container home-end__inner">
+          <p class="eyebrow" data-reveal="fade">// Humans Need Not Apply? · <span lang="en">June – December 2026</span><span lang="de">Juni – Dezember 2026</span></p>
+          <h2 class="home-end__title" id="end-title" data-split><span lang="en">In the lab: <span class="text-teal">yes.</span><br>In series production: <span class="text-orange">not yet.</span></span><span lang="de">Im Labor: <span class="text-teal">ja.</span><br>Im Serienbetrieb: <span class="text-orange">noch nicht.</span></span></h2>
+          <ul class="home-end__nums" data-reveal-stagger="0.08">
+            <li><b>34<small>/39</small></b><span><span lang="en">best open model, calibrated scene, data as of 09.09.</span><span lang="de">bestes offenes Modell, kalibrierte Szene, Stand 09.09.</span></span><i><span lang="en">sim</span><span lang="de">Sim.</span></i></li>
+            <li><b>33<small>/39</small></b><span><span lang="en">our own training, one apple position</span><span lang="de">eigenes Training, eine Apfelposition</span></span><i><span lang="en">sim</span><span lang="de">Sim.</span></i></li>
+            <li><b>26<small>/50</small></b><span><span lang="en">our best, across nine positions</span><span lang="de">unser bestes, über neun Positionen</span></span><i><span lang="en">sim</span><span lang="de">Sim.</span></i></li>
+            <li class="is-goal"><b>&gt;99<small> %</small></b><span><span lang="en">what series production needs</span><span lang="de">was der Serienbetrieb braucht</span></span><i><span lang="en">target</span><span lang="de">Ziel</span></i></li>
+          </ul>
+          <p class="home-end__claim" data-reveal="up"><span lang="en">Measured first. Next: the real G1.</span><span lang="de">Erst gemessen. Als Nächstes: der echte G1.</span></p>
+          <div class="btn-row home-end__btns" data-reveal="up">
+            <a class="btn btn--primary" href="virtual-tour/" data-magnetic><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a>
+            <a class="btn btn--secondary" href="use-cases/thyssenkrupp-sheet-metal/" data-magnetic><span lang="en">Explore UC-01 in 3D</span><span lang="de">UC-01 in 3D erkunden</span></a>
+            <a class="btn btn--outline" href="mailto:info@EmAI.dev?subject=HNNA%20Demonstrator" data-magnetic><span lang="en">Talk to EmAI</span><span lang="de">Mit EmAI sprechen</span></a>
+          </div>
+          <p class="home-end__thanks" data-reveal="fade"><span lang="en">Thank you to ZeMA, thyssenkrupp Automotive Body Solutions, Villeroy &amp; Boch, Woll Maschinenbau, East Side Fab and EuroHPC.</span><span lang="de">Danke an ZeMA, thyssenkrupp Automotive Body Solutions, Villeroy &amp; Boch, Woll Maschinenbau, East Side Fab und EuroHPC.</span></p>
+          <div class="home-end__share" data-present-hide data-share
+            data-share-text="Humans Need Not Apply? A cognitive robot in humanoid form, open AI models and real factory tasks, measured. HNNA by EmAI, East Side Fab and ZeMA."
+            data-share-text-de="Humans Need Not Apply? Ein kognitiver Roboter in Menschengestalt, offene KI-Modelle und echte Fabrikaufgaben, gemessen. HNNA von EmAI, East Side Fab und ZeMA."
+            data-share-post="Can a cognitive robot in humanoid form already do real factory work? We measured it.&#10;&#10;- 10 open VLA model variants, one protocol: 3 grasp at all; the best gets 34 of 39 (87 %, simulation, data as of 09.09.2026). Industry expects more than 99 %.&#10;- Raise the table by 4 cm and add one lamp: the best model drops to 22 of 39 (56 %, same data).&#10;- Our own training caught up: 33 of 39 at one apple position, 26 of 50 across nine (simulation).&#10;- Two real tasks with thyssenkrupp and Villeroy &amp; Boch: sheet metal is trained; for ceramics we know exactly what comes next: touch.&#10;&#10;HNNA is an East Side Fab innovation project, led by EmAI and carried out with ZeMA in Saarbrücken.&#10;&#10;#HNNA #PhysicalAI #Robotics"
+            data-share-post-de="Kann ein kognitiver Roboter in Menschengestalt schon echte Fabrikarbeit leisten? Wir haben es gemessen.&#10;&#10;- 10 offene VLA-Modellvarianten, ein Protokoll: 3 greifen überhaupt; das beste schafft 34 von 39 (87 %, Simulation, Stand 09.09.2026). Die Industrie erwartet über 99 %.&#10;- Tisch 4 cm höher und eine Lampe mehr: Das beste Modell fällt auf 22 von 39 (56 %, gleicher Datenstand).&#10;- Unser eigenes Training hat aufgeholt: 33 von 39 an einer Apfelposition, 26 von 50 über neun (Simulation).&#10;- Zwei echte Aufgaben mit thyssenkrupp und Villeroy &amp; Boch: Blech ist trainiert; bei Keramik wissen wir genau, was als Nächstes kommt: Tastsinn.&#10;&#10;HNNA ist ein Innovationsprojekt der East Side Fab, geleitet von EmAI und umgesetzt mit dem ZeMA in Saarbrücken.&#10;&#10;#HNNA #PhysicalAI #Robotik"
+            data-reveal="up"></div>
+        </div>
+      </section>
+
+      <section class="present-close" id="questions" data-present-only aria-labelledby="questions-title">
+        <div class="container present-close__inner">
+          <p class="eyebrow">// Humans Need Not Apply? · <span lang="en">June – December 2026</span><span lang="de">Juni – Dezember 2026</span></p>
+          <h2 class="display present-close__title" id="questions-title"><span lang="en">Questions?</span><span lang="de">Fragen?</span></h2>
+          <span class="present-close__band" aria-hidden="true"></span>
+          <ul class="present-close__partners" aria-label="Partners" data-aria-de="Partner">
+            <li>Em<b>AI</b></li>
+            <li>ZeMA</li>
+            <li>East Side Fab</li>
+            <li>thyssenkrupp Automotive Body Solutions</li>
+            <li>Villeroy &amp; Boch</li>
+            <li>Woll Maschinenbau</li>
+            <li>EuroHPC</li>
+          </ul>
+          <p class="present-close__note"><span class="chip chip--orange">UC-02</span><span lang="en">Ceramics decoration: the way forward is on the agenda of the final jour fixe on 10 Dec 2026.</span><span lang="de">Keramik-Dekoration: Der Weg nach vorn steht auf der Tagesordnung des finalen Jour fixe am 10.12.2026.</span></p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="home-rail" aria-label="Sections" data-aria-de="Abschnitte">
+      <a href="#top" data-rail="top"><span>Start</span></a>
+      <a href="#update" data-rail="update"><span>Update</span></a>
+      <a href="#project" data-rail="project"><span lang="en">Project</span><span lang="de">Projekt</span></a>
+      <a href="#approach" data-rail="approach"><span lang="en">Approach</span><span lang="de">Ansatz</span></a>
+      <a href="#results" data-rail="results"><span lang="en">Results</span><span lang="de">Ergebnisse</span></a>
+      <a href="#use-cases" data-rail="use-cases"><span lang="en">Use cases</span><span lang="de">Use Cases</span></a>
+      <a href="#new-data" data-rail="new-data"><span lang="en">New data</span><span lang="de">Neue Daten</span></a>
+      <a href="#timeline" data-rail="timeline"><span lang="en">Timeline</span><span lang="de">Zeitplan</span></a>
+      <a href="#learnings" data-rail="learnings"><span lang="en">Learnings</span><span lang="de">Erkenntnisse</span></a>
+      <a href="#future" data-rail="future"><span lang="en">Next</span><span lang="de">Ausblick</span></a>
+      <a href="#films" data-rail="films"><span lang="en">Films</span><span lang="de">Filme</span></a>
+      <a href="#partners" data-rail="partners"><span lang="en">Partners</span><span lang="de">Partner</span></a>
+      <a href="#contact" data-rail="contact"><span lang="en">End</span><span lang="de">Ende</span></a>
+    </nav>
+
+    <footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__partners" aria-label="Project partners" data-aria-de="Projektpartner">
+      <p class="eyebrow">// <span lang="en">An East Side Fab innovation project</span><span lang="de">Ein Innovationsprojekt der East Side Fab</span></p>
+      <div class="partner-row">
+        <a class="partner partner--esf" href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">
+          <img src="./brand/esf-mitglied-weiss.svg" alt="East Side Fab e.V. member" width="64" height="64" />
+          <span><strong>East Side Fab e.V.</strong><small lang="en">Innovation program &amp; funding frame</small><small lang="de">Innovationsprogramm &amp; Förderrahmen</small></span>
+        </a>
+        <a class="partner partner--zema" href="https://www.zema.de/" target="_blank" rel="noopener">
+          <span class="partner__wordmark" aria-hidden="true">ZeMA</span>
+          <span><strong>ZeMA gGmbH</strong><small lang="en">Implementation &amp; G1 testbed, Saarbrücken</small><small lang="de">Umsetzung &amp; G1-Testfeld, Saarbrücken</small></span>
+        </a>
+        <a class="partner partner--emai" href="https://www.emai.dev/en" target="_blank" rel="noopener">
+          <span class="partner__emai" aria-hidden="true"><img src="./brand/emai-icon-v2.svg" alt="" width="40" height="40" /><span>Em<b>AI</b></span></span>
+          <span><strong>EmAI</strong><small lang="en">Project lead · Physical AI</small><small lang="de">Projektleitung · Physical AI</small></span>
+        </a>
+      </div>
+      <p class="site-footer__apps">
+        <span lang="en">Application partners:</span><span lang="de">Anwendungspartner:</span>
+        thyssenkrupp Automotive Body Solutions · Villeroy &amp; Boch
+      </p>
+    </div>
+    <div class="site-footer__grid">
+      <div>
+        <p class="site-footer__tagline">Em<span class="text-orange">AI</span> — <span lang="en">Measurement, not marketing.</span><span lang="de">Messung statt Marketing.</span></p>
+        <p class="text-muted small"><span lang="en">East Side Fab is funded by MWIDE Saarland, de:hub and EDIH Saarland.</span><span lang="de">Die East Side Fab wird gefördert durch MWIDE Saarland, de:hub und EDIH Saarland.</span></p>
+      </div>
+      <nav aria-label="Explore" data-aria-de="Entdecken">
+        <p class="footer-title"><span lang="en">Explore</span><span lang="de">Entdecken</span></p>
+        <ul><li><a href="./use-cases/thyssenkrupp-sheet-metal/">UC-01 · <span lang="en">Sheet-metal pick & place</span><span lang="de">Blechteile Pick & Place</span></a></li><li><a href="./use-cases/villeroy-boch-ceramics/">UC-02 · <span lang="en">Ceramics decoration</span><span lang="de">Keramik-Dekoration</span></a></li><li><a href="./virtual-tour/"><span lang="en">Visit the robot</span><span lang="de">Roboter besuchen</span></a></li></ul>
+      </nav>
+      <nav aria-label="Links">
+        <p class="footer-title">Links</p>
+        <ul>
+          <li><a lang="en" href="https://www.emai.dev/en" target="_blank" rel="noopener">emai.dev</a><a lang="de" href="https://www.emai.dev/de" target="_blank" rel="noopener">emai.dev</a></li>
+          <li><a lang="en" href="https://www.emai.dev/en/news/esf-innovation-community" target="_blank" rel="noopener">Project news</a><a lang="de" href="https://www.emai.dev/de/news/esf-innovation-community" target="_blank" rel="noopener">Projekt-News</a></li>
+          <li><a href="https://eastsidefab.de/projekt/humansneednotapply/" target="_blank" rel="noopener">East Side Fab</a></li>
+          <li><a href="mailto:info@EmAI.dev?subject=HNNA">info@EmAI.dev</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__share">
+        <p class="footer-title"><span lang="en">Share</span><span lang="de">Teilen</span></p>
+        <div class="share" data-share data-share-compact></div>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p class="small text-muted">
+        <span lang="en">3D model: Unitree G1 EDU + Dex3-1 (BSD-3, </span><span lang="de">3D-Modell: Unitree G1 EDU + Dex3-1 (BSD-3, </span><a href="./licenses/unitree-g1.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>) ·
+        <span lang="en">Apple replay:</span><span lang="de">Apfel-Replay:</span> <a href="https://huggingface.co/datasets/nvidia/GR00T-N1.7-AppleToPlate" target="_blank" rel="noopener">NVIDIA GR00T-N1.7-AppleToPlate</a>, <span lang="en">episode 0</span><span lang="de">Episode 0</span> (<a href="./licenses/dataset-CC-BY-4.0.txt">CC BY 4.0</a>; <span lang="en">joint data and video re-encoded and replayed in 3D by EmAI</span><span lang="de">Gelenkdaten und Video von EmAI umkodiert und in 3D nachgespielt</span>) ·
+        <span lang="en">Team photo: East Side Fab</span><span lang="de">Teamfoto: East Side Fab</span> ·
+        <span lang="en">Fonts: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><span lang="de">Schriften: Space Grotesk, Geist, Geist Mono (SIL OFL 1.1, </span><a href="./licenses/fonts.txt"><span lang="en">notice</span><span lang="de">Hinweis</span></a>)
+      </p>
+      <p class="small text-muted">© 2026 EmAI · <a lang="en" href="https://www.emai.dev/en/impressum" target="_blank" rel="noopener">Impressum</a><a lang="de" href="https://www.emai.dev/de/impressum" target="_blank" rel="noopener">Impressum</a> · <a lang="en" href="https://www.emai.dev/en/datenschutz" target="_blank" rel="noopener">Privacy</a><a lang="de" href="https://www.emai.dev/de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
